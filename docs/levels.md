@@ -20,7 +20,7 @@ Set the level in your epack.yaml under the collector's `config` block:
 ```yaml
 collectors:
   google-workspace:
-    source: locktivity/epack-collector-google-workspace@^0.2
+    source: locktivity/epack-collector-google-workspace@^0.5
     config:
       admin_email: admin@example.com
       level: audit

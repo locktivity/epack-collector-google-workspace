@@ -7,7 +7,7 @@ stream: myorg/google-workspace-posture
 
 collectors:
   google-workspace:
-    source: locktivity/epack-collector-google-workspace@^0.2
+    source: locktivity/epack-collector-google-workspace@^0.5
     config:
       admin_email: admin@example.com
     secrets:
@@ -30,7 +30,7 @@ If your service account has access to a specific Google Workspace tenant, set th
 ```yaml
 collectors:
   google-workspace:
-    source: locktivity/epack-collector-google-workspace@^0.2
+    source: locktivity/epack-collector-google-workspace@^0.5
     config:
       customer: C0123abc
       organization_id: "987654321"
@@ -186,7 +186,9 @@ jobs:
 
       - name: Install epack
         run: |
-          curl -sSL https://install.epack.dev | bash
+          curl -sSL https://github.com/locktivity/epack/releases/latest/download/epack-linux-amd64 -o epack
+          chmod +x epack
+          sudo mv epack /usr/local/bin/
 
       - name: Collect evidence
         run: epack collect --frozen
@@ -194,7 +196,11 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
 ```
 
-Store the service account JSON as a repository secret named `GOOGLE_SERVICE_ACCOUNT_JSON`.
+Store the service account JSON as a repository secret named
+`GOOGLE_SERVICE_ACCOUNT_JSON`. With `auth_mode: oidc` there is no key to store:
+drop the `env` block, give the job the `id-token: write` permission, and list
+`ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN` under the
+collector's `secrets`, so epack passes them to the collector.
 
 ## Multiple Google Workspace Tenants
 
@@ -204,7 +210,7 @@ If a single service account has domain-wide delegation across tenants, use the `
 # epack-prod.yaml
 collectors:
   google-workspace:
-    source: locktivity/epack-collector-google-workspace@^0.2
+    source: locktivity/epack-collector-google-workspace@^0.5
     config:
       customer: C0abc123
       admin_email: admin@company.com
@@ -216,7 +222,7 @@ collectors:
 # epack-subsidiary.yaml
 collectors:
   google-workspace:
-    source: locktivity/epack-collector-google-workspace@^0.2
+    source: locktivity/epack-collector-google-workspace@^0.5
     config:
       customer: C0def456
       admin_email: admin@subsidiary.com
