@@ -132,6 +132,21 @@ type postureCounts struct {
 	privilegedUnread int
 	privilegedErr    error
 
+	// The privileged users with standing access, as countStanding counts
+	// them, those with a passkey or a security key, and whether policy lets
+	// each sign in only with a passkey. Each value left out has its why,
+	// and its unread users when it is over users read only in part.
+	standing                *int
+	standingPresent         *bool
+	standingWhy             *missing
+	standingUnread          int
+	phishingResistant       *int
+	phishingResistantWhy    *missing
+	phishingResistantUnread int
+	phishingRequired        *bool
+	phishingRequiredWhy     *missing
+	phishingRequiredUnread  int
+
 	// From the usage report, out of Users.Total.
 	passkeyUsers       *int
 	lockedUsers        *int

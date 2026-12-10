@@ -71,7 +71,7 @@ var kitKeyJSON = sync.OnceValue(func() string {
 const (
 	fieldsUsers           = "kind,nextPageToken,users(id,primaryEmail,suspended,archived,isAdmin,isDelegatedAdmin,isEnrolledIn2Sv,isEnforcedIn2Sv,lastLoginTime,orgUnitPath,creationTime,agreedToTerms,ipWhitelisted,changePasswordAtNextLogin)"
 	fieldsRoles           = "kind,nextPageToken,items(roleId,roleName,roleDescription,isSystemRole,isSuperAdminRole,rolePrivileges)"
-	fieldsRoleAssignments = "kind,nextPageToken,items(assignedTo,roleId,scopeType,orgUnitId)"
+	fieldsRoleAssignments = "kind,nextPageToken,items(assignedTo,roleId,scopeType,orgUnitId,expirationDetails)"
 	fieldsGroups          = "kind,nextPageToken,groups(email,name,description,directMembersCount,adminCreated)"
 	fieldsMembers         = "kind,nextPageToken,members(email,role,type,status,delivery_settings)"
 	fieldsGroupUsers      = "kind,nextPageToken,members(id,type)"
@@ -87,6 +87,7 @@ const (
 	fieldsAccessLevels    = "nextPageToken,accessLevels(name,title,basic(combiningFunction,conditions(negate,ipSubnetworks,regions,requiredAccessLevels,devicePolicy(allowedDeviceManagementLevels,allowedEncryptionStatuses,osConstraints,requireAdminApproval,requireCorpOwned,requireScreenlock))),custom)"
 	fieldsVaultMatters    = "nextPageToken,matters(matterId,name,state)"
 	fieldsVaultHolds      = "nextPageToken,holds(holdId,name,corpus,updateTime,accounts(accountId),orgUnit(orgUnitId))"
+	userReportParameters  = "accounts:num_passkeys_enrolled,accounts:num_security_keys"
 	reportParameterList   = "accounts:num_users,accounts:num_suspended_users,accounts:num_archived_users,accounts:num_7day_logins,accounts:num_30day_logins,accounts:num_users_2sv_enrolled,accounts:num_users_2sv_enforced,accounts:num_users_2sv_protected,accounts:num_users_with_passkeys_enrolled,accounts:num_security_keys,accounts:num_users_password_strength_weak,accounts:num_users_password_length_non_compliant,accounts:num_authorized_apps,accounts:num_locked_users"
 )
 
@@ -133,8 +134,15 @@ type kitTenant struct {
 	sessionPolicies   string
 	sessionStatus     int
 	lessSecureApps    string
+	factorPolicies    string
 	vaultMatters      string
 	vaultHolds        map[string]string
+
+	// userReports answers each privileged user's usage report by user ID,
+	// on userReportDate, the date of the customer usage report the run
+	// settles on.
+	userReports    map[string]string
+	userReportDate string
 }
 
 type kitReport struct {
@@ -181,14 +189,17 @@ func cleanTenant() kitTenant {
 			{"roleId":"1","roleName":"_SEED_ADMIN_ROLE","roleDescription":"Google Workspace Administrator Seed Role","isSystemRole":true,"isSuperAdminRole":true,"rolePrivileges":[{"privilegeName":"SUPER_ADMIN","serviceId":"01ci93xb3tmzyin"}]},
 			{"roleId":"2","roleName":"Helpdesk Lite","roleDescription":"Reset passwords","rolePrivileges":[{"privilegeName":"USERS_RETRIEVE","serviceId":"00haapch16h1ysv"},{"privilegeName":"USERS_UPDATE","serviceId":"00haapch16h1ysv"}]}
 		]}`,
+		// The super admin's assignment has no end. The delegated admin's
+		// ends on May 1, so only the super admin has standing access.
 		roleAssignments: `{"kind":"admin#directory#roleAssignments","items":[
 			{"assignedTo":"u1","roleId":"1","scopeType":"CUSTOMER"},
-			{"assignedTo":"u2","roleId":"2","scopeType":"ORG_UNIT","orgUnitId":"03ph8a2z1"}
+			{"assignedTo":"u2","roleId":"2","scopeType":"ORG_UNIT","orgUnitId":"03ph8a2z1","expirationDetails":{"expireTime":"2026-05-01T00:00:00Z"}}
 		]}`,
-		// Each delegated admin's own assignments, with those of the groups
-		// they are in.
+		// Each admin's own assignments, with those of the groups they are
+		// in. A trust run reads the super admin's too.
 		userAssignments: map[string]string{
-			"u2": `{"kind":"admin#directory#roleAssignments","items":[{"assignedTo":"u2","roleId":"2","scopeType":"ORG_UNIT","orgUnitId":"03ph8a2z1"}]}`,
+			"u1": kitSuperAdminAssignments,
+			"u2": `{"kind":"admin#directory#roleAssignments","items":[{"assignedTo":"u2","roleId":"2","scopeType":"ORG_UNIT","orgUnitId":"03ph8a2z1","expirationDetails":{"expireTime":"2026-05-01T00:00:00Z"}}]}`,
 		},
 		accessEvents: `{"kind":"admin#reports#activities","items":[
 			{"actor":{"email":"bob@example.com"},"id":{"time":"1775563200"},"events":[{"name":"ACCESS_DENY_EVENT","parameters":[{"name":"CAA_APPLICATION","value":"Gmail"},{"name":"CAA_DEVICE_STATE","value":"Unmanaged"}]}]},
@@ -258,11 +269,32 @@ func cleanTenant() kitTenant {
 			{"name":"policies/eee","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/root"},"setting":{"type":"settings/security.less_secure_apps","value":{}}},
 			{"name":"policies/fff","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1"},"setting":{"type":"settings/security.less_secure_apps","value":{"allowLessSecureApps":true}}}
 		]}`,
+		// Google's default allows every method. Eng allows only passkeys.
+		factorPolicies: `{"policies":[
+			{"name":"policies/ggg","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/03ph8a2z0","sortOrder":100.00002},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"ALL"}}},
+			{"name":"policies/hhh","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1","sortOrder":202},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"PASSKEY_ONLY"}}}
+		]}`,
 		vaultMatters: `{"matters":[{"matterId":"m1","name":"Litigation hold","state":"OPEN"}]}`,
 		vaultHolds: map[string]string{
 			"m1": `{"holds":[{"holdId":"h1","name":"Mail hold","corpus":"MAIL","updateTime":"2026-03-01T00:00:00Z","accounts":[{"accountId":"u3"}]},{"holdId":"h2","name":"Drive hold","corpus":"DRIVE","orgUnit":{"orgUnitId":"03ph8a2z1"}}]}`,
 		},
+		// The super admin has a passkey. The delegated admin has neither a
+		// passkey nor a security key.
+		userReports: map[string]string{
+			"u1": userUsageReport("2026-04-06", 1, 0),
+			"u2": userUsageReport("2026-04-06", 0, 0),
+		},
+		userReportDate: "2026-04-06",
 	}
+}
+
+// kitSuperAdminAssignments are the super admin's own role assignments.
+const kitSuperAdminAssignments = `{"kind":"admin#directory#roleAssignments","items":[{"assignedTo":"u1","roleId":"1","scopeType":"CUSTOMER"}]}`
+
+// userUsageReport is a user usage report on date with the user's passkeys
+// and security keys.
+func userUsageReport(date string, passkeys, securityKeys int) string {
+	return fmt.Sprintf(`{"kind":"admin#reports#usageReports","usageReports":[{"kind":"admin#reports#usageReport","date":%q,"entity":{"type":"USER"},"parameters":[{"name":"accounts:num_passkeys_enrolled","intValue":"%d"},{"name":"accounts:num_security_keys","intValue":"%d"}]}]}`, date, passkeys, securityKeys)
 }
 
 // emptyTenant is a new tenant: its usage report is not out yet, and the only
@@ -291,6 +323,7 @@ func emptyTenant() kitTenant {
 	t.passwordPolicies = `{}`
 	t.sessionPolicies = `{}`
 	t.lessSecureApps = `{}`
+	t.factorPolicies = `{}`
 	t.vaultMatters = `{}`
 	return t
 }
@@ -316,6 +349,7 @@ func groupRoleTenant() kitTenant {
 		{"assignedTo":"g1","roleId":"2","scopeType":"CUSTOMER"}
 	]}`
 	t.userAssignments = map[string]string{
+		"u1": kitSuperAdminAssignments,
 		"u2": `{"kind":"admin#directory#roleAssignments","items":[{"assignedTo":"g1","roleId":"2","scopeType":"CUSTOMER"}]}`,
 	}
 	return t
@@ -346,6 +380,7 @@ func reportLagTenant() kitTenant {
 		users += fmt.Sprintf(`,{"id":"u%d","primaryEmail":"user%d@example.com","isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-07T09:00:00.000Z","orgUnitPath":"/Eng"}`, i, i)
 	}
 	t.userPages = []string{users + `]}`}
+	t.userReportDate = "2026-04-07"
 	return t
 }
 
@@ -426,6 +461,39 @@ func ssoGroupTenant(members string) kitTenant {
 	t := cleanTenant()
 	t.ssoAssignments = `{"inboundSsoAssignments":[{"ssoMode":"SAML_SSO","samlSsoInfo":{"inboundSamlSsoProfile":"inboundSamlSsoProfiles/abc"},"targetGroup":"groups/01x0gk373mzsdfg"}]}`
 	t.groupUsers = map[string]string{"01x0gk373mzsdfg": `{"kind":"admin#directory#members","members":` + members + `}`}
+	return t
+}
+
+// passkeyAdminsTenant is the tenant with its SSO assignment on an empty org
+// unit, so every user signs in with Google, and both admins enforced in
+// 2-Step Verification. Policy lets each sign in only with a passkey: the
+// delegated admin through Eng's policy, and the super admin, in the root
+// org unit, through a policy for an admins group that outranks the root's.
+// The super admin has a security key, and the delegated admin neither a
+// passkey nor a security key.
+func passkeyAdminsTenant() kitTenant {
+	t := ssoEmptyOrgUnitTenant()
+	t.userPages[0] = strings.Replace(t.userPages[0], `"isDelegatedAdmin":true,"isEnrolledIn2Sv":true,`, `"isDelegatedAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,`, 1)
+	t.factorPolicies = `{"policies":[
+		{"name":"policies/ggg","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/03ph8a2z0","sortOrder":100.00002},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"ALL"}}},
+		{"name":"policies/hhh","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1","sortOrder":202},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"PASSKEY_ONLY"}}},
+		{"name":"policies/iii","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z0","sortOrder":201},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"NO_TELEPHONY"}}},
+		{"name":"policies/jjj","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z0","group":"groups/02et92p01k9hqfa","sortOrder":204},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"PASSKEY_ONLY"}}}
+	]}`
+	t.groupUsers = map[string]string{"02et92p01k9hqfa": `{"kind":"admin#directory#members","members":[{"id":"u1","type":"USER"}]}`}
+	t.userReports = map[string]string{
+		"u1": userUsageReport("2026-04-06", 0, 1),
+		"u2": userUsageReport("2026-04-06", 0, 0),
+	}
+	return t
+}
+
+// passkeyGroupOutrankedTenant is passkeyAdminsTenant with the admins
+// group's policy ranked below the root's, so the super admin may sign in
+// with any method but a phone.
+func passkeyGroupOutrankedTenant() kitTenant {
+	t := passkeyAdminsTenant()
+	t.factorPolicies = strings.Replace(t.factorPolicies, `"sortOrder":204`, `"sortOrder":200.5`, 1)
 	return t
 }
 
@@ -535,12 +603,19 @@ func (t kitTenant) responses() []collectortest.Response {
 			"filter":   {`setting.type.matches('^settings/security.less_secure_apps$') && customer == "customers/` + dc + `"`},
 			"pageSize": {"100"},
 		}), t.lessSecureApps),
+		get(apiURL(kitCloudIdentity, "/policies", url.Values{
+			"filter":   {`setting.type.matches('^settings/security.two_step_verification_enforcement_factor$') && customer == "customers/` + dc + `"`},
+			"pageSize": {"100"},
+		}), t.factorPolicies),
 		get(apiURL(kitVault, "/matters", url.Values{"pageSize": {"100"}, "view": {"BASIC"}, "fields": {fieldsVaultMatters}}), t.vaultMatters),
 	)
 	for user, body := range t.userAssignments {
 		out = append(out, get(apiURL(kitDirectory, "/customer/"+dc+"/roleassignments", url.Values{
 			"userKey": {user}, "includeIndirectRoleAssignments": {"true"}, "maxResults": {"200"}, "fields": {fieldsRoleAssignments},
 		}), body))
+	}
+	for user, body := range t.userReports {
+		out = append(out, get(apiURL(kitReports, "/usage/users/"+user+"/dates/"+t.userReportDate, reportsQuery(url.Values{"parameters": {userReportParameters}})), body))
 	}
 	for email, body := range t.groupSettings {
 		out = append(out, get(apiURL(kitGroupSettings, "/"+email, nil), body))

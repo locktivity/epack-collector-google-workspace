@@ -63,17 +63,20 @@ type IDPPostureAppSecurity struct {
 }
 
 // IDPPosturePrivilegedAccess contains privileged account posture metrics.
-// An admin role can be assigned until a set time, and the collector does not
-// read those times. So the standing values are written only for a tenant with
-// no admins. See recordIDPPostureGaps.
+// A privileged user has standing access when a privileged role assignment
+// they hold has no end time. The phishing-resistant users are those with a
+// passkey or a security key in their own usage report. See
+// readPrivilegedSignIn.
 type IDPPosturePrivilegedAccess struct {
-	PrivilegedUsersPresent         *bool      `json:"privileged_users_present,omitempty"`
-	PrivilegedUsersCount           *int       `json:"privileged_users_count,omitempty"`
-	SuperAdminCount                *int       `json:"super_admin_count,omitempty"`
-	PrivilegedMFAUserCount         *int       `json:"privileged_mfa_user_count,omitempty"`
-	PrivilegedMFACoveragePct       Percentage `json:"privileged_mfa_coverage_pct,omitzero"`
-	StandingPrivilegedUsersPresent *bool      `json:"standing_privileged_users_present,omitempty"`
-	StandingPrivilegedUsersCount   *int       `json:"standing_privileged_users_count,omitempty"`
+	PrivilegedUsersPresent               *bool      `json:"privileged_users_present,omitempty"`
+	PrivilegedUsersCount                 *int       `json:"privileged_users_count,omitempty"`
+	SuperAdminCount                      *int       `json:"super_admin_count,omitempty"`
+	PrivilegedMFAUserCount               *int       `json:"privileged_mfa_user_count,omitempty"`
+	PrivilegedMFACoveragePct             Percentage `json:"privileged_mfa_coverage_pct,omitzero"`
+	PrivilegedPhishingResistantUserCount *int       `json:"privileged_phishing_resistant_user_count,omitempty"`
+	PrivilegedPhishingResistantPct       Percentage `json:"privileged_phishing_resistant_pct,omitzero"`
+	StandingPrivilegedUsersPresent       *bool      `json:"standing_privileged_users_present,omitempty"`
+	StandingPrivilegedUsersCount         *int       `json:"standing_privileged_users_count,omitempty"`
 }
 
 // IDPPosturePolicy contains aggregated policy settings. The session length
@@ -81,12 +84,16 @@ type IDPPosturePrivilegedAccess struct {
 // less secure apps on May 1, 2025, so their setting has no effect on legacy
 // sign-in. Users with 2-step verification can still sign in to mail and
 // calendar apps with an app password, which no API reports. So
-// legacy_auth_blocked is left out. See idpPostureLeftOut.
+// legacy_auth_blocked is left out. See idpPostureLeftOut. Phishing-resistant
+// sign-in is required for privileged users when the Policy API's 2-Step
+// Verification methods policies let each of them sign in only with a
+// passkey.
 type IDPPosturePolicy struct {
-	MFARequired            *bool      `json:"mfa_required,omitempty"`
-	MFARequiredUserCount   *int       `json:"mfa_required_user_count,omitempty"`
-	MFARequiredCoveragePct Percentage `json:"mfa_required_coverage_pct,omitzero"`
-	SessionLifetimeMaxMin  *int       `json:"session_lifetime_max_min,omitempty"`
+	MFARequired                            *bool      `json:"mfa_required,omitempty"`
+	MFARequiredUserCount                   *int       `json:"mfa_required_user_count,omitempty"`
+	MFARequiredCoveragePct                 Percentage `json:"mfa_required_coverage_pct,omitzero"`
+	SessionLifetimeMaxMin                  *int       `json:"session_lifetime_max_min,omitempty"`
+	PhishingResistantRequiredForPrivileged *bool      `json:"phishing_resistant_required_for_privileged,omitempty"`
 }
 
 // IDPPostureLifecycle contains account lifecycle posture metrics. Its
@@ -121,6 +128,13 @@ type IDPPostureDeviceAccess struct {
 // from the usage report and are taken over its total users, which include
 // suspended and archived ones. They are written without their counts. They
 // are left out when the scan failed, since users_present comes from the scan.
+//
+// The privileged values are over the privileged users, as countPrivileged
+// counts them. The standing values say which of them hold a privileged role
+// assignment with no end time. The phishing-resistant values are left out,
+// as the privileged MFA values are, when a delegated admin is privileged and
+// an SSO assignment sends any active user to a third-party identity
+// provider.
 //
 // device_access.managed_device_required is written only as a positive
 // signal, when Context-Aware Access deny events cite device state. Those
@@ -182,18 +196,19 @@ func (o *OrgPosture) ToIDPPosture() *IDPPosture {
 		privilegedPresent = boolPtr(true)
 	}
 	privilegedAccess := IDPPosturePrivilegedAccess{
-		PrivilegedUsersPresent:   privilegedPresent,
-		PrivilegedUsersCount:     atAudit(privileged),
-		SuperAdminCount:          atAudit(o.Admins.SuperAdminCount),
-		PrivilegedMFAUserCount:   atAudit(n.privileged2SVEnrolled),
-		PrivilegedMFACoveragePct: share(n.privileged2SVEnrolled, privileged, componentsdk.RoundDown),
-	}
-	if privileged != nil && *privileged == 0 {
-		privilegedAccess.StandingPrivilegedUsersPresent = boolPtr(false)
-		privilegedAccess.StandingPrivilegedUsersCount = atAudit(privileged)
+		PrivilegedUsersPresent:               privilegedPresent,
+		PrivilegedUsersCount:                 atAudit(privileged),
+		SuperAdminCount:                      atAudit(o.Admins.SuperAdminCount),
+		PrivilegedMFAUserCount:               atAudit(n.privileged2SVEnrolled),
+		PrivilegedMFACoveragePct:             share(n.privileged2SVEnrolled, privileged, componentsdk.RoundDown),
+		PrivilegedPhishingResistantUserCount: atAudit(n.phishingResistant),
+		PrivilegedPhishingResistantPct:       share(n.phishingResistant, privileged, componentsdk.RoundDown),
+		StandingPrivilegedUsersPresent:       n.standingPresent,
+		StandingPrivilegedUsersCount:         atAudit(n.standing),
 	}
 	if o.thirdPartySSO != nil && delegatedPrivileged(o) {
 		privilegedAccess.PrivilegedMFAUserCount, privilegedAccess.PrivilegedMFACoveragePct = nil, Percentage{}
+		privilegedAccess.PrivilegedPhishingResistantUserCount, privilegedAccess.PrivilegedPhishingResistantPct = nil, Percentage{}
 	}
 	if privilegedAccess != (IDPPosturePrivilegedAccess{}) {
 		posture.PrivilegedAccess = &privilegedAccess
@@ -209,6 +224,9 @@ func (o *OrgPosture) ToIDPPosture() *IDPPosture {
 	}
 	if o.SignIn != nil {
 		policy.SessionLifetimeMaxMin = o.SignIn.WebSessionDurationMaxMinutes
+	}
+	if o.thirdPartySSO == nil || !delegatedPrivileged(o) {
+		policy.PhishingResistantRequiredForPrivileged = n.phishingRequired
 	}
 	if policy != (IDPPosturePolicy{}) {
 		posture.Policy = &policy
@@ -329,12 +347,15 @@ var idpSources = []struct {
 	{"/privileged_access/super_admin_count", []string{"/admins/super_admin_count"}},
 	{"/privileged_access/privileged_mfa_user_count", []string{"/admins/privileged_users_2sv_enrolled_pct"}},
 	{"/privileged_access/privileged_mfa_coverage_pct", []string{"/admins/privileged_users_count", "/admins/privileged_users_2sv_enrolled_pct"}},
+	{"/privileged_access/privileged_phishing_resistant_user_count", []string{"/admins/privileged_users_count"}},
+	{"/privileged_access/privileged_phishing_resistant_pct", []string{"/admins/privileged_users_count"}},
 	{"/privileged_access/standing_privileged_users_present", []string{"/admins/privileged_users_count"}},
 	{"/privileged_access/standing_privileged_users_count", []string{"/admins/privileged_users_count"}},
 	{"/policy/mfa_required", []string{"/users/active", "/authentication/2sv_enforced_pct"}},
 	{"/policy/mfa_required_user_count", []string{"/authentication/2sv_enforced_pct"}},
 	{"/policy/mfa_required_coverage_pct", []string{"/users/active", "/authentication/2sv_enforced_pct"}},
 	{"/policy/session_lifetime_max_min", []string{webSessionPointer}},
+	{"/policy/phishing_resistant_required_for_privileged", []string{"/admins/privileged_users_count"}},
 	{"/lifecycle/accounts_present", []string{"/users/total"}},
 	{"/lifecycle/account_count", []string{"/users/total"}},
 	{"/lifecycle/suspended_account_count", []string{"/users/suspended"}},
@@ -355,9 +376,8 @@ var reportPercentages = []string{
 }
 
 // idpPostureLeftOut lists the normalized values the collector leaves out,
-// with the gap code and the reason. Google Workspace has no data for the
-// unsupported ones. Google reports the not_read ones through reads the
-// collector does not make. The audit ones are audit-level counts.
+// with the gap code and the reason. Google Workspace has no data for them.
+// The audit ones are audit-level counts.
 var idpPostureLeftOut = []struct {
 	pointer string
 	code    componentsdk.Code
@@ -372,30 +392,24 @@ var idpPostureLeftOut = []struct {
 	{"/app_security/sso_coverage_pct", componentsdk.CodeUnsupported, perAppSettings, false},
 	{"/app_security/provisioning_enabled_pct", componentsdk.CodeUnsupported, perAppSettings, false},
 	{"/app_security/deprovisioning_enabled_pct", componentsdk.CodeUnsupported, perAppSettings, false},
-	{"/privileged_access/privileged_phishing_resistant_user_count", componentsdk.CodeNotRead, perUserPasskeys, true},
-	{"/privileged_access/privileged_phishing_resistant_pct", componentsdk.CodeNotRead, perUserPasskeys, false},
 	{"/policy/idle_timeout_max_min", componentsdk.CodeUnsupported, idleTimeout, false},
 	{"/policy/legacy_auth_blocked", componentsdk.CodeUnsupported, appPasswords, false},
-	{"/policy/phishing_resistant_required_for_privileged", componentsdk.CodeNotRead, adminFactors, false},
 	{"/device_access/managed_device_required_for_admins", componentsdk.CodeUnsupported, adminDevices, false},
 }
 
 const (
 	perAppSettings  = "No Google Workspace API lists the apps set up for SSO or their provisioning settings."
-	perUserPasskeys = "The Reports API's user usage report gives each user's passkeys as accounts:num_passkeys_enrolled, which this collector does not read. It needs the admin.reports.usage.readonly scope."
 	idleTimeout     = "Google Workspace has no idle timeout for sign-in sessions. The Policy API's session controls set only a web session length."
-	adminFactors    = "The Policy API gives each org unit's and group's allowed 2-Step Verification methods in security.two_step_verification_enforcement_factor, which this collector does not read. It needs the cloud-identity.policies.readonly scope."
 	adminDevices    = "No Google Workspace API reports the Context-Aware Access levels assigned to apps."
 	noDeviceDenials = "No Context-Aware Access denial in the lookback window cites device state. The audit logs record only denials, and no Google Workspace API reports the access levels assigned to apps, so the collector cannot tell whether a managed device is required."
-	roleExpiration  = "The Directory API gives the time an admin role assignment ends in expirationDetails.expireTime, which this collector does not read. It needs the admin.directory.rolemanagement.readonly scope."
 	appPasswords    = "Google Workspace does not report whether users can sign in to mail and calendar apps with app passwords."
 )
 
 // recordIDPPostureGaps records, at each normalized value, the gap of the
 // detailed value it comes from. It also records the gap of each value in
 // idpPostureLeftOut, and a gap at each usage report percentage when the
-// report has 0 users. For a tenant with admins, it also records a gap at the
-// standing values. The count gets one only at the audit level.
+// report has 0 users. A standing or phishing-resistant value left out gets
+// the gap of the read it needed. The counts get one only at the audit level.
 func idpLocation(pointer string) componentsdk.Location {
 	return componentsdk.Location{Path: idpPosturePath, Pointer: pointer}
 }
@@ -429,10 +443,6 @@ func (c *Collector) recordIDPPostureGaps(posture *OrgPosture, level componentsdk
 	audit := level.AtLeast(componentsdk.LevelAudit)
 	n := posture.counts
 	superAdmins := posture.Admins.SuperAdminCount != nil && *posture.Admins.SuperAdminCount > 0
-	standing := []string{"/privileged_access/standing_privileged_users_present"}
-	if audit {
-		standing = append(standing, "/privileged_access/standing_privileged_users_count")
-	}
 	if n.privilegedErr != nil {
 		unknown := []string{"/privileged_access/privileged_mfa_coverage_pct"}
 		if audit {
@@ -440,10 +450,27 @@ func (c *Collector) recordIDPPostureGaps(posture *OrgPosture, level componentsdk
 		}
 		if !superAdmins {
 			unknown = append(unknown, "/privileged_access/privileged_users_present")
-			unknown = append(unknown, standing...)
 		}
 		for _, pointer := range unknown {
 			c.gaps.rec.Partial(idpLocation(pointer), n.privilegedUnread, n.privilegedErr)
+		}
+	}
+	leftOut := []struct {
+		pointer string
+		why     *missing
+		unread  int
+		audit   bool
+		absent  bool
+	}{
+		{"/privileged_access/standing_privileged_users_count", n.standingWhy, n.standingUnread, true, n.standing == nil},
+		{"/privileged_access/standing_privileged_users_present", n.standingWhy, n.standingUnread, false, n.standingPresent == nil},
+		{"/privileged_access/privileged_phishing_resistant_user_count", n.phishingResistantWhy, n.phishingResistantUnread, true, n.phishingResistant == nil},
+		{"/privileged_access/privileged_phishing_resistant_pct", n.phishingResistantWhy, n.phishingResistantUnread, false, n.phishingResistant == nil},
+		{"/policy/phishing_resistant_required_for_privileged", n.phishingRequiredWhy, n.phishingRequiredUnread, false, n.phishingRequired == nil},
+	}
+	for _, v := range leftOut {
+		if v.absent && (!v.audit || audit) {
+			c.gaps.record(idpLocation(v.pointer), v.why, v.unread)
 		}
 	}
 	if why := posture.thirdPartySSO; why != nil {
@@ -453,9 +480,16 @@ func (c *Collector) recordIDPPostureGaps(posture *OrgPosture, level componentsdk
 			}
 		}
 		if delegatedPrivileged(posture) {
-			c.gaps.record(idpLocation("/privileged_access/privileged_mfa_coverage_pct"), why, 0)
+			privileged := []string{
+				"/privileged_access/privileged_mfa_coverage_pct",
+				"/privileged_access/privileged_phishing_resistant_pct",
+				"/policy/phishing_resistant_required_for_privileged",
+			}
 			if level.AtLeast(componentsdk.LevelAudit) {
-				c.gaps.record(idpLocation("/privileged_access/privileged_mfa_user_count"), why, 0)
+				privileged = append(privileged, "/privileged_access/privileged_mfa_user_count", "/privileged_access/privileged_phishing_resistant_user_count")
+			}
+			for _, pointer := range privileged {
+				c.gaps.record(idpLocation(pointer), why, 0)
 			}
 		}
 	}
@@ -467,11 +501,6 @@ func (c *Collector) recordIDPPostureGaps(posture *OrgPosture, level componentsdk
 	}
 	if da := posture.DeviceAccess; da != nil && !da.ManagedDeviceRequirementEvidenced {
 		c.gaps.rec.NotCollectedCode(idpLocation("/device_access/managed_device_required"), componentsdk.CodeUnsupported, noDeviceDenials)
-	}
-	if privileged := n.privileged; (privileged != nil && *privileged > 0) || (n.privilegedErr != nil && superAdmins) {
-		for _, pointer := range standing {
-			c.gaps.rec.NotCollectedCode(idpLocation(pointer), componentsdk.CodeNotRead, roleExpiration)
-		}
 	}
 	if active := posture.Users.Active; active == nil || *active == 0 {
 		return

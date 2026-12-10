@@ -9,7 +9,7 @@ superset of `trust`. No level removes a field that a lower level produced.
 
 | Level | Question it answers | What's in the artifact |
 |---|---|---|
-| `trust` (default) | Do they pass? | Org-wide aggregates and on/off flags: user / admin counts, 2-step-verification and passkey coverage, password-hygiene percentages and the configured password policy, and Context-Aware Access device-state deny evidence. No user emails, group names, device details, or audit-log events. Needs only the base scopes, plus the org unit and group member scopes when an SSO assignment names an org unit or group. |
+| `trust` (default) | Do they pass? | Org-wide aggregates and on/off flags: user / admin counts, 2-step-verification and passkey coverage, password-hygiene percentages and the configured password policy, and Context-Aware Access device-state deny evidence. No user emails, group names, device details, or audit-log events. Needs only the base scopes, plus the org unit and group member scopes when an SSO assignment or a 2-Step Verification methods policy names an org unit or group. |
 | `audit` | Where is the gap? | Per-resource inventories (users, admins + role assignments, custom roles, groups, org units, devices, SAML profiles, domains) and counts of admin, login, OAuth-token, and external-Drive-sharing events over a recent window. Email / login is the only user identifier. |
 | `internal` | Who or what specifically? | Per-user last-login, per-group member rosters, per-device records, security-relevant admin / login event slices, per-OAuth-token grants with scopes, SSO service hosts, and Vault hold metadata. |
 
@@ -77,7 +77,12 @@ rest of the artifact still ships.
 ### Admins (`admins`)
 
 - **trust**: privileged-user / super-admin / delegated-admin counts, privileged
-  2SV enrolled / enforced coverage.
+  2SV enrolled / enforced coverage. The normalized artifact adds whether any
+  privileged user has standing access, from each admin's role assignment end
+  times; the share of privileged users with a passkey or a security key, from
+  each one's usage report; and whether policy lets every privileged user sign
+  in only with a passkey, from the 2-Step Verification methods policies. The
+  counts behind them are written from `audit`.
 - **audit**: `inventory[]` per-privileged-user rows (email, super / delegated
   flags, 2SV flags, assigned role names) and `custom_roles[]` (non-system admin
   roles with privilege counts).

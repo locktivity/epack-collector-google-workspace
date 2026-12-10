@@ -141,15 +141,9 @@ func TestAGrantWithoutTheScopeNamesItOnTheGap(t *testing.T) {
 }
 
 // TestLeftOutIDPPostureValuesGetTheirCodes checks the gaps on the normalized
-// values the collector leaves out. Google reports per-user passkeys and the
-// allowed 2-Step Verification methods, so those are not_read. The counts get
-// a gap only at the audit level.
+// values the collector leaves out, which Google Workspace has no data for.
+// The counts get a gap only at the audit level.
 func TestLeftOutIDPPostureValuesGetTheirCodes(t *testing.T) {
-	notRead := map[string]bool{
-		"/privileged_access/privileged_phishing_resistant_user_count": true,
-		"/privileged_access/privileged_phishing_resistant_pct":        true,
-		"/policy/phishing_resistant_required_for_privileged":          true,
-	}
 	for _, level := range []componentsdk.Level{componentsdk.LevelTrust, componentsdk.LevelAudit} {
 		rec := &componentsdk.Recorder{}
 		c := NewWithClient(Config{AdminEmail: "admin@example.com", Recorder: rec}, &mockClient{})
@@ -168,9 +162,6 @@ func TestLeftOutIDPPostureValuesGetTheirCodes(t *testing.T) {
 				continue
 			}
 			want[u.pointer] = componentsdk.CodeUnsupported
-			if notRead[u.pointer] {
-				want[u.pointer] = componentsdk.CodeNotRead
-			}
 		}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("%s: normalized gaps = %v, want %v", level, got, want)

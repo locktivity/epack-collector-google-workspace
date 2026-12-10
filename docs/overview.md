@@ -12,7 +12,7 @@ The collector always emits a detailed artifact and a collector result, and emits
 
 ### Values left out
 
-A value the collector could not read is `null` in the detailed artifact, or absent in the normalized one, and the collector result says why. A percentage over no users is `null` in both. A normalized value Google Workspace has no data for is absent too, and the collector result lists it with the code `unsupported`. A normalized value Google reports through a read the collector does not make yet is absent with the code `not_read`. The usage report counts (`users.total`, `suspended`, `archived`) and the percentages derived from them are as of `usage_report_date`, two to three days back; `users.active` and the 2-step verification, activity, inactivity, and admin metrics come from the live Directory scan.
+A value the collector could not read is `null` in the detailed artifact, or absent in the normalized one, and the collector result says why. A percentage over no users is `null` in both. A normalized value Google Workspace has no data for is absent too, and the collector result lists it with the code `unsupported`. A normalized value the collector cannot work out from what it read, such as whether a 2-Step Verification methods policy applies to an org unit it cannot place, is absent with the code `not_read`. The usage report counts (`users.total`, `suspended`, `archived`) and the percentages derived from them are as of `usage_report_date`, two to three days back; `users.active` and the 2-step verification, activity, inactivity, and admin metrics come from the live Directory scan.
 
 ### Google Workspace Artifact
 
@@ -115,13 +115,18 @@ A value the collector could not read is `null` in the detailed artifact, or abse
     "privileged_users_count": 7,
     "super_admin_count": 3,
     "privileged_mfa_user_count": 6,
-    "privileged_mfa_coverage_pct": 85
+    "privileged_mfa_coverage_pct": 85,
+    "privileged_phishing_resistant_user_count": 4,
+    "privileged_phishing_resistant_pct": 57,
+    "standing_privileged_users_present": true,
+    "standing_privileged_users_count": 5
   },
   "policy": {
     "mfa_required": false,
     "mfa_required_user_count": 93,
     "mfa_required_coverage_pct": 88,
-    "session_lifetime_max_min": 20160
+    "session_lifetime_max_min": 20160,
+    "phishing_resistant_required_for_privileged": false
   },
   "lifecycle": {
     "accounts_present": true,
@@ -156,16 +161,18 @@ Each normalized percentage is a whole number. A percentage where more is better,
 | `privileged_access.privileged_users_present`, `privileged_users_count` | `privileged_users_count`, admin roles | Active super admins, and active delegated admins with a role that can change users, groups, org units, security, or settings, whether the role is assigned to them or to a group they are in. A role that can only retrieve or read does not count |
 | `privileged_access.super_admin_count` | `super_admin_count` | Excludes suspended and archived admins |
 | `privileged_access.privileged_mfa_coverage_pct`, `privileged_mfa_user_count` | `privileged_users_2sv_enrolled_pct` | Active privileged users with 2SV enrolled. Absent when there is a privileged delegated admin and an SSO assignment sends any active user to a third-party SAML profile |
-| `privileged_access.standing_privileged_users_present`, `standing_privileged_users_count` | `privileged_users_count` | `false` and 0 for a tenant with no admins, and absent otherwise |
+| `privileged_access.privileged_phishing_resistant_pct`, `privileged_phishing_resistant_user_count` | Each privileged user's usage report | Privileged users with a passkey or a security key. Absent when there is a privileged delegated admin and an SSO assignment sends any active user to a third-party SAML profile |
+| `privileged_access.standing_privileged_users_present`, `standing_privileged_users_count` | Admin role assignments | Privileged users who hold a privileged role assignment with no end time |
 | `policy.mfa_required` | `2sv_enforced_pct` | `true` only when every active user has 2SV enforced by policy |
 | `policy.mfa_required_coverage_pct`, `mfa_required_user_count` | `2sv_enforced_pct` | Active users with 2SV enforced by policy |
 | `policy.session_lifetime_max_min` | `sign_in.web_session_duration_max_minutes` | The longest web session any org unit or group allows |
+| `policy.phishing_resistant_required_for_privileged` | 2-Step Verification enforcement, 2-Step Verification methods policies | `true` only when every privileged user is enforced in 2SV and policy lets each sign in only with a passkey. Absent when there is a privileged delegated admin and an SSO assignment sends any active user to a third-party SAML profile |
 | `lifecycle.accounts_present`, `account_count` | `users.total` | The usage report's total users, in every state |
 | `lifecycle.suspended_pct`, `suspended_account_count` | `users.suspended` | Uses the usage report's suspended user count |
 | `lifecycle.archived_pct`, `archived_account_count` | `users.archived` | Uses the usage report's archived user count |
 | `device_access.managed_device_required` | `device_access.managed_device_requirement_evidenced` | Emitted only when Context-Aware Access deny events include a device-state parameter. Otherwise left out with an `unsupported` gap |
 
-The detailed artifact's `admins.privileged_users_count` counts every active user with `isAdmin` or `isDelegatedAdmin`. The normalized `privileged_access` counts a delegated admin only when a role assigned to them can change users, groups, org units, security, or settings, so the collector reads the admin roles and role assignments at every level when there is a delegated admin. The customer's list of role assignments holds only the roles assigned to a user directly, so the collector also lists each delegated admin's own assignments, which add the roles of the groups they are in. That is one more call for each delegated admin, under the same `admin.directory.rolemanagement.readonly` scope. When the roles or any of these assignments can't be read, the privileged counts are left out with a `partial` gap, and the super admins still make `privileged_users_present` true.
+The detailed artifact's `admins.privileged_users_count` counts every active user with `isAdmin` or `isDelegatedAdmin`. The normalized `privileged_access` counts a delegated admin only when a role assigned to them can change users, groups, org units, security, or settings, so the collector reads the admin roles and role assignments at every level when there is an admin. The customer's list of role assignments holds only the roles assigned to a user directly, so the collector also lists each delegated admin's own assignments, which add the roles of the groups they are in. A trust run reads only those, and each super admin's own assignments. That is one more call for each admin, under the same `admin.directory.rolemanagement.readonly` scope. When the roles or any of these assignments can't be read, the privileged counts are left out with a `partial` gap, and the super admins still make `privileged_users_present` true.
 
 Users that an SSO assignment sends to a third-party SAML profile sign in through that identity provider, which decides their MFA, so Google 2-Step Verification does not cover them. The collector reads the SAML profiles and SSO assignments at every level. It counts the active users the assignments send to a SAML profile: an org unit's assignment covers the org units under it, down to the nearest one with an assignment of its own, and a group's assignment covers its members, nested groups included. When the count is above zero, the normalized MFA values (`user_security.mfa_coverage_pct`, `mfa_phishing_resistant_pct`, and the `policy.mfa_required` values) are left out with an `unsupported` gap that names the identity provider and the count. An assignment on an org unit with no active users leaves them in. Whatever the collector cannot place counts as covered, such as a group that holds the whole customer, so the count can be too high but never too low. Placing users needs the org units, and for a group's assignment its members, so a run at any level reads them when an assignment names one; when that read fails, the MFA values are left out with the read's gap.
 
@@ -178,11 +185,11 @@ These normalized values are left out with an `unsupported` gap, since Google Wor
 - `device_access.managed_device_required_for_admins`. No API reports the Context-Aware Access levels assigned to apps.
 - `policy.legacy_auth_blocked`. Google stopped supporting less secure apps on May 1, 2025, so that setting has no effect on it. App passwords still allow password-only sign-in for users with 2-step verification, and no API reports whether they are in use.
 
-These normalized values are left out with a `not_read` gap, since Google reports them through reads the collector does not make yet:
+An admin role can be assigned until a set time, which the Directory API gives in a role assignment's `expirationDetails.expireTime`. A privileged user has standing access when they hold an assignment with no end time for the Super Admin role or a role that can change users, groups, org units, security, or settings. Google does not let a group hold the Super Admin role, so a super admin with no Super Admin assignment among those read counts as standing too, since no end time can be read for their access. When some admin's assignments can't be read, `standing_privileged_users_count` is left out with a `partial` gap, and `standing_privileged_users_present` is too unless an admin read has standing access.
 
-- `privileged_access.privileged_phishing_resistant_pct` and its count. The Reports API's user usage report gives each user's passkeys as `accounts:num_passkeys_enrolled`, under `admin.reports.usage.readonly`.
-- `policy.phishing_resistant_required_for_privileged`. The Policy API gives each org unit's and group's allowed 2-Step Verification methods in `security.two_step_verification_enforcement_factor`, under `cloud-identity.policies.readonly`.
-- `privileged_access.standing_privileged_users_present` and its count, for a tenant with admins. An admin role can be assigned until a set time. The Directory API gives that time in a role assignment's `expirationDetails.expireTime`, under `admin.directory.rolemanagement.readonly`.
+The phishing-resistant privileged users are those whose own usage report, on the date of the customer usage report, has a passkey or a security key: `accounts:num_passkeys_enrolled` plus `accounts:num_security_keys` above 0. Both are FIDO credentials, and Google's "Only security key" 2SV method accepts either. That is one Reports API call for each privileged user, under `admin.reports.usage.readonly`. When the customer usage report could not be read, no user's report is read, and the values are left out with the report's gap. When a user's report fails, has no row, or has only partial data, the count is left out with a `partial` gap.
+
+`policy.phishing_resistant_required_for_privileged` is `false` when any privileged user is not enforced in 2SV. Otherwise the collector reads the `security.two_step_verification_enforcement_factor` policies from the Policy API, under `cloud-identity.policies.readonly`. A user's methods come from the policy with the greatest `sortOrder` among those for their org unit or one above it and those for groups they are in, nested groups included, and are `ALL`, Google's default, when no policy applies. The value is `true` only when that is `PASSKEY_ONLY` for every privileged user. The sets that add a security code do not count, since a security code is a one-time code the user types. Placing users needs the org units, and for a group's policy its members, so the collector reads them when a policy names one, under `admin.directory.orgunit.readonly` and `admin.directory.group.member.readonly`. When a read fails, the value is left out with the read's gap. A policy for an org unit the collector cannot find leaves it out with a `not_read` gap.
 
 `device_access.managed_device_required` is positive-only evidence derived from Context-Aware Access audit logs. The collector sets it only when Google reports `ACCESS_DENY_EVENT` entries whose parameters include a device-state field. This is evidence that a device-state access level fired, not proof of complete policy coverage, and Google does not emit grant events for clean passes. Context-Aware Access monitor mode can also produce similar deny-style events, so the collector surfaces this as evidence with an explicit diagnostics caveat rather than as a full configuration truth. With no such event, the value is left out with an `unsupported` gap, since no Google Workspace API reports the access levels assigned to apps.
 

@@ -126,6 +126,58 @@ func (c *APIClient) GetCustomerUsageReport(ctx context.Context, customerID, date
 	return report, nil
 }
 
+// userReportParameterNames lists the accounts parameters requested for one
+// user.
+var userReportParameterNames = []string{
+	"accounts:num_passkeys_enrolled",
+	"accounts:num_security_keys",
+}
+
+// GetUserUsageReport fetches one user's accounts usage report for the given
+// date. userKey is the user's Directory ID. A parameter the report leaves
+// out is listed in Missing rather than read as 0.
+func (c *APIClient) GetUserUsageReport(ctx context.Context, customerID, userKey, date string) (UserUsageReport, error) {
+	call := c.reports.UserUsageReport.Get(userKey, date).Parameters(strings.Join(userReportParameterNames, ","))
+	if reportsCustomer(customerID) {
+		call = call.CustomerId(customerID)
+	}
+	resp, err := call.Context(named(ctx, OpUserUsageReportGet)).Do()
+	if err != nil {
+		return UserUsageReport{}, fmt.Errorf("getting a user's usage report for %s: %w", date, apiError(OpUserUsageReportGet, err))
+	}
+	if resp.Kind == "" {
+		return UserUsageReport{}, invalidResponse("a user's usage report for %s has no kind", date)
+	}
+
+	var report UserUsageReport
+	for _, w := range resp.Warnings {
+		report.Warnings = append(report.Warnings, ReportWarning{Code: w.Code, Message: w.Message})
+	}
+	var parameters []*reports.UsageReportParameters
+	if len(resp.UsageReports) > 0 && resp.UsageReports[0] != nil {
+		parameters = resp.UsageReports[0].Parameters
+	}
+	seen := map[string]bool{}
+	for _, p := range parameters {
+		if p == nil {
+			continue
+		}
+		seen[p.Name] = true
+		switch p.Name {
+		case "accounts:num_passkeys_enrolled":
+			report.NumPasskeysEnrolled = p.IntValue
+		case "accounts:num_security_keys":
+			report.NumSecurityKeys = p.IntValue
+		}
+	}
+	for _, name := range userReportParameterNames {
+		if !seen[name] {
+			report.Missing = append(report.Missing, name)
+		}
+	}
+	return report, nil
+}
+
 // reportsCustomer reports whether a customer ID goes in a Reports API request.
 // The Reports API takes no my_customer alias, and leaving customerId out
 // means the caller's own customer, which is what the alias means.

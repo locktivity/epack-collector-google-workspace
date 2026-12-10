@@ -29,6 +29,7 @@ var operationPermissions = map[string]string{
 	OpChromeOSDevicesList: admin.AdminDirectoryDeviceChromeosReadonlyScope,
 	OpDomainsList:         admin.AdminDirectoryDomainReadonlyScope,
 	OpUsageReportGet:      reports.AdminReportsUsageReadonlyScope,
+	OpUserUsageReportGet:  reports.AdminReportsUsageReadonlyScope,
 	OpActivitiesList:      reports.AdminReportsAuditReadonlyScope,
 	OpAccessEventsList:    reports.AdminReportsAuditReadonlyScope,
 	OpGroupSettingsGet:    groupssettings.AppsGroupsSettingsScope,

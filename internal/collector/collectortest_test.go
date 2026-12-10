@@ -18,6 +18,7 @@ var kitOperations = []string{
 	googleworkspace.OpToken,
 	googleworkspace.OpCustomersGet,
 	googleworkspace.OpUsageReportGet,
+	googleworkspace.OpUserUsageReportGet,
 	googleworkspace.OpUsersList,
 	googleworkspace.OpRolesList,
 	googleworkspace.OpRoleAssignmentsList,
@@ -123,23 +124,30 @@ func kitSuite() collectortest.Suite {
 				// unit signs in through Okta, which decides its MFA, so the
 				// MFA values are left out. The delegated admin's role can
 				// update users, so they are privileged, and Okta could
-				// decide their MFA too.
+				// decide their MFA too, so the phishing-resistant values are
+				// left out as well. The delegated admin's role ends on a set
+				// date, so the super admin is the one standing admin.
 				Expect: map[string]map[string]any{idpPosturePath: {
-					"/user_security/users_present":                   true,
-					"/user_security/user_count":                      6,
-					"/user_security/inactive_pct":                    34,
-					"/user_security/weak_password_pct":               13,
-					"/user_security/mfa_coverage_pct":                collectortest.Absent,
-					"/policy/mfa_required":                           collectortest.Absent,
-					"/policy/mfa_required_coverage_pct":              collectortest.Absent,
-					"/privileged_access/privileged_users_present":    true,
-					"/privileged_access/privileged_users_count":      2,
-					"/privileged_access/privileged_mfa_coverage_pct": collectortest.Absent,
-					"/lifecycle/account_count":                       8,
-					"/policy/minimum_password_length":                collectortest.Absent,
-					"/app_security/sso_coverage_pct":                 collectortest.Absent,
-					"/policy/session_lifetime_max_min":               20160,
-					"/policy/legacy_auth_blocked":                    collectortest.Absent,
+					"/user_security/users_present":                                true,
+					"/user_security/user_count":                                   6,
+					"/user_security/inactive_pct":                                 34,
+					"/user_security/weak_password_pct":                            13,
+					"/user_security/mfa_coverage_pct":                             collectortest.Absent,
+					"/policy/mfa_required":                                        collectortest.Absent,
+					"/policy/mfa_required_coverage_pct":                           collectortest.Absent,
+					"/privileged_access/privileged_users_present":                 true,
+					"/privileged_access/privileged_users_count":                   2,
+					"/privileged_access/privileged_mfa_coverage_pct":              collectortest.Absent,
+					"/privileged_access/privileged_phishing_resistant_pct":        collectortest.Absent,
+					"/privileged_access/privileged_phishing_resistant_user_count": collectortest.Absent,
+					"/privileged_access/standing_privileged_users_present":        true,
+					"/privileged_access/standing_privileged_users_count":          1,
+					"/policy/phishing_resistant_required_for_privileged":          collectortest.Absent,
+					"/lifecycle/account_count":                                    8,
+					"/policy/minimum_password_length":                             collectortest.Absent,
+					"/app_security/sso_coverage_pct":                              collectortest.Absent,
+					"/policy/session_lifetime_max_min":                            20160,
+					"/policy/legacy_auth_blocked":                                 collectortest.Absent,
 				}},
 			},
 			{
@@ -153,17 +161,27 @@ func kitSuite() collectortest.Suite {
 				}},
 			},
 			{
+				// No usage report is out yet, so no privileged user's
+				// passkeys are read. No policy limits the super admin's
+				// 2-Step Verification methods.
 				Name:      "empty tenant",
 				Responses: emptyTenant().responses(),
-				Expect: map[string]map[string]any{detailedPath: {
-					"/usage_report_date":                    nil,
-					"/users/total":                          nil,
-					"/users/active":                         1,
-					"/groups/total":                         0,
-					"/vault/matters_count":                  0,
-					"/device_access/access_context_manager": nil,
-					"/sign_in":                              nil,
-				}},
+				Expect: map[string]map[string]any{
+					detailedPath: {
+						"/usage_report_date":                    nil,
+						"/users/total":                          nil,
+						"/users/active":                         1,
+						"/groups/total":                         0,
+						"/vault/matters_count":                  0,
+						"/device_access/access_context_manager": nil,
+						"/sign_in":                              nil,
+					},
+					idpPosturePath: {
+						"/privileged_access/privileged_phishing_resistant_pct": collectortest.Absent,
+						"/privileged_access/standing_privileged_users_count":   1,
+						"/policy/phishing_resistant_required_for_privileged":   false,
+					},
+				},
 			},
 			{
 				// The delegated admin's role can only read, so the super
@@ -187,8 +205,11 @@ func kitSuite() collectortest.Suite {
 				Name:      "delegated admin with a role through a group",
 				Responses: groupRoleTenant().withCustomerKey(),
 				Expect: map[string]map[string]any{
-					detailedPath:   {"/admins/inventory/1/roles/0": "Helpdesk Lite"},
-					idpPosturePath: {"/privileged_access/privileged_users_count": 2},
+					detailedPath: {"/admins/inventory/1/roles/0": "Helpdesk Lite"},
+					idpPosturePath: {
+						"/privileged_access/privileged_users_count":          2,
+						"/privileged_access/standing_privileged_users_count": 2,
+					},
 				},
 			},
 			{
@@ -274,13 +295,39 @@ func kitSuite() collectortest.Suite {
 			},
 			{
 				// The assignment's org unit holds no user, so everyone signs
-				// in with Google and the MFA values are written.
+				// in with Google and the MFA values are written. The super
+				// admin has a passkey, and the delegated admin is not
+				// enforced in 2-Step Verification.
 				Name:      "SSO assignment for an org unit with no users",
 				Responses: ssoEmptyOrgUnitTenant().withCustomerKey(),
 				Expect: map[string]map[string]any{idpPosturePath: {
-					"/policy/mfa_required":                           false,
-					"/policy/mfa_required_coverage_pct":              33,
-					"/privileged_access/privileged_mfa_coverage_pct": 100,
+					"/policy/mfa_required":                                        false,
+					"/policy/mfa_required_coverage_pct":                           33,
+					"/privileged_access/privileged_mfa_coverage_pct":              100,
+					"/privileged_access/privileged_phishing_resistant_user_count": 1,
+					"/privileged_access/privileged_phishing_resistant_pct":        50,
+					"/policy/phishing_resistant_required_for_privileged":          false,
+				}},
+			},
+			{
+				// The super admin has a security key and the delegated admin
+				// nothing phishing-resistant. Eng's policy and the admins
+				// group's allow each only passkeys.
+				Name:      "privileged users limited to passkeys",
+				Responses: passkeyAdminsTenant().withCustomerKey(),
+				Expect: map[string]map[string]any{idpPosturePath: {
+					"/privileged_access/privileged_phishing_resistant_user_count": 1,
+					"/privileged_access/privileged_phishing_resistant_pct":        50,
+					"/policy/phishing_resistant_required_for_privileged":          true,
+				}},
+			},
+			{
+				// The root's policy outranks the admins group's, so the
+				// super admin may use any method but a phone.
+				Name:      "admins group policy outranked by the root's",
+				Responses: passkeyGroupOutrankedTenant().withCustomerKey(),
+				Expect: map[string]map[string]any{idpPosturePath: {
+					"/policy/phishing_resistant_required_for_privileged": false,
 				}},
 			},
 			{
@@ -406,7 +453,11 @@ func oidcSuite() collectortest.Suite {
 	s.Scenarios = []collectortest.Scenario{
 		{Name: "clean", Responses: append(oidcTokenResponses(), cleanTenant().withCustomerKey()...)},
 		{Name: "SSO assignment for an org unit with no users", Responses: append(oidcTokenResponses(), ssoEmptyOrgUnitTenant().withCustomerKey()...), Expect: map[string]map[string]any{
-			idpPosturePath: {"/policy/mfa_required_coverage_pct": 33},
+			idpPosturePath: {
+				"/policy/mfa_required_coverage_pct":                    33,
+				"/privileged_access/privileged_phishing_resistant_pct": 50,
+				"/privileged_access/standing_privileged_users_present": true,
+			},
 		}},
 		{
 			Name:          "runner identity rejected",
@@ -431,7 +482,7 @@ func oidcSuite() collectortest.Suite {
 	// with an assignment on an empty org unit pins the values they give.
 	s.Insensitive = append(slices.Clone(tokenOps), googleworkspace.OpOrgUnitsList)
 	s.Operations = append(append([]string(nil), tokenOps...),
-		googleworkspace.OpCustomersGet, googleworkspace.OpUsageReportGet, googleworkspace.OpUsersList,
+		googleworkspace.OpCustomersGet, googleworkspace.OpUsageReportGet, googleworkspace.OpUserUsageReportGet, googleworkspace.OpUsersList,
 		googleworkspace.OpRolesList, googleworkspace.OpUserAssignmentsList,
 		googleworkspace.OpAccessEventsList, googleworkspace.OpPoliciesList,
 		googleworkspace.OpSAMLProfilesList, googleworkspace.OpSSOAssignmentsList,
@@ -447,6 +498,66 @@ func oidcSuite() collectortest.Suite {
 	s.Semantics = append(s.Semantics, noProfiles)
 	s.Faults = nil
 	return s
+}
+
+// privilegedSignInSuite runs the kit at the trust level over a tenant where
+// every user signs in with Google and policy limits both admins to passkeys.
+// The clean tenant's SSO assignment covers its delegated admin, which leaves
+// out the privileged phishing-resistant values and skips their reads, so the
+// fault matrix and the trace map reach those reads only here.
+func privilegedSignInSuite() collectortest.Suite {
+	s := kitSuite()
+	s.Config = kitConfig()
+	s.Config["level"] = "trust"
+	s.Scenarios = []collectortest.Scenario{
+		{
+			Name:      "privileged users limited to passkeys",
+			Responses: passkeyAdminsTenant().withCustomerKey(),
+			Expect: map[string]map[string]any{idpPosturePath: {
+				"/privileged_access/privileged_phishing_resistant_pct":        50,
+				"/privileged_access/standing_privileged_users_present":        true,
+				"/policy/phishing_resistant_required_for_privileged":          true,
+				"/privileged_access/privileged_phishing_resistant_user_count": collectortest.Absent,
+			}},
+		},
+		{
+			Name:      "admins group policy outranked by the root's",
+			Responses: passkeyGroupOutrankedTenant().withCustomerKey(),
+			Expect: map[string]map[string]any{idpPosturePath: {
+				"/policy/phishing_resistant_required_for_privileged": false,
+			}},
+		},
+	}
+	s.Operations = []string{
+		googleworkspace.OpToken, googleworkspace.OpCustomersGet, googleworkspace.OpUsageReportGet,
+		googleworkspace.OpUserUsageReportGet, googleworkspace.OpUsersList, googleworkspace.OpRolesList,
+		googleworkspace.OpUserAssignmentsList, googleworkspace.OpAccessEventsList,
+		googleworkspace.OpAccessPoliciesList, googleworkspace.OpAccessLevelsList, googleworkspace.OpPoliciesList,
+		googleworkspace.OpSAMLProfilesList, googleworkspace.OpSSOAssignmentsList,
+		googleworkspace.OpOrgUnitsList, googleworkspace.OpMembersList,
+	}
+	// The tenant's SSO assignment is on an org unit with no users, so no
+	// change to the SAML profiles or the SSO assignments moves a value. The
+	// kit suite's clean tenant pins what they give.
+	s.Insensitive = append(slices.Clone(s.Insensitive), googleworkspace.OpSAMLProfilesList, googleworkspace.OpSSOAssignmentsList)
+	noSSO := collectortest.Semantic{
+		Operation: googleworkspace.OpSSOAssignmentsList,
+		Fault:     "empty-object",
+		Meaning:   "no org unit or group signs in through a SAML profile",
+		Expect:    map[string]map[string]any{idpPosturePath: {"/policy/phishing_resistant_required_for_privileged": true}},
+	}
+	noProfiles := noSSO
+	noProfiles.Operation, noProfiles.Meaning = googleworkspace.OpSAMLProfilesList, "no SAML profile is configured"
+	s.Semantics = slices.DeleteFunc(slices.Clone(s.Semantics), func(sem collectortest.Semantic) bool {
+		return sem.Operation == googleworkspace.OpSAMLProfilesList || sem.Operation == googleworkspace.OpSSOAssignmentsList
+	})
+	s.Semantics = append(s.Semantics, noSSO, noProfiles)
+	s.Faults = nil
+	return s
+}
+
+func TestCollectorKitPrivilegedSignIn(t *testing.T) {
+	collectortest.Run(t, privilegedSignInSuite())
 }
 
 func TestCollectorKitOIDC(t *testing.T) {

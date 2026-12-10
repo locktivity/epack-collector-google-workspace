@@ -19,6 +19,7 @@ Trust-level (always):
 - 2-step verification enrollment, enforcement, and protection coverage
 - passkey adoption and security key counts
 - unique privileged user counts plus admin 2SV enrollment and enforcement
+- standing admin access (role assignments with no end time), admins with a passkey or a security key, and whether policy lets admins sign in only with a passkey
 - password hygiene (weak passwords, length non-compliance) and the configured password policy (minimum length, strength requirement, whether it binds existing users)
 - the longest web session and whether less secure apps are allowed, from the Policy API
 - authorized third-party app count
@@ -28,7 +29,8 @@ Audit and internal add the expanded surfaces (groups, org units, managed
 devices, SAML/domain settings, Vault, OAuth tokens, and the admin / login /
 Drive-sharing audit logs) plus per-resource detail. Trust collects only the
 surfaces above, so it needs only the base scopes, plus the org unit and group
-member scopes when an SSO assignment names an org unit or group. See
+member scopes when an SSO assignment or a 2-Step Verification methods policy
+names an org unit or group. See
 [Collection levels](#collection-levels).
 
 ## Collection levels
