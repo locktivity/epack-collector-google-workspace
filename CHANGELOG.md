@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.5.9
+
+- Builds with Go 1.26.12 and golang.org/x/net v0.64.0, which fix three net/http vulnerabilities (GO-2026-7049, GO-2026-7051, GO-2026-7052). v0.5.8 was tagged but never released, since govulncheck stopped it.
+
 ## v0.5.8
 
 - The normalized `privileged_access.standing_privileged_users_present` and `standing_privileged_users_count` are now written for a tenant with admins. Before, they were left out with a `not_read` gap. The collector reads each role assignment's end time (`expirationDetails.expireTime`), and a privileged user has standing access when they hold a privileged role assignment with no end. A super admin with no Super Admin role assignment read counts as standing. A trust run now reads the admin roles whenever there is an admin, and each super admin's own role assignments, under `admin.directory.rolemanagement.readonly`.
