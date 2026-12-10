@@ -244,7 +244,7 @@ func cleanTenant() kitTenant {
 		ssoAssignments: `{"inboundSsoAssignments":[{"ssoMode":"SAML_SSO","samlSsoInfo":{"inboundSamlSsoProfile":"inboundSamlSsoProfiles/abc"},"targetOrgUnit":"orgUnits/03ph8a2z1"}]}`,
 		passwordPolicies: `{"policies":[
 			{"name":"policies/aaa","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1"},"setting":{"type":"settings/security.password","value":{"minimumLength":12,"maximumLength":100,"allowedStrength":"STRONG","enforceRequirementsAtLogin":true,"allowReuse":false,"expirationDuration":"7776000s"}}},
-			{"name":"policies/bbb","customer":"customers/C123","type":"ADMIN","setting":{"type":"settings/security.password","value":{"minimumLength":8,"maximumLength":64,"allowedStrength":"WEAK","allowReuse":true}}}
+			{"name":"policies/bbb","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z2"},"setting":{"type":"settings/security.password","value":{"minimumLength":8,"maximumLength":64,"allowedStrength":"WEAK","allowReuse":true}}}
 		]}`,
 		// The tenant keeps the 14-day default web session and shortens it
 		// to 12 hours for one org unit, which also allows less secure apps.
@@ -355,7 +355,7 @@ func delegatedAdminTenant() kitTenant {
 	t.directoryCustomer = "my_customer"
 	t.reportsCustomer = ""
 	t.customer = collectortest.Response{URL: t.customer.URL, Status: http.StatusForbidden, Body: kitForbidden}
-	t.passwordPolicies = `{"policies":[{"name":"policies/aaa","setting":{"type":"settings/security.password","value":{"minimumLength":12,"maximumLength":100,"allowedStrength":"STRONG","enforceRequirementsAtLogin":true}}}]}`
+	t.passwordPolicies = `{"policies":[{"name":"policies/aaa","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1"},"setting":{"type":"settings/security.password","value":{"minimumLength":12,"maximumLength":100,"allowedStrength":"STRONG","enforceRequirementsAtLogin":true}}}]}`
 	return t
 }
 
@@ -376,7 +376,7 @@ func sessionScopeDeniedTenant() kitTenant {
 // policy that sets no session length.
 func sessionWithoutLengthTenant() kitTenant {
 	t := cleanTenant()
-	t.sessionPolicies = `{"policies":[{"name":"policies/ccc","setting":{"type":"settings/security.session_controls","value":{}}}]}`
+	t.sessionPolicies = `{"policies":[{"name":"policies/ccc","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1"},"setting":{"type":"settings/security.session_controls","value":{}}}]}`
 	return t
 }
 
@@ -384,7 +384,26 @@ func sessionWithoutLengthTenant() kitTenant {
 // blocked for every org unit.
 func lessSecureAppsBlockedTenant() kitTenant {
 	t := cleanTenant()
-	t.lessSecureApps = `{"policies":[{"name":"policies/eee","type":"SYSTEM","setting":{"type":"settings/security.less_secure_apps","value":{}}}]}`
+	t.lessSecureApps = `{"policies":[{"name":"policies/eee","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/root"},"setting":{"type":"settings/security.less_secure_apps","value":{}}}]}`
+	return t
+}
+
+// defaultsOverriddenTenant is the clean tenant with Google's defaults beside
+// the admin's policies for the root org unit, as Google answers: one default
+// per kind of license, each with a lower sort order. The admin's minimum
+// length of 12 and 12-hour session apply to every user, so the defaults'
+// 8 and 14 days are not in force.
+func defaultsOverriddenTenant() kitTenant {
+	t := cleanTenant()
+	t.passwordPolicies = `{"policies":[
+		{"name":"policies/aaa","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/root","sortOrder":201.00335},"setting":{"type":"settings/security.password","value":{"minimumLength":12,"maximumLength":100,"allowedStrength":"STRONG","enforceRequirementsAtLogin":false,"allowReuse":false,"expirationDuration":"0s"}}},
+		{"name":"policies/bbb","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/root","sortOrder":100.00002},"setting":{"type":"settings/security.password","value":{"minimumLength":8,"maximumLength":100,"allowedStrength":"STRONG","enforceRequirementsAtLogin":false,"allowReuse":false,"expirationDuration":"0s"}}},
+		{"name":"policies/ccc","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/root","sortOrder":100.00008},"setting":{"type":"settings/security.password","value":{"minimumLength":8,"maximumLength":100,"allowedStrength":"STRONG","enforceRequirementsAtLogin":false,"allowReuse":false,"expirationDuration":"0s"}}}
+	]}`
+	t.sessionPolicies = `{"policies":[
+		{"name":"policies/ddd","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/root","sortOrder":100.00002},"setting":{"type":"settings/security.session_controls","value":{"webSessionDuration":"1209600s"}}},
+		{"name":"policies/eee","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/root","sortOrder":201.00412},"setting":{"type":"settings/security.session_controls","value":{"webSessionDuration":"43200s"}}}
+	]}`
 	return t
 }
 

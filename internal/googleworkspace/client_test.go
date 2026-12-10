@@ -677,6 +677,7 @@ func TestAPIClientListPasswordPoliciesDropsIdentifiers(t *testing.T) {
 					{
 						"name":     "policies/bbbbbbbb",
 						"customer": "customers/C01abc23d",
+						"type":     "ADMIN",
 						"policyQuery": map[string]any{
 							"orgUnit": "orgUnits/contractors",
 						},

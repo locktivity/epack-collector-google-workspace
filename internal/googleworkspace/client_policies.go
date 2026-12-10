@@ -37,8 +37,8 @@ type passwordSettingValue struct {
 // ListPasswordPolicies lists the tenant password policies for the customer.
 //
 // A tenant may define a policy per org unit or group, so this can return more
-// than one. The caller aggregates them; the org unit, group, resource name, and
-// CEL query on each policy are deliberately never read.
+// than one. The caller aggregates them. Google's defaults that an admin policy
+// overrides are left out (see inForce).
 func (c *APIClient) ListPasswordPolicies(ctx context.Context, customerID string, callback func([]PasswordPolicy) error) error {
 	return listSettingValues(ctx, c, customerID, passwordSettingType, "password", func(raw []byte) (PasswordPolicy, error) {
 		var value passwordSettingValue
@@ -106,10 +106,12 @@ func (c *APIClient) ListLessSecureAppsPolicies(ctx context.Context, customerID s
 	}, callback)
 }
 
-// listSettingValues lists the customer's policies of one setting type, parses
-// each one's value with parse, and passes each page that holds any to
-// callback. A policy with no setting value is skipped. The org unit, group,
-// resource name, and CEL query on each policy are never read.
+// listSettingValues lists the customer's policies of one setting type, drops
+// each Google default an admin policy overrides (see inForce), parses each
+// remaining one's value with parse, and passes them to callback once every
+// page is read. A policy with no setting value is skipped. Each policy's type,
+// org unit, and group are read only to match defaults to the admin policies
+// that override them; the resource name and CEL query are never read.
 func listSettingValues[T any](ctx context.Context, c *APIClient, customerID, settingType, what string, parse func([]byte) (T, error), callback func([]T) error) error {
 	if customerID == "" {
 		customerID = DefaultCustomerKey
@@ -119,24 +121,70 @@ func listSettingValues[T any](ctx context.Context, c *APIClient, customerID, set
 		Filter(fmt.Sprintf("setting.type.matches('%s') && customer == \"customers/%s\"", settingType, customerID)).
 		PageSize(maxPoliciesPerPage)
 
+	var policies []*cloudidentity.Policy
 	err := call.Pages(named(ctx, OpPoliciesList), func(resp *cloudidentity.ListPoliciesResponse) error {
-		values := make([]T, 0, len(resp.Policies))
 		for _, policy := range resp.Policies {
 			if policy == nil || policy.Setting == nil || len(policy.Setting.Value) == 0 {
 				continue
 			}
-			value, err := parse(policy.Setting.Value)
-			if err != nil {
-				return err
-			}
-			values = append(values, value)
+			policies = append(policies, policy)
 		}
-		if len(values) == 0 {
-			return nil
-		}
-		return callback(values)
+		return nil
 	})
-	return listError(OpPoliciesList, "listing "+what+" policies", err)
+	if err != nil {
+		return listError(OpPoliciesList, "listing "+what+" policies", err)
+	}
+	policies, err = inForce(policies)
+	if err != nil {
+		return listError(OpPoliciesList, "listing "+what+" policies", err)
+	}
+	values := make([]T, 0, len(policies))
+	for _, policy := range policies {
+		value, err := parse(policy.Setting.Value)
+		if err != nil {
+			return listError(OpPoliciesList, "listing "+what+" policies", err)
+		}
+		values = append(values, value)
+	}
+	if len(values) == 0 {
+		return nil
+	}
+	return callback(values)
+}
+
+// inForce drops each Google default (a SYSTEM policy) that an admin policy
+// for the same org unit, with no group, overrides. Google keeps its defaults
+// beside an admin's policy, one for each kind of license, and the admin's
+// policy for an org unit applies to every user in it, whatever their license.
+// A default under an org unit or group no admin policy names stays, so a
+// default the admin left in force is never hidden. A policy whose type or
+// target the answer leaves out could be either, so the read fails.
+func inForce(policies []*cloudidentity.Policy) ([]*cloudidentity.Policy, error) {
+	overridden := map[string]bool{}
+	for _, policy := range policies {
+		q := policy.PolicyQuery
+		if q == nil || (q.OrgUnit == "" && q.Group == "") {
+			return nil, invalidResponse("a %s policy names no org unit or group", policy.Setting.Type)
+		}
+		switch policy.Type {
+		case "ADMIN":
+			if q.Group == "" {
+				overridden[q.OrgUnit] = true
+			}
+		case "SYSTEM":
+		default:
+			return nil, invalidResponse("a %s policy has type %q, not ADMIN or SYSTEM", policy.Setting.Type, policy.Type)
+		}
+	}
+	kept := make([]*cloudidentity.Policy, 0, len(policies))
+	for _, policy := range policies {
+		q := policy.PolicyQuery
+		if policy.Type == "SYSTEM" && q.Group == "" && overridden[q.OrgUnit] {
+			continue
+		}
+		kept = append(kept, policy)
+	}
+	return kept, nil
 }
 
 // durationToDays converts a protobuf duration string such as "7776000s" to
