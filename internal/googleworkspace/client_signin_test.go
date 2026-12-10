@@ -28,6 +28,7 @@ func policyServer(t *testing.T, settingType string, values ...map[string]any) fu
 		for _, value := range values {
 			policies = append(policies, map[string]any{
 				"name":        "policies/aaaaaaaa",
+				"type":        "ADMIN",
 				"policyQuery": map[string]any{"orgUnit": "orgUnits/03ph8a2z1x9y7w6"},
 				"setting":     map[string]any{"type": "settings/" + settingType, "value": value},
 			})

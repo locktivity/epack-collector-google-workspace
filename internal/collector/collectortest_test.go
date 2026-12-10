@@ -265,6 +265,14 @@ func kitSuite() collectortest.Suite {
 				},
 			},
 			{
+				Name:      "admin policies override Google's defaults",
+				Responses: defaultsOverriddenTenant().withCustomerKey(),
+				Expect: map[string]map[string]any{
+					detailedPath:   {"/passwords/policy/minimum_length": 12, "/sign_in/web_session_duration_max_minutes": 720},
+					idpPosturePath: {"/policy/session_lifetime_max_min": 720},
+				},
+			},
+			{
 				Name:      "delegated admin cannot read the tenant record",
 				Responses: delegatedAdminTenant().responses(),
 				Expect: map[string]map[string]any{detailedPath: {
