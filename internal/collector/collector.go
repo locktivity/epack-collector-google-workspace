@@ -26,6 +26,24 @@ type Collector struct {
 	warnings         []string
 	permissionErrors []string
 	gaps             *gapLog
+
+	// units is the run's org unit list, read once by whichever of the org
+	// unit scan and the SSO coverage needs it first.
+	units *orgUnitRead
+}
+
+type orgUnitRead struct {
+	units []googleworkspace.OrgUnit
+	err   error
+}
+
+// listOrgUnits lists the tenant's org units, once per run.
+func (c *Collector) listOrgUnits(ctx context.Context, scope scanScope) ([]googleworkspace.OrgUnit, error) {
+	if c.units == nil {
+		units, err := c.client.ListOrgUnits(ctx, scope.customerID)
+		c.units = &orgUnitRead{units: units, err: err}
+	}
+	return c.units.units, c.units.err
 }
 
 // New creates a collector backed by the Google Admin SDK. Every request goes
@@ -150,6 +168,7 @@ func (c *Collector) Collect(ctx context.Context, level componentsdk.Level) (*Org
 	c.warnings = nil
 	c.permissionErrors = nil
 	c.gaps = newGapLog(c.config.Recorder)
+	c.units = nil
 
 	c.status("Signing in to Google Workspace...")
 	if err := c.client.SignIn(ctx); err != nil {
@@ -256,7 +275,7 @@ func (c *Collector) Collect(ctx context.Context, level componentsdk.Level) (*Org
 	posture.OAuthTokens = c.scanOAuthTokens(ctx, scope)
 
 	c.status("Scanning domain and SSO settings...")
-	sso := c.readSSO(ctx)
+	sso := c.readSSO(ctx, scope, userScan.active, scanErr)
 	posture.thirdPartySSO = sso.thirdPartySSO
 	posture.DomainSettings = c.scanDomainSettings(ctx, scope, sso)
 
@@ -349,6 +368,12 @@ type userScanResult struct {
 	adminIDs              []string       // directory user IDs, for role-assignment correlation
 	admins                []adminUser    // every active super or delegated admin, at every level
 	usersByOU             map[string]int // user count per org-unit path, for the OrgUnits surface
+	active                []activeUser   // every active user, for the SSO coverage
+}
+
+// activeUser is an active user's Directory ID and org unit path.
+type activeUser struct {
+	id, orgUnitPath string
 }
 
 // adminUser is an active user with isAdmin or isDelegatedAdmin set. super
@@ -387,6 +412,7 @@ func (c *Collector) scanUsers(ctx context.Context, scope scanScope) (userScanRes
 		adminIDs              []string
 		admins                []adminUser
 		usersByOU             = make(map[string]int)
+		active                []activeUser
 	)
 
 	collectInventory := scope.level.AtLeast(componentsdk.LevelAudit)
@@ -412,6 +438,7 @@ func (c *Collector) scanUsers(ctx context.Context, scope scanScope) (userScanRes
 				continue
 			}
 			activeCount++
+			active = append(active, activeUser{id: user.ID, orgUnitPath: user.OrgUnitPath})
 			if user.IsEnrolledIn2Sv {
 				enrolled2SVCount++
 			}
@@ -496,6 +523,7 @@ func (c *Collector) scanUsers(ctx context.Context, scope scanScope) (userScanRes
 		adminRows:             adminRows,
 		adminIDs:              adminIDs,
 		usersByOU:             usersByOU,
+		active:                active,
 	}, nil
 }
 

@@ -20,8 +20,11 @@ type ssoSignIn struct {
 }
 
 // readSSO lists the SAML profiles and, when there is one, the SSO
-// assignments that say which org units and groups sign in through it.
-func (c *Collector) readSSO(ctx context.Context) ssoSignIn {
+// assignments that say which org units and groups sign in through it. When
+// an assignment sends any active user to a third-party identity provider,
+// thirdPartySSO says why the MFA values are left out. users are the active
+// users from the user scan, or usersErr.
+func (c *Collector) readSSO(ctx context.Context, scope scanScope, users []activeUser, usersErr error) ssoSignIn {
 	var s ssoSignIn
 	s.profilesErr = c.client.ListSAMLProfiles(ctx, func(batch []googleworkspace.SAMLProfile) error {
 		s.profiles = append(s.profiles, batch...)
@@ -45,13 +48,176 @@ func (c *Collector) readSSO(ctx context.Context) ssoSignIn {
 		s.thirdPartySSO = failed(err)
 		return s
 	}
-	if providers := samlProviders(s.profiles, assignments); len(providers) > 0 {
+	providers := samlProviders(s.profiles, assignments)
+	if len(providers) == 0 {
+		return s
+	}
+	if usersErr != nil {
+		s.thirdPartySSO = failed(usersErr)
+		return s
+	}
+	covered, err := c.ssoCoveredUsers(ctx, scope, assignments, users)
+	if err != nil {
+		c.warn("SSO assignments name org units or groups whose users could not be read, so the MFA values are left out: %s", c.errorText(err))
+		s.thirdPartySSO = failed(err)
+		return s
+	}
+	if covered > 0 {
 		s.thirdPartySSO = &missing{code: componentsdk.CodeUnsupported, detail: fmt.Sprintf(
-			"Users the SSO assignments send to %s sign in there, and that identity provider decides whether they use MFA, "+
-				"so Google 2-Step Verification does not cover them. The collector does not work out which users the assignments cover.",
-			strings.Join(providers, " and "))}
+			"The SSO assignments send %s to %s, and that identity provider decides whether they use MFA, "+
+				"so Google 2-Step Verification does not cover them.",
+			pluralUsers(covered), strings.Join(providers, " and "))}
 	}
 	return s
+}
+
+func pluralUsers(n int) string {
+	if n == 1 {
+		return "1 active user"
+	}
+	return fmt.Sprintf("%d active users", n)
+}
+
+// thirdPartyMode reports whether an assignment's SSO mode can send its users
+// to a third-party identity provider. SSO_OFF is the one mode that cannot; a
+// mode the collector does not know counts as one that can.
+func thirdPartyMode(mode string) bool {
+	return mode != "SSO_OFF"
+}
+
+// ssoCoveredUsers counts the active users an SSO assignment sends to a
+// third-party identity provider. An org unit's assignment applies to the
+// org units under it, down to the nearest one with an assignment of its own.
+// A group's assignment applies to its members, including those of nested
+// groups. Whatever the collector cannot place counts as covered: an
+// assignment with no target, an org unit it cannot find, a user with no org
+// unit or ID, and a group member that is the whole customer or has no type.
+// The count can therefore be too high, never too low. A group's SSO_OFF
+// assignment, which can turn SSO off for users in a covered org unit, is
+// not applied, for the same reason.
+func (c *Collector) ssoCoveredUsers(ctx context.Context, scope scanScope, assignments []googleworkspace.SSOAssignment, users []activeUser) (int, error) {
+	unitModes := map[string]string{}
+	var groups []string
+	needUnits := false
+	for _, a := range assignments {
+		switch {
+		case a.TargetGroup != "":
+			if thirdPartyMode(a.SSOMode) {
+				groups = append(groups, a.TargetGroup)
+			}
+		case a.TargetOrgUnit != "":
+			unitModes[a.TargetOrgUnit] = a.SSOMode
+			needUnits = needUnits || thirdPartyMode(a.SSOMode)
+		default:
+			if thirdPartyMode(a.SSOMode) {
+				return len(users), nil
+			}
+		}
+	}
+
+	covered := make([]bool, len(users))
+	if needUnits {
+		units, err := c.listOrgUnits(ctx, scope)
+		if err != nil {
+			return 0, err
+		}
+		pathModes, everyone := orgUnitModes(units, unitModes)
+		if everyone {
+			return len(users), nil
+		}
+		for i, u := range users {
+			covered[i] = u.orgUnitPath == "" || thirdPartyMode(nearestMode(pathModes, u.orgUnitPath))
+		}
+	}
+
+	slices.Sort(groups)
+	for _, group := range slices.Compact(groups) {
+		members := map[string]bool{}
+		everyone := false
+		err := c.client.ListGroupUsers(ctx, strings.TrimPrefix(group, "groups/"), func(batch []googleworkspace.GroupUser) error {
+			for _, m := range batch {
+				if m.Type == "" || m.Type == "CUSTOMER" || m.ID == "" {
+					everyone = true
+				}
+				members[m.ID] = true
+			}
+			return nil
+		})
+		if err != nil {
+			return 0, err
+		}
+		if everyone {
+			return len(users), nil
+		}
+		for i, u := range users {
+			covered[i] = covered[i] || u.id == "" || members[u.id]
+		}
+	}
+
+	count := 0
+	for _, yes := range covered {
+		if yes {
+			count++
+		}
+	}
+	return count, nil
+}
+
+// orgUnitModes maps each org unit path that has an assignment to the
+// assignment's SSO mode. modes is keyed by the assignments' targets, such as
+// orgUnits/03ph8a2z1, where the Directory API writes the ID as id:03ph8a2z1.
+// The root org unit is not in the list, and its ID is the parent ID of the
+// org units under it. everyone is true when an assignment
+// that can send users to a third-party identity provider names an org unit
+// the list does not place.
+func orgUnitModes(units []googleworkspace.OrgUnit, modes map[string]string) (pathModes map[string]string, everyone bool) {
+	paths := map[string]string{}
+	for _, u := range units {
+		if u.ID != "" {
+			paths[orgUnitTarget(u.ID)] = u.Path
+		}
+		if u.ParentPath == "/" && u.ParentID != "" {
+			paths[orgUnitTarget(u.ParentID)] = "/"
+		}
+	}
+	pathModes = map[string]string{}
+	for target, mode := range modes {
+		path := paths[target]
+		if path == "" {
+			if thirdPartyMode(mode) {
+				return nil, true
+			}
+			continue
+		}
+		pathModes[path] = mode
+	}
+	return pathModes, false
+}
+
+// orgUnitTarget is the Cloud Identity name of the org unit with Directory ID
+// id.
+func orgUnitTarget(id string) string {
+	return "orgUnits/" + strings.TrimPrefix(id, "id:")
+}
+
+// nearestMode is the SSO mode of the assignment nearest the org unit at
+// path: its own, or that of the closest org unit above it. It is SSO_OFF
+// when no org unit on the way to the root has an assignment.
+func nearestMode(pathModes map[string]string, path string) string {
+	for {
+		if mode, ok := pathModes[path]; ok {
+			return mode
+		}
+		if path == "/" || path == "" {
+			return "SSO_OFF"
+		}
+		i := strings.LastIndex(path, "/")
+		if i <= 0 {
+			path = "/"
+		} else {
+			path = path[:i]
+		}
+	}
 }
 
 // samlProviders names the identity providers that assignments send users

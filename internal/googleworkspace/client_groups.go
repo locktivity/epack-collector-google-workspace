@@ -87,3 +87,30 @@ func (c *APIClient) ListGroupMembers(ctx context.Context, groupEmail string, cal
 	})
 	return listError(OpMembersList, "listing group members", err)
 }
+
+// ListGroupUsers lists the members of the group with Directory ID groupID,
+// including those it holds through nested groups, by ID and type.
+func (c *APIClient) ListGroupUsers(ctx context.Context, groupID string, callback func([]GroupUser) error) error {
+	call := c.dirGroupMembers.Members.List(groupID).
+		IncludeDerivedMembership(true).
+		MaxResults(maxMembersPerPage).
+		Fields(googleapi.Field("kind,nextPageToken,members(id,type)"))
+
+	err := call.Pages(named(ctx, OpMembersList), func(resp *admin.Members) error {
+		if resp.Kind == "" {
+			return invalidResponse("group members page has no kind")
+		}
+		members := make([]GroupUser, 0, len(resp.Members))
+		for _, m := range resp.Members {
+			if m == nil {
+				continue
+			}
+			members = append(members, GroupUser{ID: m.Id, Type: m.Type})
+		}
+		if len(members) == 0 {
+			return nil
+		}
+		return callback(members)
+	})
+	return listError(OpMembersList, "listing group members", err)
+}

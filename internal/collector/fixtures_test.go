@@ -74,7 +74,8 @@ const (
 	fieldsRoleAssignments = "kind,nextPageToken,items(assignedTo,roleId,scopeType,orgUnitId)"
 	fieldsGroups          = "kind,nextPageToken,groups(email,name,description,directMembersCount,adminCreated)"
 	fieldsMembers         = "kind,nextPageToken,members(email,role,type,status,delivery_settings)"
-	fieldsOrgUnits        = "kind,organizationUnits(orgUnitPath,parentOrgUnitPath,name,description,blockInheritance)"
+	fieldsGroupUsers      = "kind,nextPageToken,members(id,type)"
+	fieldsOrgUnits        = "kind,organizationUnits(orgUnitId,parentOrgUnitId,orgUnitPath,parentOrgUnitPath,name,description,blockInheritance)"
 	fieldsMobile          = "kind,nextPageToken,mobiledevices(type,os,model,email,status,lastSync,encryptionStatus,deviceCompromisedStatus,devicePasswordStatus)"
 	fieldsChromeOS        = "kind,nextPageToken,chromeosdevices(osVersion,model,annotatedUser,status,lastSync)"
 	fieldsDomains         = "kind,domains(domainName,verified,isPrimary)"
@@ -120,6 +121,7 @@ type kitTenant struct {
 	groups            string
 	groupSettings     map[string]string
 	groupMembers      map[string]string
+	groupUsers        map[string]string
 	orgUnits          string
 	mobileDevices     string
 	chromeOSDevices   string
@@ -210,9 +212,9 @@ func cleanTenant() kitTenant {
 			"social@example.com": `{"kind":"admin#directory#members","members":[{"email":"partner@vendor.example","role":"MEMBER","type":"USER","status":"ACTIVE","delivery_settings":"ALL_MAIL"}]}`,
 		},
 		orgUnits: `{"kind":"admin#directory#org_units","organizationUnits":[
-			{"orgUnitPath":"/Eng","parentOrgUnitPath":"/","name":"Eng","description":"Engineering"},
-			{"orgUnitPath":"/Eng/Backend","parentOrgUnitPath":"/Eng","name":"Backend","blockInheritance":true},
-			{"orgUnitPath":"/Sales","parentOrgUnitPath":"/","name":"Sales"}
+			{"orgUnitId":"id:03ph8a2z1","parentOrgUnitId":"id:03ph8a2z0","orgUnitPath":"/Eng","parentOrgUnitPath":"/","name":"Eng","description":"Engineering"},
+			{"orgUnitId":"id:03ph8a2z3","parentOrgUnitId":"id:03ph8a2z1","orgUnitPath":"/Eng/Backend","parentOrgUnitPath":"/Eng","name":"Backend","blockInheritance":true},
+			{"orgUnitId":"id:03ph8a2z2","parentOrgUnitId":"id:03ph8a2z0","orgUnitPath":"/Sales","parentOrgUnitPath":"/","name":"Sales"}
 		]}`,
 		mobileDevices: `{"kind":"admin#directory#mobiledevices","mobiledevices":[
 			{"type":"ANDROID","os":"Android 14","model":"Pixel 8","email":["alice@example.com"],"status":"APPROVED","lastSync":"2026-04-07T10:00:00.000Z","encryptionStatus":"Encrypted","deviceCompromisedStatus":"No compromise detected","devicePasswordStatus":"On"},
@@ -407,6 +409,26 @@ func defaultsOverriddenTenant() kitTenant {
 	return t
 }
 
+// ssoEmptyOrgUnitTenant is the clean tenant with its SSO assignment moved
+// to an org unit no user is in, so every user signs in with Google.
+func ssoEmptyOrgUnitTenant() kitTenant {
+	t := cleanTenant()
+	t.orgUnits = strings.Replace(t.orgUnits, `"name":"Sales"}`, `"name":"Sales"},
+			{"orgUnitId":"id:03ph8a2z4","parentOrgUnitId":"id:03ph8a2z0","orgUnitPath":"/Contractors","parentOrgUnitPath":"/","name":"Contractors"}`, 1)
+	t.ssoAssignments = strings.Replace(t.ssoAssignments, `"orgUnits/03ph8a2z1"`, `"orgUnits/03ph8a2z4"`, 1)
+	return t
+}
+
+// ssoGroupTenant is the clean tenant with its SSO assignment on a group
+// instead of an org unit. The group's members, nested ones included, are
+// given by members.
+func ssoGroupTenant(members string) kitTenant {
+	t := cleanTenant()
+	t.ssoAssignments = `{"inboundSsoAssignments":[{"ssoMode":"SAML_SSO","samlSsoInfo":{"inboundSamlSsoProfile":"inboundSamlSsoProfiles/abc"},"targetGroup":"groups/01x0gk373mzsdfg"}]}`
+	t.groupUsers = map[string]string{"01x0gk373mzsdfg": `{"kind":"admin#directory#members","members":` + members + `}`}
+	return t
+}
+
 // partialReportTenant has a partial usage report for the newest date, with 0
 // passkey users and 0 security keys. The complete report for the day before
 // has both.
@@ -525,6 +547,9 @@ func (t kitTenant) responses() []collectortest.Response {
 	}
 	for email, body := range t.groupMembers {
 		out = append(out, get(apiURL(kitDirectory, "/groups/"+email+"/members", url.Values{"maxResults": {"200"}, "fields": {fieldsMembers}}), body))
+	}
+	for id, body := range t.groupUsers {
+		out = append(out, get(apiURL(kitDirectory, "/groups/"+id+"/members", url.Values{"includeDerivedMembership": {"true"}, "maxResults": {"200"}, "fields": {fieldsGroupUsers}}), body))
 	}
 	for matter, body := range t.vaultHolds {
 		out = append(out, get(apiURL(kitVault, "/matters/"+matter+"/holds", url.Values{"pageSize": {"100"}, "fields": {fieldsVaultHolds}}), body))

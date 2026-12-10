@@ -27,7 +27,8 @@ Trust-level (always):
 Audit and internal add the expanded surfaces (groups, org units, managed
 devices, SAML/domain settings, Vault, OAuth tokens, and the admin / login /
 Drive-sharing audit logs) plus per-resource detail. Trust collects only the
-surfaces above, so it needs only the base scopes. See
+surfaces above, so it needs only the base scopes, plus the org unit and group
+member scopes when an SSO assignment names an org unit or group. See
 [Collection levels](#collection-levels).
 
 ## Collection levels

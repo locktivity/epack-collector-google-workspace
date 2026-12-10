@@ -225,6 +225,8 @@ type GroupSettings struct {
 // overrides inherited policy (the strongest policy-override signal available
 // without the Workspace Policy API).
 type OrgUnit struct {
+	ID               string
+	ParentID         string
 	Path             string
 	ParentPath       string
 	Name             string
@@ -257,6 +259,13 @@ type GroupMember struct {
 	Type             string
 	Status           string
 	DeliverySettings string
+}
+
+// GroupUser is a member of a group, direct or through a nested group, by its
+// Directory ID and member type.
+type GroupUser struct {
+	ID   string
+	Type string
 }
 
 // PasswordPolicy is one tenant password policy read from the Policy API.
@@ -296,6 +305,7 @@ type Client interface {
 	ListGroups(ctx context.Context, customerID string, callback func([]Group) error) error
 	GetGroupSettings(ctx context.Context, groupEmail string) (GroupSettings, error)
 	ListGroupMembers(ctx context.Context, groupEmail string, callback func([]GroupMember) error) error
+	ListGroupUsers(ctx context.Context, groupID string, callback func([]GroupUser) error) error
 	ListOrgUnits(ctx context.Context, customerID string) ([]OrgUnit, error)
 	ListMobileDevices(ctx context.Context, customerID string, callback func([]Device) error) error
 	ListChromeOSDevices(ctx context.Context, customerID string, callback func([]Device) error) error
