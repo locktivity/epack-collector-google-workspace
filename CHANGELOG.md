@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The normalized `device_access.managed_device_required` is now left out with an `unsupported` gap when no Context-Aware Access denial in the lookback window cites device state. Before, it was left out with no gap. The value is still written only as `true`, since the audit logs record only denials and no API reports the access levels assigned to apps.
+
 ## v0.5.6
 
 - `/passwords/policy`, `/sign_in/web_session_duration_max_minutes`, and `/sign_in/less_secure_apps_allowed`, with the normalized `/policy/session_lifetime_max_min`, now leave out each of Google's default policies that an admin policy for the same org unit overrides. Google returns its defaults (type `SYSTEM`, one for each kind of license) beside the admin's policy, and the admin's policy applies to every user in the org unit. A tenant whose root sets a minimum length of 12 is now reported with 12, not the defaults' 8. A default under an org unit or group no admin policy names still counts.

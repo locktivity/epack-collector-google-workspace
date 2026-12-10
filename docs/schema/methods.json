@@ -1,6 +1,6 @@
 {
   "/app_security/authorized_third_party_apps_count": "Reads accounts:num_authorized_apps from the customer usage report.",
-  "/device_access/managed_device_required": "Writes true when a Context-Aware Access deny event in the 90 days before the run sets CAA_DEVICE_STATE, and leaves the value out otherwise.",
+  "/device_access/managed_device_required": "Writes true when a Context-Aware Access deny event in the 90 days before the run sets CAA_DEVICE_STATE. Otherwise it leaves the value out with an unsupported gap, since the logs record only denials.",
   "/lifecycle/account_count": "Reads accounts:num_users from the customer usage report.",
   "/lifecycle/accounts_present": "Checks whether the usage report's accounts:num_users is above 0.",
   "/lifecycle/archived_account_count": "Reads accounts:num_archived_users from the customer usage report.",
