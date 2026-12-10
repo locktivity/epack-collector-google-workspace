@@ -12,7 +12,7 @@ import (
 func (c *APIClient) ListOrgUnits(ctx context.Context, customerID string) ([]OrgUnit, error) {
 	resp, err := c.dirOrgUnits.Orgunits.List(customerID).
 		Type("all").
-		Fields(googleapi.Field("kind,organizationUnits(orgUnitPath,parentOrgUnitPath,name,description,blockInheritance)")).
+		Fields(googleapi.Field("kind,organizationUnits(orgUnitId,parentOrgUnitId,orgUnitPath,parentOrgUnitPath,name,description,blockInheritance)")).
 		Context(named(ctx, OpOrgUnitsList)).
 		Do()
 	if err != nil {
@@ -28,6 +28,8 @@ func (c *APIClient) ListOrgUnits(ctx context.Context, customerID string) ([]OrgU
 			continue
 		}
 		out = append(out, OrgUnit{
+			ID:               ou.OrgUnitId,
+			ParentID:         ou.ParentOrgUnitId,
 			Path:             ou.OrgUnitPath,
 			ParentPath:       ou.ParentOrgUnitPath,
 			Name:             ou.Name,

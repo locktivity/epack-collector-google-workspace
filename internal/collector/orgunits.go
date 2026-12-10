@@ -19,7 +19,7 @@ func (c *Collector) scanOrgUnits(ctx context.Context, scope scanScope, usersByOU
 		return nil
 	}
 
-	units, err := c.client.ListOrgUnits(ctx, scope.customerID)
+	units, err := c.listOrgUnits(ctx, scope)
 	if err != nil {
 		c.warnSurfaceScan("org_units", "admin.directory.orgunit.readonly", "Groups Admin (or Super Admin)", err)
 		c.gaps.leaveOut(failed(err), "/org_units")

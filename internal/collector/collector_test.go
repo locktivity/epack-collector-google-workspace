@@ -70,6 +70,8 @@ type mockClient struct {
 	samlProfiles    []googleworkspace.SAMLProfile
 	samlProfilesErr error
 	ssoAssignments  []googleworkspace.SSOAssignment
+	groupUsers      map[string][]googleworkspace.GroupUser
+	groupUsersErr   error
 	ssoErr          error
 	domains         []googleworkspace.Domain
 	domainsErr      error
@@ -328,6 +330,17 @@ func (m *mockClient) ListGroupMembers(ctx context.Context, groupEmail string, ca
 		return nil
 	}
 	return callback(members)
+}
+
+func (m *mockClient) ListGroupUsers(ctx context.Context, groupID string, callback func([]googleworkspace.GroupUser) error) error {
+	if m.groupUsersErr != nil {
+		return m.groupUsersErr
+	}
+	users := m.groupUsers[groupID]
+	if len(users) == 0 {
+		return nil
+	}
+	return callback(users)
 }
 
 func (m *mockClient) ListContextAwareAccessEvents(ctx context.Context, customerID string, startTime time.Time, callback func([]googleworkspace.ContextAwareAccessEvent) error) error {

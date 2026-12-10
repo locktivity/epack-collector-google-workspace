@@ -273,6 +273,37 @@ func kitSuite() collectortest.Suite {
 				},
 			},
 			{
+				// The assignment's org unit holds no user, so everyone signs
+				// in with Google and the MFA values are written.
+				Name:      "SSO assignment for an org unit with no users",
+				Responses: ssoEmptyOrgUnitTenant().withCustomerKey(),
+				Expect: map[string]map[string]any{idpPosturePath: {
+					"/policy/mfa_required":                           false,
+					"/policy/mfa_required_coverage_pct":              33,
+					"/privileged_access/privileged_mfa_coverage_pct": 100,
+				}},
+			},
+			{
+				// Two engineers, one through a nested group, sign in
+				// through Okta.
+				Name:      "SSO assignment for a group",
+				Responses: ssoGroupTenant(`[{"id":"u3","type":"USER"},{"id":"u7","type":"USER"},{"id":"02xcytpi1n5w7xq","type":"GROUP"}]`).withCustomerKey(),
+				Expect: map[string]map[string]any{idpPosturePath: {
+					"/policy/mfa_required":              collectortest.Absent,
+					"/policy/mfa_required_coverage_pct": collectortest.Absent,
+				}},
+			},
+			{
+				// The group holds only an outside user, so every user of
+				// the tenant signs in with Google.
+				Name:      "SSO assignment for a group of outside users",
+				Responses: ssoGroupTenant(`[{"id":"103482650190827364511","type":"EXTERNAL"}]`).withCustomerKey(),
+				Expect: map[string]map[string]any{idpPosturePath: {
+					"/policy/mfa_required":              false,
+					"/policy/mfa_required_coverage_pct": 33,
+				}},
+			},
+			{
 				Name:      "delegated admin cannot read the tenant record",
 				Responses: delegatedAdminTenant().responses(),
 				Expect: map[string]map[string]any{detailedPath: {
@@ -374,6 +405,9 @@ func oidcSuite() collectortest.Suite {
 	s.Secrets = map[string]string{"ACTIONS_ID_TOKEN_REQUEST_TOKEN": kitRunnerRequestToken}
 	s.Scenarios = []collectortest.Scenario{
 		{Name: "clean", Responses: append(oidcTokenResponses(), cleanTenant().withCustomerKey()...)},
+		{Name: "SSO assignment for an org unit with no users", Responses: append(oidcTokenResponses(), ssoEmptyOrgUnitTenant().withCustomerKey()...), Expect: map[string]map[string]any{
+			idpPosturePath: {"/policy/mfa_required_coverage_pct": 33},
+		}},
 		{
 			Name:          "runner identity rejected",
 			ExpectFailure: componentsdk.CodeAuthFailed,
@@ -390,12 +424,18 @@ func oidcSuite() collectortest.Suite {
 		googleworkspace.OpSignJWT, googleworkspace.OpToken,
 	}
 	s.Required = tokenOps
-	s.Insensitive = tokenOps
+	// A trust run reads the org units only to place the users an SSO
+	// assignment covers. The clean tenant's assignment covers users, and
+	// no change to the org units can lower that count, since an org unit
+	// the collector cannot place counts as covering everyone. The scenario
+	// with an assignment on an empty org unit pins the values they give.
+	s.Insensitive = append(slices.Clone(tokenOps), googleworkspace.OpOrgUnitsList)
 	s.Operations = append(append([]string(nil), tokenOps...),
 		googleworkspace.OpCustomersGet, googleworkspace.OpUsageReportGet, googleworkspace.OpUsersList,
 		googleworkspace.OpRolesList, googleworkspace.OpUserAssignmentsList,
 		googleworkspace.OpAccessEventsList, googleworkspace.OpPoliciesList,
 		googleworkspace.OpSAMLProfilesList, googleworkspace.OpSSOAssignmentsList,
+		googleworkspace.OpOrgUnitsList,
 	)
 	// A trust run writes no domain settings, so no SAML profile shows as
 	// the MFA values every user's Google sign-in gives.

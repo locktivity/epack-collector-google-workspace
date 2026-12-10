@@ -95,8 +95,8 @@ This key grants access to your tenant. Treat it as a credential.
 | Password policy, web session length, less secure apps | `cloud-identity.policies.readonly` | trust |
 | Audit logs (admin, login, token, drive sharing) | `admin.reports.audit.readonly` | audit / internal |
 | Admin roles | `admin.directory.rolemanagement.readonly` | trust, when a delegated admin exists; audit / internal |
-| Groups | `admin.directory.group.readonly`, `admin.directory.group.member.readonly`, `apps.groups.settings` | audit / internal |
-| Org units | `admin.directory.orgunit.readonly` | audit / internal |
+| Groups | `admin.directory.group.readonly`, `admin.directory.group.member.readonly`, `apps.groups.settings` | audit / internal; `admin.directory.group.member.readonly` at trust when an SSO assignment names a group |
+| Org units | `admin.directory.orgunit.readonly` | audit / internal; trust when an SSO assignment names an org unit |
 | Endpoint (devices) | `admin.directory.device.mobile.readonly`, `admin.directory.device.chromeos.readonly` | audit / internal |
 | Domain settings | `admin.directory.domain.readonly` | audit / internal |
 | SSO (SAML profiles and SSO assignments) | `cloud-identity.inboundsso.readonly` | trust |
