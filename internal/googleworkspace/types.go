@@ -74,6 +74,17 @@ type CustomerUsageReport struct {
 	NumLockedUsers    int64
 }
 
+// UserUsageReport holds one user's accounts parameters from a user usage
+// report. A parameter the report leaves out is listed in Missing, and a
+// report with no row for the user lists every parameter.
+type UserUsageReport struct {
+	Warnings []ReportWarning
+	Missing  []string
+
+	NumPasskeysEnrolled int64
+	NumSecurityKeys     int64
+}
+
 // ContextAwareAccessEvent captures the audit fields needed to detect
 // Context-Aware Access deny events that cite device state.
 type ContextAwareAccessEvent struct {
@@ -195,12 +206,15 @@ type Role struct {
 }
 
 // RoleAssignment captures a single role grant to a user. ScopeType is
-// "CUSTOMER" (whole-org) or "ORG_UNIT" (scoped to OrgUnitID).
+// "CUSTOMER" (whole-org) or "ORG_UNIT" (scoped to OrgUnitID). ExpireTime is
+// when the grant ends, or "" for a grant with no end, which Google sends
+// with no expirationDetails.
 type RoleAssignment struct {
 	AssignedTo string
 	RoleID     string
 	ScopeType  string
 	OrgUnitID  string
+	ExpireTime string
 }
 
 // Group captures a Google Workspace group. Settings fields (external-members,
@@ -293,11 +307,36 @@ type LessSecureAppsPolicy struct {
 	Allowed bool // users can reach apps that use less secure sign-in
 }
 
+// FactorPolicy is one policy from the Policy API that sets the 2-Step
+// Verification methods users may sign in with. OrgUnit and Group are the
+// policy's targets, such as orgUnits/03ph8a2z1 and groups/01x0gk37, and
+// SortOrder ranks it: of the policies that apply to a user, the one with the
+// greatest sort order is in force. The collector uses the targets only to
+// place users and never writes them. FactorSet is one of the FactorSet
+// values.
+type FactorPolicy struct {
+	OrgUnit   string
+	Group     string
+	SortOrder float64
+	FactorSet string
+}
+
+// The sets of 2-Step Verification methods a FactorPolicy allows. Only
+// FactorSetPasskeyOnly leaves out every method a user types or receives.
+const (
+	FactorSetAll                            = "ALL"
+	FactorSetNoTelephony                    = "NO_TELEPHONY"
+	FactorSetPasskeyOnly                    = "PASSKEY_ONLY"
+	FactorSetPasskeyPlusSecurityCode        = "PASSKEY_PLUS_SECURITY_CODE"
+	FactorSetPasskeyPlusIPBoundSecurityCode = "PASSKEY_PLUS_IP_BOUND_SECURITY_CODE"
+)
+
 // Client defines the Google Workspace operations needed by the collector.
 type Client interface {
 	SignIn(ctx context.Context) error
 	GetCustomer(ctx context.Context, customerKey string) (Customer, error)
 	GetCustomerUsageReport(ctx context.Context, customerID, date string) (CustomerUsageReport, error)
+	GetUserUsageReport(ctx context.Context, customerID, userKey, date string) (UserUsageReport, error)
 	ListUsers(ctx context.Context, customerKey string, callback func([]User) error) error
 	ListRoles(ctx context.Context, customerID string, callback func([]Role) error) error
 	ListRoleAssignments(ctx context.Context, customerID string, callback func([]RoleAssignment) error) error
@@ -321,4 +360,5 @@ type Client interface {
 	ListPasswordPolicies(ctx context.Context, customerID string, callback func([]PasswordPolicy) error) error
 	ListSessionPolicies(ctx context.Context, customerID string, callback func([]SessionPolicy) error) error
 	ListLessSecureAppsPolicies(ctx context.Context, customerID string, callback func([]LessSecureAppsPolicy) error) error
+	ListFactorPolicies(ctx context.Context, customerID string, callback func([]FactorPolicy) error) error
 }

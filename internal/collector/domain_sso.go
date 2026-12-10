@@ -171,15 +171,7 @@ func (c *Collector) ssoCoveredUsers(ctx context.Context, scope scanScope, assign
 // that can send users to a third-party identity provider names an org unit
 // the list does not place.
 func orgUnitModes(units []googleworkspace.OrgUnit, modes map[string]string) (pathModes map[string]string, everyone bool) {
-	paths := map[string]string{}
-	for _, u := range units {
-		if u.ID != "" {
-			paths[orgUnitTarget(u.ID)] = u.Path
-		}
-		if u.ParentPath == "/" && u.ParentID != "" {
-			paths[orgUnitTarget(u.ParentID)] = "/"
-		}
-	}
+	paths := orgUnitPaths(units)
 	pathModes = map[string]string{}
 	for target, mode := range modes {
 		path := paths[target]
@@ -192,6 +184,22 @@ func orgUnitModes(units []googleworkspace.OrgUnit, modes map[string]string) (pat
 		pathModes[path] = mode
 	}
 	return pathModes, false
+}
+
+// orgUnitPaths maps the Cloud Identity name of each org unit in units, such
+// as orgUnits/03ph8a2z1, to its path. The root org unit is not in the list,
+// and its ID is the parent ID of the org units under it.
+func orgUnitPaths(units []googleworkspace.OrgUnit) map[string]string {
+	paths := map[string]string{}
+	for _, u := range units {
+		if u.ID != "" {
+			paths[orgUnitTarget(u.ID)] = u.Path
+		}
+		if u.ParentPath == "/" && u.ParentID != "" {
+			paths[orgUnitTarget(u.ParentID)] = "/"
+		}
+	}
+	return paths
 }
 
 // orgUnitTarget is the Cloud Identity name of the org unit with Directory ID

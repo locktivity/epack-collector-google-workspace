@@ -103,7 +103,7 @@ func TestNamesPermission(t *testing.T) {
 func TestEveryWorkspaceCallDeclaresItsPermission(t *testing.T) {
 	ops := []string{
 		OpCustomersGet, OpUsersList, OpRolesList, OpRoleAssignmentsList, OpUserAssignmentsList, OpGroupsList, OpMembersList,
-		OpOrgUnitsList, OpMobileDevicesList, OpChromeOSDevicesList, OpDomainsList, OpUsageReportGet,
+		OpOrgUnitsList, OpMobileDevicesList, OpChromeOSDevicesList, OpDomainsList, OpUsageReportGet, OpUserUsageReportGet,
 		OpActivitiesList, OpAccessEventsList, OpGroupSettingsGet, OpSAMLProfilesList, OpSSOAssignmentsList, OpPoliciesList,
 		OpAccessPoliciesList, OpAccessLevelsList, OpVaultMattersList, OpVaultHoldsList, OpSignJWT, OpImpersonate,
 	}
@@ -151,5 +151,87 @@ func TestTokenFailureNamesTheDeniedScope(t *testing.T) {
 		if got := failure.DeniedPermission(); got != tc.want {
 			t.Errorf("%s: DeniedPermission = %q, want %q", tc.name, got, tc.want)
 		}
+	}
+}
+
+// Google leaves allowedSignInFactorSet out when it is ALL. Each policy keeps
+// its targets and sort order, which place the users it applies to.
+func TestAPIClientListFactorPolicies(t *testing.T) {
+	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if got, want := r.URL.Query().Get("filter"), "setting.type.matches('^settings/security.two_step_verification_enforcement_factor$') && customer == \"customers/C01abc23d\""; got != want {
+			t.Fatalf("filter = %q, want %q", got, want)
+		}
+		_, _ = w.Write([]byte(`{"policies":[
+			{"name":"policies/a","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z3uc4wgg","sortOrder":202},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"ALL"}}},
+			{"name":"policies/b","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z3uc4wgg","group":"groups/02et92p01k9hqfa","sortOrder":204.5},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"PASSKEY_ONLY"}}},
+			{"name":"policies/c","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1x9y7w6","sortOrder":203},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{}}}
+		]}`))
+	})
+	var got []FactorPolicy
+	err := client.ListFactorPolicies(context.Background(), "C01abc23d", func(policies []FactorPolicy) error {
+		got = append(got, policies...)
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("ListFactorPolicies() error = %v", err)
+	}
+	want := []FactorPolicy{
+		{OrgUnit: "orgUnits/03ph8a2z3uc4wgg", SortOrder: 202, FactorSet: FactorSetAll},
+		{OrgUnit: "orgUnits/03ph8a2z3uc4wgg", Group: "groups/02et92p01k9hqfa", SortOrder: 204.5, FactorSet: FactorSetPasskeyOnly},
+		{OrgUnit: "orgUnits/03ph8a2z1x9y7w6", SortOrder: 203, FactorSet: FactorSetAll},
+	}
+	if len(got) != len(want) {
+		t.Fatalf("policies = %+v, want %+v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("policy %d = %+v, want %+v", i, got[i], want[i])
+		}
+	}
+}
+
+// A factor set the collector does not know could allow anything, so the
+// read fails.
+func TestAPIClientListFactorPoliciesRejectsAnUnknownSet(t *testing.T) {
+	client := newTestClient(t, policyServer(t, "security.two_step_verification_enforcement_factor", map[string]any{"allowedSignInFactorSet": "PASSKEY_OR_CARRIER_PIGEON"}))
+	err := client.ListFactorPolicies(context.Background(), "C01abc23d", func([]FactorPolicy) error { return nil })
+	if code := componentsdk.Classify(err); code != componentsdk.CodeInvalidResponse {
+		t.Fatalf("error %v has code %q, want invalid_response", err, code)
+	}
+}
+
+func TestAPIClientGetUserUsageReport(t *testing.T) {
+	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if want := "/admin/reports/v1/usage/users/104857600000000000001/dates/2026-04-06"; r.URL.Path != want {
+			t.Fatalf("path = %q, want %q", r.URL.Path, want)
+		}
+		if got := r.URL.Query().Get("parameters"); got != "accounts:num_passkeys_enrolled,accounts:num_security_keys" {
+			t.Fatalf("parameters = %q", got)
+		}
+		if got := r.URL.Query().Get("customerId"); got != "C123" {
+			t.Fatalf("customerId = %q, want C123", got)
+		}
+		_, _ = w.Write([]byte(`{"kind":"admin#reports#usageReports","usageReports":[{"date":"2026-04-06","entity":{"type":"USER"},"parameters":[{"name":"accounts:num_passkeys_enrolled","intValue":"1"},{"name":"accounts:num_security_keys","intValue":"2"}]}]}`))
+	})
+	report, err := client.GetUserUsageReport(context.Background(), "C123", "104857600000000000001", "2026-04-06")
+	if err != nil {
+		t.Fatalf("GetUserUsageReport() error = %v", err)
+	}
+	if report.NumPasskeysEnrolled != 1 || report.NumSecurityKeys != 2 || len(report.Missing) != 0 {
+		t.Fatalf("report = %+v, want 1 passkey and 2 security keys", report)
+	}
+}
+
+// A report with no row for the user lists every parameter as missing.
+func TestAPIClientGetUserUsageReportWithoutARow(t *testing.T) {
+	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"kind":"admin#reports#usageReports"}`))
+	})
+	report, err := client.GetUserUsageReport(context.Background(), "C123", "104857600000000000001", "2026-04-06")
+	if err != nil {
+		t.Fatalf("GetUserUsageReport() error = %v", err)
+	}
+	if len(report.Missing) != len(userReportParameterNames) {
+		t.Fatalf("Missing = %v, want every requested parameter", report.Missing)
 	}
 }

@@ -38,6 +38,13 @@ type mockClient struct {
 	sessionPoliciesErr       error
 	lessSecureAppPolicies    []googleworkspace.LessSecureAppsPolicy
 	lessSecureAppPoliciesErr error
+	factorPolicies           []googleworkspace.FactorPolicy
+	factorPoliciesErr        error
+
+	// userUsageReports answers GetUserUsageReport by user ID. A user with
+	// no entry has no passkey or security key.
+	userUsageReports   map[string]googleworkspace.UserUsageReport
+	userUsageReportErr error
 
 	roles              []googleworkspace.Role
 	rolesErr           error
@@ -228,6 +235,23 @@ func (m *mockClient) ListLessSecureAppsPolicies(ctx context.Context, customerID 
 		return nil
 	}
 	return callback(m.lessSecureAppPolicies)
+}
+
+func (m *mockClient) ListFactorPolicies(ctx context.Context, customerID string, callback func([]googleworkspace.FactorPolicy) error) error {
+	if m.factorPoliciesErr != nil {
+		return m.factorPoliciesErr
+	}
+	if len(m.factorPolicies) == 0 {
+		return nil
+	}
+	return callback(m.factorPolicies)
+}
+
+func (m *mockClient) GetUserUsageReport(ctx context.Context, customerID, userKey, date string) (googleworkspace.UserUsageReport, error) {
+	if m.userUsageReportErr != nil {
+		return googleworkspace.UserUsageReport{}, m.userUsageReportErr
+	}
+	return m.userUsageReports[userKey], nil
 }
 
 func (m *mockClient) ListVaultMatters(ctx context.Context, callback func([]googleworkspace.VaultMatter) error) error {
@@ -1309,8 +1333,15 @@ func TestCollect_IDPPostureOutput(t *testing.T) {
 	}
 	wantInt(t, "PrivilegedAccess.PrivilegedUsersCount", idp.PrivilegedAccess.PrivilegedUsersCount, 2)
 	wantInt(t, "PrivilegedAccess.SuperAdminCount", idp.PrivilegedAccess.SuperAdminCount, 1)
-	if idp.PrivilegedAccess.StandingPrivilegedUsersCount != nil {
-		t.Errorf("PrivilegedAccess.StandingPrivilegedUsersCount = %d, want it left out for a tenant with admins", *idp.PrivilegedAccess.StandingPrivilegedUsersCount)
+	// The super admin has no Super Admin role assignment the run read, and
+	// the delegated admin's role has no end, so both have standing access.
+	wantInt(t, "PrivilegedAccess.StandingPrivilegedUsersCount", idp.PrivilegedAccess.StandingPrivilegedUsersCount, 2)
+	// Neither admin has a passkey or a security key, and the delegated admin
+	// is not enforced in 2-Step Verification.
+	wantInt(t, "PrivilegedAccess.PrivilegedPhishingResistantUserCount", idp.PrivilegedAccess.PrivilegedPhishingResistantUserCount, 0)
+	wantPercentage(t, "PrivilegedAccess.PrivilegedPhishingResistantPct", idp.PrivilegedAccess.PrivilegedPhishingResistantPct, 0)
+	if got := idp.Policy.PhishingResistantRequiredForPrivileged; got == nil || *got {
+		t.Errorf("Policy.PhishingResistantRequiredForPrivileged = %s, want false", showPtr(got))
 	}
 	wantInt(t, "PrivilegedAccess.PrivilegedMFAUserCount", idp.PrivilegedAccess.PrivilegedMFAUserCount, 1)
 	wantPercentage(t, "PrivilegedAccess.PrivilegedMFACoveragePct", idp.PrivilegedAccess.PrivilegedMFACoveragePct, 50)

@@ -25,6 +25,7 @@ const (
 	OpChromeOSDevicesList = "directory.chromeos_devices.list"
 	OpDomainsList         = "directory.domains.list"
 	OpUsageReportGet      = "reports.customer_usage.get"
+	OpUserUsageReportGet  = "reports.user_usage.get"
 	OpActivitiesList      = "reports.activities.list"
 	OpAccessEventsList    = "reports.context_aware_access.list"
 	OpGroupSettingsGet    = "groupssettings.groups.get"

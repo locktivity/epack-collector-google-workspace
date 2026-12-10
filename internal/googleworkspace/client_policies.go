@@ -1,9 +1,11 @@
 package googleworkspace
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -106,13 +108,86 @@ func (c *APIClient) ListLessSecureAppsPolicies(ctx context.Context, customerID s
 	}, callback)
 }
 
-// listSettingValues lists the customer's policies of one setting type, drops
-// each Google default an admin policy overrides (see inForce), parses each
-// remaining one's value with parse, and passes them to callback once every
-// page is read. A policy with no setting value is skipped. Each policy's type,
-// org unit, and group are read only to match defaults to the admin policies
-// that override them; the resource name and CEL query are never read.
+// factorSettingType is the Policy API setting that holds the 2-Step
+// Verification methods users may sign in with. Its dot is unescaped, as in
+// passwordSettingType.
+const factorSettingType = `^settings/security.two_step_verification_enforcement_factor$`
+
+// factorSettingValue mirrors the JSON in a factor policy's setting value.
+// Google leaves allowedSignInFactorSet out when it is ALL, its default.
+type factorSettingValue struct {
+	AllowedSignInFactorSet string `json:"allowedSignInFactorSet"`
+}
+
+var factorSets = []string{
+	FactorSetAll,
+	FactorSetNoTelephony,
+	FactorSetPasskeyOnly,
+	FactorSetPasskeyPlusSecurityCode,
+	FactorSetPasskeyPlusIPBoundSecurityCode,
+}
+
+// ListFactorPolicies lists the in-force policies for the customer that set
+// the 2-Step Verification methods users may sign in with, each with its
+// targets and sort order. A factor set the collector does not know fails
+// the read, since what it allows is unknown.
+func (c *APIClient) ListFactorPolicies(ctx context.Context, customerID string, callback func([]FactorPolicy) error) error {
+	const what = "2-Step Verification methods"
+	policies, err := listPolicies(ctx, c, customerID, factorSettingType, what)
+	if err != nil {
+		return err
+	}
+	out := make([]FactorPolicy, 0, len(policies))
+	for _, policy := range policies {
+		var value factorSettingValue
+		if err := json.Unmarshal(policy.Setting.Value, &value); err != nil {
+			return listError(OpPoliciesList, "listing "+what+" policies", invalidResponse("parsing 2-Step Verification methods setting value: %v", err))
+		}
+		set := cmp.Or(value.AllowedSignInFactorSet, FactorSetAll)
+		if !slices.Contains(factorSets, set) {
+			return listError(OpPoliciesList, "listing "+what+" policies", invalidResponse("a 2-Step Verification methods policy allows the unknown set %q", set))
+		}
+		out = append(out, FactorPolicy{
+			OrgUnit:   policy.PolicyQuery.OrgUnit,
+			Group:     policy.PolicyQuery.Group,
+			SortOrder: policy.PolicyQuery.SortOrder,
+			FactorSet: set,
+		})
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return callback(out)
+}
+
+// listSettingValues lists the customer's policies of one setting type that
+// are in force, as listPolicies does, parses each one's value with parse,
+// and passes them to callback once every page is read.
 func listSettingValues[T any](ctx context.Context, c *APIClient, customerID, settingType, what string, parse func([]byte) (T, error), callback func([]T) error) error {
+	policies, err := listPolicies(ctx, c, customerID, settingType, what)
+	if err != nil {
+		return err
+	}
+	values := make([]T, 0, len(policies))
+	for _, policy := range policies {
+		value, err := parse(policy.Setting.Value)
+		if err != nil {
+			return listError(OpPoliciesList, "listing "+what+" policies", err)
+		}
+		values = append(values, value)
+	}
+	if len(values) == 0 {
+		return nil
+	}
+	return callback(values)
+}
+
+// listPolicies lists the customer's policies of one setting type and drops
+// each Google default an admin policy overrides (see inForce). A policy with
+// no setting value is skipped. Each policy's type, org unit, and group are
+// read only to match defaults to the admin policies that override them; the
+// resource name and CEL query are never read.
+func listPolicies(ctx context.Context, c *APIClient, customerID, settingType, what string) ([]*cloudidentity.Policy, error) {
 	if customerID == "" {
 		customerID = DefaultCustomerKey
 	}
@@ -132,24 +207,13 @@ func listSettingValues[T any](ctx context.Context, c *APIClient, customerID, set
 		return nil
 	})
 	if err != nil {
-		return listError(OpPoliciesList, "listing "+what+" policies", err)
+		return nil, listError(OpPoliciesList, "listing "+what+" policies", err)
 	}
 	policies, err = inForce(policies)
 	if err != nil {
-		return listError(OpPoliciesList, "listing "+what+" policies", err)
+		return nil, listError(OpPoliciesList, "listing "+what+" policies", err)
 	}
-	values := make([]T, 0, len(policies))
-	for _, policy := range policies {
-		value, err := parse(policy.Setting.Value)
-		if err != nil {
-			return listError(OpPoliciesList, "listing "+what+" policies", err)
-		}
-		values = append(values, value)
-	}
-	if len(values) == 0 {
-		return nil
-	}
-	return callback(values)
+	return policies, nil
 }
 
 // inForce drops each Google default (a SYSTEM policy) that an admin policy

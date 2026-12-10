@@ -211,14 +211,21 @@ func (c *Collector) Collect(ctx context.Context, level componentsdk.Level) (*Org
 
 	audit := level.AtLeast(componentsdk.LevelAudit)
 	var roles adminRoles
-	if audit || (scanErr == nil && userScan.superAdmins < len(userScan.admins)) {
+	if audit || (scanErr == nil && len(userScan.admins) > 0) {
 		c.status("Scanning admin roles and assignments...")
 		roles = c.readAdminRoles(ctx, scope, scanErr, userScan.admins)
 	}
 	if scanErr == nil {
-		posture.counts.privileged, posture.counts.privileged2SVEnrolled, posture.counts.privilegedUnread = countPrivileged(userScan.admins, roles)
-		if posture.counts.privilegedUnread > 0 {
-			posture.counts.privilegedErr = cmp.Or(roles.rolesErr, roles.assignmentsErr, roles.unreadErr)
+		n := &posture.counts
+		rolesErr := cmp.Or(roles.rolesErr, roles.assignmentsErr, roles.unreadErr)
+		n.privileged, n.privileged2SVEnrolled, n.privilegedUnread = countPrivileged(userScan.admins, roles)
+		if n.privilegedUnread > 0 {
+			n.privilegedErr = rolesErr
+		}
+		var unread int
+		n.standing, n.standingPresent, unread = countStanding(userScan.admins, roles)
+		if unread > 0 {
+			n.standingWhy, n.standingUnread = failed(rolesErr), unread
 		}
 	}
 	if audit {
@@ -277,6 +284,10 @@ func (c *Collector) Collect(ctx context.Context, level componentsdk.Level) (*Org
 	c.status("Scanning domain and SSO settings...")
 	sso := c.readSSO(ctx, scope, userScan.active, scanErr)
 	posture.thirdPartySSO = sso.thirdPartySSO
+	if scanErr == nil {
+		c.status("Scanning privileged users' passkeys and 2-Step Verification methods...")
+		c.readPrivilegedSignIn(ctx, scope, posture, roles.privilegedAdmins(userScan.admins), reportDate, reportErr)
+	}
 	posture.DomainSettings = c.scanDomainSettings(ctx, scope, sso)
 
 	c.status("Scanning password policy...")
@@ -377,10 +388,10 @@ type activeUser struct {
 }
 
 // adminUser is an active user with isAdmin or isDelegatedAdmin set. super
-// is isAdmin, and enrolled is isEnrolledIn2Sv.
+// is isAdmin, enrolled is isEnrolledIn2Sv, and enforced is isEnforcedIn2Sv.
 type adminUser struct {
-	id              string
-	super, enrolled bool
+	id, orgUnitPath           string
+	super, enrolled, enforced bool
 }
 
 type deviceAccessScanResult struct {
@@ -471,7 +482,10 @@ func (c *Collector) scanUsers(ctx context.Context, scope scanScope) (userScanRes
 				isPrivileged = true
 			}
 			if isPrivileged {
-				admins = append(admins, adminUser{id: user.ID, super: user.IsAdmin, enrolled: user.IsEnrolledIn2Sv})
+				admins = append(admins, adminUser{
+					id: user.ID, orgUnitPath: user.OrgUnitPath,
+					super: user.IsAdmin, enrolled: user.IsEnrolledIn2Sv, enforced: user.IsEnforcedIn2Sv,
+				})
 				if user.IsEnrolledIn2Sv {
 					privileged2SVEnrolled++
 				}
@@ -641,7 +655,10 @@ type adminRoles struct {
 // role assignments. The customer's list holds only the roles assigned to a
 // user directly, so each delegated admin's own assignments, which add the
 // roles their groups hold, are read one admin at a time. A trust run writes
-// no admin rows, so it reads only those.
+// no admin rows, so it reads only those, and each super admin's own
+// assignments, for the times they end. Google does not let a group hold the
+// Super Admin role, so at audit the customer's list holds every super
+// admin's.
 func (c *Collector) readAdminRoles(ctx context.Context, scope scanScope, scanErr error, admins []adminUser) adminRoles {
 	r := adminRoles{byID: make(map[string]googleworkspace.Role)}
 	r.rolesErr = c.client.ListRoles(ctx, scope.customerID, func(roles []googleworkspace.Role) error {
@@ -682,7 +699,7 @@ func (c *Collector) readAdminRoles(ctx context.Context, scope scanScope, scanErr
 		}
 	}
 	for _, a := range admins {
-		if a.super {
+		if a.super && scope.level.AtLeast(componentsdk.LevelAudit) {
 			continue
 		}
 		var held []googleworkspace.RoleAssignment
@@ -712,14 +729,12 @@ func (c *Collector) readAdminRoles(ctx context.Context, scope scanScope, scanErr
 func countPrivileged(admins []adminUser, roles adminRoles) (privileged, enrolled *int, unread int) {
 	var n, mfa int
 	for _, a := range admins {
-		switch {
-		case a.super:
-		case roles.assignments == nil, roles.unread[a.id] != nil:
+		yes, known := roles.privileged(a)
+		if !known {
 			unread++
 			continue
-		case !slices.ContainsFunc(roles.assignments[a.id], func(ra googleworkspace.RoleAssignment) bool {
-			return slices.ContainsFunc(roles.byID[ra.RoleID].Privileges, writePrivilege) || roles.byID[ra.RoleID].IsSuperAdmin
-		}):
+		}
+		if !yes {
 			continue
 		}
 		n++
@@ -731,6 +746,65 @@ func countPrivileged(admins []adminUser, roles adminRoles) (privileged, enrolled
 		return nil, nil, unread
 	}
 	return &n, &mfa, 0
+}
+
+// privileged reports whether admin a is privileged, as countPrivileged
+// says, and false for known when a's roles were needed but not read.
+func (r adminRoles) privileged(a adminUser) (yes, known bool) {
+	switch {
+	case a.super:
+		return true, true
+	case r.assignments == nil, r.unread[a.id] != nil:
+		return false, false
+	}
+	return slices.ContainsFunc(r.assignments[a.id], r.privilegedAssignment), true
+}
+
+// privilegedAssignment reports whether a grants a role that holds a write
+// privilege or is the Super Admin role.
+func (r adminRoles) privilegedAssignment(a googleworkspace.RoleAssignment) bool {
+	role := r.byID[a.RoleID]
+	return role.IsSuperAdmin || slices.ContainsFunc(role.Privileges, writePrivilege)
+}
+
+// countStanding counts the privileged admins with standing access: those
+// who hold a privileged assignment with no end time. A super admin with no
+// Super Admin role assignment among those read counts too, since no end
+// time can be read for their access. count is nil when any admin's
+// assignments were not read, and unread then counts those admins. present
+// is then still true when a known admin has standing access, and otherwise
+// nil.
+func countStanding(admins []adminUser, roles adminRoles) (count *int, present *bool, unread int) {
+	var n int
+	for _, a := range admins {
+		privileged, known := roles.privileged(a)
+		switch {
+		case known && !privileged:
+			continue
+		case !known, roles.assignments == nil, roles.unread[a.id] != nil:
+			unread++
+			continue
+		}
+		held := roles.assignments[a.id]
+		standing := slices.ContainsFunc(held, func(ra googleworkspace.RoleAssignment) bool {
+			return ra.ExpireTime == "" && roles.privilegedAssignment(ra)
+		})
+		if a.super && !slices.ContainsFunc(held, func(ra googleworkspace.RoleAssignment) bool {
+			return roles.byID[ra.RoleID].IsSuperAdmin
+		}) {
+			standing = true
+		}
+		if standing {
+			n++
+		}
+	}
+	switch {
+	case unread == 0:
+		return &n, boolPtr(n > 0), 0
+	case n > 0:
+		return nil, boolPtr(true), unread
+	}
+	return nil, nil, unread
 }
 
 // writePrivilege reports whether the admin role privilege named name can

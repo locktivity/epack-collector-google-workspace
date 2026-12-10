@@ -87,51 +87,65 @@ func TestToIDPPostureWritesNullOverNoPrivilegedUsers(t *testing.T) {
 	}
 }
 
-// An admin role can be assigned until a set time, and the collector does not
-// read those times. For a tenant with admins, the standing values are left
-// out with a not_read gap, and the count gets its gap only at audit. A tenant
-// with no admins has no standing admins either.
+// The standing values are written as countStanding counts them, the count
+// from the audit level. When some admins' assignments were not read, the
+// count is left out with a partial gap, and the present flag is too unless
+// a known admin has standing access. A tenant with no admins has no
+// standing admins either.
 func TestToIDPPostureStandingAdminValues(t *testing.T) {
-	standing := []string{"/privileged_access/standing_privileged_users_present", "/privileged_access/standing_privileged_users_count"}
+	const (
+		present = "/privileged_access/standing_privileged_users_present"
+		count   = "/privileged_access/standing_privileged_users_count"
+	)
+	unreadErr := componentsdk.CodeError(componentsdk.CodePermissionDenied, errors.New("listing a user's role assignments"))
+	cases := []struct {
+		name        string
+		standing    *int
+		present     *bool
+		unread      int
+		wantPresent *bool
+		wantGaps    []string
+	}{
+		{name: "known", standing: intPtr(2), present: boolPtr(true), wantPresent: boolPtr(true)},
+		{name: "no admins", standing: intPtr(0), present: boolPtr(false), wantPresent: boolPtr(false)},
+		{name: "unread, one known standing", present: boolPtr(true), unread: 1, wantPresent: boolPtr(true), wantGaps: []string{count}},
+		{name: "unread, none known standing", unread: 2, wantGaps: []string{count, present}},
+	}
 	for _, level := range []componentsdk.Level{componentsdk.LevelTrust, componentsdk.LevelAudit} {
-		for _, admins := range []int{3, 0} {
+		for _, tc := range cases {
 			posture := postureWithCounts(level)
-			posture.Admins.PrivilegedUsersCount = intPtr(admins)
-			posture.counts.privileged = intPtr(admins)
+			posture.counts.standing, posture.counts.standingPresent = tc.standing, tc.present
+			if tc.unread > 0 {
+				posture.counts.standingWhy, posture.counts.standingUnread = failed(unreadErr), tc.unread
+			}
 			rec := &componentsdk.Recorder{}
 			c := NewWithClient(Config{AdminEmail: "admin@example.com", Recorder: rec}, &mockClient{})
 			pa := posture.ToIDPPosture().PrivilegedAccess
 			c.recordIDPPostureGaps(posture, level)
-			gaps := map[string]componentsdk.Code{}
+			if showPtr(pa.StandingPrivilegedUsersPresent) != showPtr(tc.wantPresent) {
+				t.Errorf("%s, %s: present = %s, want %s", level, tc.name, showPtr(pa.StandingPrivilegedUsersPresent), showPtr(tc.wantPresent))
+			}
+			wantCount := tc.standing
+			if level != componentsdk.LevelAudit {
+				wantCount = nil
+			}
+			if showPtr(pa.StandingPrivilegedUsersCount) != showPtr(wantCount) {
+				t.Errorf("%s, %s: count = %s, want %s", level, tc.name, showPtr(pa.StandingPrivilegedUsersCount), showPtr(wantCount))
+			}
+			gaps := map[string]componentsdk.Gap{}
 			for _, g := range rec.Gaps() {
 				if g.Path == idpPosturePath {
-					gaps[g.Pointer] = g.Code
+					gaps[g.Pointer] = g
 				}
 			}
-			if admins > 0 {
-				if pa.StandingPrivilegedUsersPresent != nil || pa.StandingPrivilegedUsersCount != nil {
-					t.Errorf("%s, %d admins: standing = %s and %s, want both left out", level, admins, showPtr(pa.StandingPrivilegedUsersPresent), showPtr(pa.StandingPrivilegedUsersCount))
-				}
-				want := map[string]componentsdk.Code{standing[0]: componentsdk.CodeNotRead}
-				if level == componentsdk.LevelAudit {
-					want[standing[1]] = componentsdk.CodeNotRead
-				}
-				for _, pointer := range standing {
-					if gaps[pointer] != want[pointer] {
-						t.Errorf("%s, %d admins: %s gap = %q, want %q", level, admins, pointer, gaps[pointer], want[pointer])
-					}
-				}
-				continue
-			}
-			if pa.StandingPrivilegedUsersPresent == nil || *pa.StandingPrivilegedUsersPresent {
-				t.Errorf("%s, no admins: standing_privileged_users_present = %s, want false", level, showPtr(pa.StandingPrivilegedUsersPresent))
-			}
-			if level == componentsdk.LevelAudit {
-				wantInt(t, "StandingPrivilegedUsersCount", pa.StandingPrivilegedUsersCount, 0)
-			}
-			for _, pointer := range standing {
-				if code, ok := gaps[pointer]; ok {
-					t.Errorf("%s, no admins: %s has a %s gap, want none", level, pointer, code)
+			for _, pointer := range []string{present, count} {
+				g, ok := gaps[pointer]
+				want := slices.Contains(tc.wantGaps, pointer) && (pointer == present || level == componentsdk.LevelAudit)
+				switch {
+				case ok != want:
+					t.Errorf("%s, %s: gap at %s = %t, want %t", level, tc.name, pointer, ok, want)
+				case ok && (g.Code != componentsdk.CodePermissionDenied || g.Unmeasured != tc.unread):
+					t.Errorf("%s, %s: gap at %s = %s over %d unmeasured, want permission_denied over %d", level, tc.name, pointer, g.Code, g.Unmeasured, tc.unread)
 				}
 			}
 		}

@@ -898,3 +898,27 @@ func TestAPIClientListActivitiesKeepsOnlyTheRequestedEvents(t *testing.T) {
 		})
 	}
 }
+
+// Google sends expirationDetails only for an assignment that ends.
+func TestAPIClientListRoleAssignmentsReadsTheEndTime(t *testing.T) {
+	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if got := r.URL.Query().Get("fields"); got != roleAssignmentFields {
+			t.Fatalf("fields = %q, want %q", got, roleAssignmentFields)
+		}
+		_, _ = w.Write([]byte(`{"kind":"admin#directory#roleAssignments","items":[
+			{"assignedTo":"u1","roleId":"1","scopeType":"CUSTOMER"},
+			{"assignedTo":"u2","roleId":"2","scopeType":"CUSTOMER","expirationDetails":{"expireTime":"2026-05-01T00:00:00Z"}}
+		]}`))
+	})
+	var got []RoleAssignment
+	err := client.ListRoleAssignments(context.Background(), "C123", func(batch []RoleAssignment) error {
+		got = append(got, batch...)
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("ListRoleAssignments() error = %v", err)
+	}
+	if len(got) != 2 || got[0].ExpireTime != "" || got[1].ExpireTime != "2026-05-01T00:00:00Z" {
+		t.Fatalf("assignments = %+v, want no end time and then 2026-05-01T00:00:00Z", got)
+	}
+}

@@ -71,7 +71,7 @@ func (c *APIClient) ListUserRoleAssignments(ctx context.Context, customerID, use
 	return listError(OpUserAssignmentsList, "listing a user's role assignments", err)
 }
 
-const roleAssignmentFields = "kind,nextPageToken,items(assignedTo,roleId,scopeType,orgUnitId)"
+const roleAssignmentFields = "kind,nextPageToken,items(assignedTo,roleId,scopeType,orgUnitId,expirationDetails)"
 
 func roleAssignmentPage(callback func([]RoleAssignment) error) func(*admin.RoleAssignments) error {
 	return func(resp *admin.RoleAssignments) error {
@@ -83,12 +83,16 @@ func roleAssignmentPage(callback func([]RoleAssignment) error) func(*admin.RoleA
 			if a == nil {
 				continue
 			}
-			assignments = append(assignments, RoleAssignment{
+			assignment := RoleAssignment{
 				AssignedTo: a.AssignedTo,
 				RoleID:     strconv.FormatInt(a.RoleId, 10),
 				ScopeType:  a.ScopeType,
 				OrgUnitID:  a.OrgUnitId,
-			})
+			}
+			if a.ExpirationDetails != nil {
+				assignment.ExpireTime = a.ExpirationDetails.ExpireTime
+			}
+			assignments = append(assignments, assignment)
 		}
 		if len(assignments) == 0 {
 			return nil
