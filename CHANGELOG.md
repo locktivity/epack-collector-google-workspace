@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.5.10
+
+- The collector is built on Go 1.27.5.
+- The collector is built with Go 1.27.5, which fixes GO-2026-7038 in encoding/json and GO-2026-7049, GO-2026-7051 and GO-2026-7052 in net/http.
+
 ## v0.5.9
 
 - Builds with Go 1.26.12 and golang.org/x/net v0.64.0, which fix three net/http vulnerabilities (GO-2026-7049, GO-2026-7051, GO-2026-7052). v0.5.8 was tagged but never released, since govulncheck stopped it.
