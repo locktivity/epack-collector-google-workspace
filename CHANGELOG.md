@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.5.7
+
 - The normalized `device_access.managed_device_required` is now left out with an `unsupported` gap when no Context-Aware Access denial in the lookback window cites device state. Before, it was left out with no gap. The value is still written only as `true`, since the audit logs record only denials and no API reports the access levels assigned to apps.
 
 ## v0.5.6
