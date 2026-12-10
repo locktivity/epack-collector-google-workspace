@@ -328,3 +328,45 @@ func TestRolesUnreadWithoutDelegatedAdmins(t *testing.T) {
 		}
 	}
 }
+
+// Context-Aware Access logs record only denials, so with no denial that
+// cites device state the value is left out with a gap, never written false.
+func TestManagedDeviceRequiredGapWithoutDeviceDenials(t *testing.T) {
+	cases := map[string]struct {
+		events  []googleworkspace.ContextAwareAccessEvent
+		wantGap bool
+	}{
+		"no denials":               {wantGap: true},
+		"a denial with no device":  {events: []googleworkspace.ContextAwareAccessEvent{{UserEmail: "bob@example.com", Application: "Drive"}}, wantGap: true},
+		"a denial on device state": {events: []googleworkspace.ContextAwareAccessEvent{{UserEmail: "bob@example.com", Application: "Gmail", DeviceState: "Unmanaged"}}},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			client := &mockClient{
+				users:                    []googleworkspace.User{{ID: "u1", PrimaryEmail: "admin@example.com", IsAdmin: true, IsEnrolledIn2Sv: true}},
+				contextAwareAccessEvents: tc.events,
+			}
+			rec := &componentsdk.Recorder{}
+			c := NewWithClient(Config{AdminEmail: "admin@example.com", Recorder: rec}, client)
+			posture, err := c.Collect(t.Context(), componentsdk.LevelTrust)
+			if err != nil {
+				t.Fatal(err)
+			}
+			posture.OrgDomain = strPtr("example.com")
+			da := posture.ToIDPPosture().DeviceAccess
+			c.recordIDPPostureGaps(posture, componentsdk.LevelTrust)
+			var gap *componentsdk.Gap
+			for _, g := range rec.Gaps() {
+				if g.Path == idpPosturePath && g.Pointer == "/device_access/managed_device_required" {
+					gap = &g
+				}
+			}
+			switch {
+			case tc.wantGap && (da != nil || gap == nil || gap.Code != componentsdk.CodeUnsupported):
+				t.Errorf("device_access = %+v, gap = %+v; want the value left out with unsupported", da, gap)
+			case !tc.wantGap && (da == nil || da.ManagedDeviceRequired == nil || !*da.ManagedDeviceRequired || gap != nil):
+				t.Errorf("device_access = %+v, gap = %+v; want true with no gap", da, gap)
+			}
+		})
+	}
+}

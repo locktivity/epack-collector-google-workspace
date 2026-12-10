@@ -125,7 +125,8 @@ type IDPPostureDeviceAccess struct {
 // device_access.managed_device_required is written only as a positive
 // signal, when Context-Aware Access deny events cite device state. Those
 // audit logs record only denials, and a denial in monitor mode looks the
-// same as one in active mode.
+// same as one in active mode. Without such an event the value is left out
+// with an unsupported gap.
 func (o *OrgPosture) ToIDPPosture() *IDPPosture {
 	if o.OrgDomain == nil {
 		return nil
@@ -385,6 +386,7 @@ const (
 	idleTimeout     = "Google Workspace has no idle timeout for sign-in sessions. The Policy API's session controls set only a web session length."
 	adminFactors    = "The Policy API gives each org unit's and group's allowed 2-Step Verification methods in security.two_step_verification_enforcement_factor, which this collector does not read. It needs the cloud-identity.policies.readonly scope."
 	adminDevices    = "No Google Workspace API reports the Context-Aware Access levels assigned to apps."
+	noDeviceDenials = "No Context-Aware Access denial in the lookback window cites device state. The audit logs record only denials, and no Google Workspace API reports the access levels assigned to apps, so the collector cannot tell whether a managed device is required."
 	roleExpiration  = "The Directory API gives the time an admin role assignment ends in expirationDetails.expireTime, which this collector does not read. It needs the admin.directory.rolemanagement.readonly scope."
 	appPasswords    = "Google Workspace does not report whether users can sign in to mail and calendar apps with app passwords."
 )
@@ -462,6 +464,9 @@ func (c *Collector) recordIDPPostureGaps(posture *OrgPosture, level componentsdk
 			continue
 		}
 		c.gaps.rec.NotCollectedCode(componentsdk.Location{Path: idpPosturePath, Pointer: u.pointer}, u.code, u.reason)
+	}
+	if da := posture.DeviceAccess; da != nil && !da.ManagedDeviceRequirementEvidenced {
+		c.gaps.rec.NotCollectedCode(idpLocation("/device_access/managed_device_required"), componentsdk.CodeUnsupported, noDeviceDenials)
 	}
 	if privileged := n.privileged; (privileged != nil && *privileged > 0) || (n.privilegedErr != nil && superAdmins) {
 		for _, pointer := range standing {
