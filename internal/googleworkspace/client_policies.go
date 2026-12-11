@@ -28,8 +28,8 @@ const passwordSettingType = `^settings/security.password$`
 // come from the Policy API supported-settings reference rather than generated
 // code.
 type passwordSettingValue struct {
-	MinimumLength              int    `json:"minimumLength"`
-	MaximumLength              int    `json:"maximumLength"`
+	MinimumLength              *int   `json:"minimumLength"`
+	MaximumLength              *int   `json:"maximumLength"`
 	AllowedStrength            string `json:"allowedStrength"`
 	EnforceRequirementsAtLogin bool   `json:"enforceRequirementsAtLogin"`
 	AllowReuse                 bool   `json:"allowReuse"`
@@ -47,9 +47,12 @@ func (c *APIClient) ListPasswordPolicies(ctx context.Context, customerID string,
 		if err := json.Unmarshal(raw, &value); err != nil {
 			return PasswordPolicy{}, invalidResponse("parsing password setting value: %v", err)
 		}
+		if value.MinimumLength == nil || value.MaximumLength == nil {
+			return PasswordPolicy{}, invalidResponse("a password policy has no minimumLength or maximumLength")
+		}
 		return PasswordPolicy{
-			MinimumLength:              value.MinimumLength,
-			MaximumLength:              value.MaximumLength,
+			MinimumLength:              *value.MinimumLength,
+			MaximumLength:              *value.MaximumLength,
 			AllowedStrength:            value.AllowedStrength,
 			EnforceRequirementsAtLogin: value.EnforceRequirementsAtLogin,
 			AllowReuse:                 value.AllowReuse,
@@ -184,7 +187,7 @@ func listSettingValues[T any](ctx context.Context, c *APIClient, customerID, set
 
 // listPolicies lists the customer's policies of one setting type and drops
 // each Google default an admin policy overrides (see inForce). A policy with
-// no setting value is skipped. Each policy's type, org unit, and group are
+// no setting value fails the read, since what it sets is unknown. Each policy's type, org unit, and group are
 // read only to match defaults to the admin policies that override them; the
 // resource name and CEL query are never read.
 func listPolicies(ctx context.Context, c *APIClient, customerID, settingType, what string) ([]*cloudidentity.Policy, error) {
@@ -199,8 +202,11 @@ func listPolicies(ctx context.Context, c *APIClient, customerID, settingType, wh
 	var policies []*cloudidentity.Policy
 	err := call.Pages(named(ctx, OpPoliciesList), func(resp *cloudidentity.ListPoliciesResponse) error {
 		for _, policy := range resp.Policies {
-			if policy == nil || policy.Setting == nil || len(policy.Setting.Value) == 0 {
+			if policy == nil {
 				continue
+			}
+			if policy.Setting == nil || len(policy.Setting.Value) == 0 || string(policy.Setting.Value) == "null" {
+				return invalidResponse("a %s policy has no setting value", what)
 			}
 			policies = append(policies, policy)
 		}

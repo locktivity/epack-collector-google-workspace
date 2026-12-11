@@ -539,9 +539,9 @@ func newAuthenticator(ctx context.Context, config AuthConfig, transport http.Rou
 }
 
 // authorized returns a client that sends through the SDK transport with a
-// token from src.
+// token from src, and fails an answer without a field requiredFields lists.
 func (a *authenticator) authorized(src oauth2.TokenSource) *http.Client {
-	return &http.Client{Transport: &oauth2.Transport{Source: src, Base: a.transport}}
+	return &http.Client{Transport: &oauth2.Transport{Source: src, Base: requireFields{next: a.transport}}}
 }
 
 // federatedTokenSource exchanges the runner's identity for a token that acts as
@@ -591,7 +591,9 @@ func (a *authenticator) delegates(subject string) bool {
 func (a *authenticator) jwtConfig(subject string, scopes []string) (*jwt.Config, error) {
 	cfg, err := google.JWTConfigFromJSON([]byte(a.config.CredentialsJSON), scopes...)
 	if err != nil {
-		return nil, err
+		// The secret holds no usable key, so the operator replaces the
+		// secret, as for a key Google rejects.
+		return nil, componentsdk.CodeError(componentsdk.CodeAuthFailed, fmt.Errorf("GOOGLE_SERVICE_ACCOUNT_JSON is not a service account key: %w", err))
 	}
 	if subject != "" {
 		cfg.Subject = subject

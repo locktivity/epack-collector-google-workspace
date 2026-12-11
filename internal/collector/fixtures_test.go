@@ -173,16 +173,16 @@ func cleanTenant() kitTenant {
 		},
 		userPages: []string{
 			`{"kind":"admin#directory#users","nextPageToken":"page-2","users":[
-				{"id":"u1","primaryEmail":"admin@example.com","isAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-08T09:00:00.000Z","orgUnitPath":"/","creationTime":"2024-01-02T03:04:05.000Z","agreedToTerms":true},
-				{"id":"u2","primaryEmail":"helpdesk@example.com","isDelegatedAdmin":true,"isEnrolledIn2Sv":true,"lastLoginTime":"2026-04-06T09:00:00.000Z","orgUnitPath":"/Eng","creationTime":"2024-02-02T03:04:05.000Z","agreedToTerms":true},
-				{"id":"u3","primaryEmail":"alice@example.com","isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-07T09:00:00.000Z","orgUnitPath":"/Eng/Backend","creationTime":"2024-03-02T03:04:05.000Z","agreedToTerms":true,"ipWhitelisted":true},
-				{"id":"u4","primaryEmail":"bob@example.com","lastLoginTime":"2025-12-01T09:00:00.000Z","orgUnitPath":"/Sales","creationTime":"2024-04-02T03:04:05.000Z","agreedToTerms":true,"changePasswordAtNextLogin":true},
-				{"id":"u5","primaryEmail":"carol@example.com","suspended":true,"isAdmin":true,"lastLoginTime":"2026-01-02T09:00:00.000Z","orgUnitPath":"/Sales","creationTime":"2024-05-02T03:04:05.000Z"}
+				{"id":"u1","primaryEmail":"admin@example.com","isAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-08T09:00:00.000Z","orgUnitPath":"/","creationTime":"2024-01-02T03:04:05.000Z","agreedToTerms":true,"suspended":false,"archived":false,"isDelegatedAdmin":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false},
+				{"id":"u2","primaryEmail":"helpdesk@example.com","isDelegatedAdmin":true,"isEnrolledIn2Sv":true,"lastLoginTime":"2026-04-06T09:00:00.000Z","orgUnitPath":"/Eng","creationTime":"2024-02-02T03:04:05.000Z","agreedToTerms":true,"suspended":false,"archived":false,"isAdmin":false,"isEnforcedIn2Sv":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false},
+				{"id":"u3","primaryEmail":"alice@example.com","isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-07T09:00:00.000Z","orgUnitPath":"/Eng/Backend","creationTime":"2024-03-02T03:04:05.000Z","agreedToTerms":true,"ipWhitelisted":true,"suspended":false,"archived":false,"isAdmin":false,"isDelegatedAdmin":false,"changePasswordAtNextLogin":false},
+				{"id":"u4","primaryEmail":"bob@example.com","lastLoginTime":"2025-12-01T09:00:00.000Z","orgUnitPath":"/Sales","creationTime":"2024-04-02T03:04:05.000Z","agreedToTerms":true,"changePasswordAtNextLogin":true,"suspended":false,"archived":false,"isAdmin":false,"isDelegatedAdmin":false,"isEnrolledIn2Sv":false,"isEnforcedIn2Sv":false,"ipWhitelisted":false},
+				{"id":"u5","primaryEmail":"carol@example.com","suspended":true,"isAdmin":true,"lastLoginTime":"2026-01-02T09:00:00.000Z","orgUnitPath":"/Sales","creationTime":"2024-05-02T03:04:05.000Z","archived":false,"isDelegatedAdmin":false,"isEnrolledIn2Sv":false,"isEnforcedIn2Sv":false,"agreedToTerms":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false}
 			]}`,
 			`{"kind":"admin#directory#users","users":[
-				{"id":"u6","primaryEmail":"dave@example.com","archived":true,"lastLoginTime":"1970-01-01T00:00:00.000Z","orgUnitPath":"/Sales","creationTime":"2024-06-02T03:04:05.000Z"},
-				{"id":"u7","primaryEmail":"eve@example.com","isEnrolledIn2Sv":true,"lastLoginTime":"2026-03-25T09:00:00.000Z","orgUnitPath":"/Eng","creationTime":"2024-07-02T03:04:05.000Z","agreedToTerms":true},
-				{"id":"u8","primaryEmail":"frank@example.com","lastLoginTime":"1970-01-01T00:00:00.000Z","orgUnitPath":"/Eng","creationTime":"2026-04-01T03:04:05.000Z"}
+				{"id":"u6","primaryEmail":"dave@example.com","archived":true,"lastLoginTime":"1970-01-01T00:00:00.000Z","orgUnitPath":"/Sales","creationTime":"2024-06-02T03:04:05.000Z","suspended":false,"isAdmin":false,"isDelegatedAdmin":false,"isEnrolledIn2Sv":false,"isEnforcedIn2Sv":false,"agreedToTerms":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false},
+				{"id":"u7","primaryEmail":"eve@example.com","isEnrolledIn2Sv":true,"lastLoginTime":"2026-03-25T09:00:00.000Z","orgUnitPath":"/Eng","creationTime":"2024-07-02T03:04:05.000Z","agreedToTerms":true,"suspended":false,"archived":false,"isAdmin":false,"isDelegatedAdmin":false,"isEnforcedIn2Sv":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false},
+				{"id":"u8","primaryEmail":"frank@example.com","lastLoginTime":"1970-01-01T00:00:00.000Z","orgUnitPath":"/Eng","creationTime":"2026-04-01T03:04:05.000Z","suspended":false,"archived":false,"isAdmin":false,"isDelegatedAdmin":false,"isEnrolledIn2Sv":false,"isEnforcedIn2Sv":false,"agreedToTerms":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false}
 			]}`,
 		},
 		roles: `{"kind":"admin#directory#roles","items":[
@@ -307,9 +307,9 @@ func emptyTenant() kitTenant {
 		t.reports = append(t.reports, kitReport{date: date, body: `{"kind":"admin#reports#usageReports","warnings":[{"code":"DATA_NOT_AVAILABLE","message":"Data is not available for date ` + date + ` for application accounts."}]}`})
 	}
 	t.userPages = []string{`{"kind":"admin#directory#users","users":[
-		{"id":"u1","primaryEmail":"admin@example.com","isAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-08T09:00:00.000Z","orgUnitPath":"/","creationTime":"2026-04-01T03:04:05.000Z","agreedToTerms":true}
+		{"id":"u1","primaryEmail":"admin@example.com","isAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-08T09:00:00.000Z","orgUnitPath":"/","creationTime":"2026-04-01T03:04:05.000Z","agreedToTerms":true,"suspended":false,"archived":false,"isDelegatedAdmin":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false}
 	]}`}
-	t.roles = `{"kind":"admin#directory#roles","items":[{"roleId":"1","roleName":"_SEED_ADMIN_ROLE","isSystemRole":true,"isSuperAdminRole":true}]}`
+	t.roles = `{"kind":"admin#directory#roles","items":[{"roleId":"1","roleName":"_SEED_ADMIN_ROLE","isSystemRole":true,"isSuperAdminRole":true,"rolePrivileges":[{"privilegeName":"SUPER_ADMIN","serviceId":"01ci93xb3tmzyin"}]}]}`
 	t.roleAssignments = `{"kind":"admin#directory#roleAssignments","items":[{"assignedTo":"u1","roleId":"1","scopeType":"CUSTOMER"}]}`
 	t.accessEvents = `{"kind":"admin#reports#activities"}`
 	t.accessPolicies = `{}`
@@ -375,9 +375,9 @@ func reportLagTenant() kitTenant {
 		"accounts:num_authorized_apps": 2, "accounts:num_locked_users": 0,
 	})}}
 	users := `{"kind":"admin#directory#users","users":[
-		{"id":"u1","primaryEmail":"admin@example.com","isAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-08T09:00:00.000Z","orgUnitPath":"/"}`
+		{"id":"u1","primaryEmail":"admin@example.com","isAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-08T09:00:00.000Z","orgUnitPath":"/","suspended":false,"archived":false,"isDelegatedAdmin":false,"agreedToTerms":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false}`
 	for i := 2; i <= 7; i++ {
-		users += fmt.Sprintf(`,{"id":"u%d","primaryEmail":"user%d@example.com","isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-07T09:00:00.000Z","orgUnitPath":"/Eng"}`, i, i)
+		users += fmt.Sprintf(`,{"id":"u%d","primaryEmail":"user%d@example.com","isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,"lastLoginTime":"2026-04-07T09:00:00.000Z","orgUnitPath":"/Eng","suspended":false,"archived":false,"isAdmin":false,"isDelegatedAdmin":false,"agreedToTerms":false,"ipWhitelisted":false,"changePasswordAtNextLogin":false}`, i, i)
 	}
 	t.userPages = []string{users + `]}`}
 	t.userReportDate = "2026-04-07"
@@ -473,7 +473,7 @@ func ssoGroupTenant(members string) kitTenant {
 // passkey nor a security key.
 func passkeyAdminsTenant() kitTenant {
 	t := ssoEmptyOrgUnitTenant()
-	t.userPages[0] = strings.Replace(t.userPages[0], `"isDelegatedAdmin":true,"isEnrolledIn2Sv":true,`, `"isDelegatedAdmin":true,"isEnrolledIn2Sv":true,"isEnforcedIn2Sv":true,`, 1)
+	t.userPages[0] = strings.Replace(t.userPages[0], `"isAdmin":false,"isEnforcedIn2Sv":false,"ipWhitelisted":false`, `"isAdmin":false,"isEnforcedIn2Sv":true,"ipWhitelisted":false`, 1)
 	t.factorPolicies = `{"policies":[
 		{"name":"policies/ggg","customer":"customers/C123","type":"SYSTEM","policyQuery":{"orgUnit":"orgUnits/03ph8a2z0","sortOrder":100.00002},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"ALL"}}},
 		{"name":"policies/hhh","customer":"customers/C123","type":"ADMIN","policyQuery":{"orgUnit":"orgUnits/03ph8a2z1","sortOrder":202},"setting":{"type":"settings/security.two_step_verification_enforcement_factor","value":{"allowedSignInFactorSet":"PASSKEY_ONLY"}}},

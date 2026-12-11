@@ -101,6 +101,12 @@ func (c *Collector) scanEndpoint(ctx context.Context, scope scanScope) *Endpoint
 			if row.Compliant == nil {
 				c.gaps.leaveOut(noStatus, itemPointer("/endpoint/inventory", i, "compliant"))
 			}
+			if row.Encrypted == nil {
+				c.gaps.leaveOut(failed(invalidResponse("Google reported no encryption status for a mobile device")), itemPointer("/endpoint/inventory", i, "encrypted"))
+			}
+			if row.ScreenLockEnforced == nil {
+				c.gaps.leaveOut(failed(invalidResponse("Google reported no password status for a mobile device")), itemPointer("/endpoint/inventory", i, "screen_lock_enforced"))
+			}
 		}
 	}
 	return result

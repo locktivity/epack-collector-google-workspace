@@ -48,6 +48,12 @@ func (c *APIClient) ListAccessLevels(ctx context.Context, policyName string, cal
 			if level == nil {
 				continue
 			}
+			switch {
+			case level.Basic == nil && level.Custom == nil:
+				return invalidResponse("an access level is neither basic nor custom")
+			case level.Basic != nil && len(level.Basic.Conditions) == 0:
+				return invalidResponse("a basic access level has no conditions")
+			}
 			levels = append(levels, mapAccessLevel(level))
 		}
 		if len(levels) == 0 {

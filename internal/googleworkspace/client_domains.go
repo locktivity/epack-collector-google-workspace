@@ -91,5 +91,8 @@ func (c *APIClient) ListDomains(ctx context.Context, customerID string) ([]Domai
 			IsPrimary:  d.IsPrimary,
 		})
 	}
+	if len(out) == 0 {
+		return nil, invalidResponse("the domains list is empty, though it always holds the primary domain")
+	}
 	return out, nil
 }

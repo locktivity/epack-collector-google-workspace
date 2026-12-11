@@ -10,47 +10,60 @@
       "type": "string",
       "const": "1.0.0",
       "x-epack-label": "Schema version",
-      "x-epack-summary": "Version of the artifact format. Always 1.0.0 for this collector."
+      "x-epack-summary": "Version of the artifact format. Always 1.0.0 for this collector.",
+      "x-epack-kind": "identifier",
+      "x-epack-topic": "context"
     },
     "collected_at": {
       "type": "string",
       "format": "date-time",
       "description": "Timestamp when the collector ran.",
       "x-epack-label": "Collection time",
-      "x-epack-summary": "UTC timestamp of when the collector ran."
+      "x-epack-summary": "UTC timestamp of when the collector ran.",
+      "x-epack-kind": "date",
+      "x-epack-topic": "context"
     },
     "collected_at_level": {
       "type": "string",
       "enum": ["trust", "audit", "internal"],
       "description": "Collection level the artifact was produced at. Audit and internal additions are strictly additive; the schema version stays 1.0.0 (the collector binary version carries the level-aware signal).",
       "x-epack-label": "Collection level",
-      "x-epack-summary": "How deep the collection ran."
+      "x-epack-summary": "How deep the collection ran.",
+      "x-epack-kind": "enum",
+      "x-epack-topic": "context"
     },
     "usage_report_date": {
       "type": ["string", "null"],
       "format": "date",
       "description": "Date of the Google Workspace usage report snapshot (typically yesterday). Null when no usage report could be read.",
       "x-epack-label": "Usage report date",
-      "x-epack-summary": "Date of the usage report the report-based values come from. It is usually a few days before the run."
+      "x-epack-summary": "Date of the usage report the report-based values come from. It is usually a few days before the run.",
+      "x-epack-kind": "date",
+      "x-epack-topic": "context"
     },
     "provider": {
       "type": "string",
       "const": "google-workspace",
       "x-epack-label": "Provider",
-      "x-epack-summary": "Source system. Always google-workspace."
+      "x-epack-summary": "Source system. Always google-workspace.",
+      "x-epack-kind": "identifier",
+      "x-epack-topic": "context"
     },
     "org_domain": {
       "type": ["string", "null"],
       "description": "Primary domain of the Google Workspace tenant. Null when the tenant record could not be read; only a Super Admin can read it.",
       "x-epack-label": "Organization domain",
-      "x-epack-summary": "Primary domain of the Google Workspace tenant."
+      "x-epack-summary": "Primary domain of the Google Workspace tenant.",
+      "x-epack-kind": "identifier"
     },
     "customer_id": {
       "type": ["string", "null"],
       "x-epack-level": "audit",
       "description": "Google Workspace customer ID (audit and above). Null when the tenant record could not be read; only a Super Admin can read it.",
       "x-epack-label": "Customer ID",
-      "x-epack-summary": "Google Workspace customer ID."
+      "x-epack-summary": "Google Workspace customer ID.",
+      "x-epack-kind": "identifier",
+      "x-epack-topic": "context"
     },
     "users": {
       "type": "object",
@@ -63,7 +76,8 @@
           "description": "Total user accounts, from the usage report.",
           "x-epack-label": "Total users",
           "x-epack-summary": "User accounts in the tenant in every state, from the usage report. The usage report percentages are taken over this count.",
-          "x-epack-method": "Reads accounts:num_users from the customer usage report for the newest day Google has published, up to 10 days back."
+          "x-epack-method": "Reads accounts:num_users from the customer usage report for the newest day Google has published, up to 10 days back.",
+          "x-epack-kind": "count"
         },
         "suspended": {
           "type": ["integer", "null"],
@@ -72,7 +86,9 @@
           "description": "Suspended user accounts, from the usage report.",
           "x-epack-label": "Suspended users",
           "x-epack-summary": "Suspended accounts, from the usage report. A suspended user cannot sign in, and their data is kept.",
-          "x-epack-method": "Reads accounts:num_suspended_users from the customer usage report."
+          "x-epack-method": "Reads accounts:num_suspended_users from the customer usage report.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access"
         },
         "archived": {
           "type": ["integer", "null"],
@@ -81,7 +97,9 @@
           "description": "Archived user accounts, from the usage report.",
           "x-epack-label": "Archived users",
           "x-epack-summary": "Archived accounts, from the usage report. An archived user cannot sign in, and their data is kept for retention.",
-          "x-epack-method": "Reads accounts:num_archived_users from the customer usage report."
+          "x-epack-method": "Reads accounts:num_archived_users from the customer usage report.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access"
         },
         "active": {
           "type": ["integer", "null"],
@@ -89,7 +107,9 @@
           "description": "Active (not suspended or archived) users in the live Directory scan. The live percentages are calculated against it.",
           "x-epack-label": "Active users",
           "x-epack-summary": "Users who are not suspended or archived, from the live Directory scan. The live percentages are taken over this count.",
-          "x-epack-method": "Counts the Directory users that are neither suspended nor archived."
+          "x-epack-method": "Counts the Directory users that are neither suspended nor archived.",
+          "x-epack-kind": "count",
+          "x-epack-empty": "No active users"
         },
         "locked_pct": {
           "type": ["number", "null"],
@@ -100,7 +120,9 @@
           "description": "Percentage of users currently locked out.",
           "x-epack-label": "Locked-out users",
           "x-epack-summary": "Share of total users who are locked out, from the usage report.",
-          "x-epack-method": "Divides the usage report's accounts:num_locked_users by its accounts:num_users."
+          "x-epack-method": "Divides the usage report's accounts:num_locked_users by its accounts:num_users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access"
         },
         "inactive_pct": {
           "type": ["number", "null"],
@@ -110,7 +132,9 @@
           "description": "Percentage of active users inactive for 90+ days (from Directory API lastLoginTime).",
           "x-epack-label": "Inactive users",
           "x-epack-summary": "Share of active users with no sign-in in the last 90 days, from the live Directory scan. A user who has never signed in counts as inactive.",
-          "x-epack-method": "Counts the active users whose Directory lastLoginTime is more than 90 days before the run, or who never signed in, out of all active users."
+          "x-epack-method": "Counts the active users whose Directory lastLoginTime is more than 90 days before the run, or who never signed in, out of all active users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access"
         },
         "inactive_days": {
           "type": "integer",
@@ -118,7 +142,9 @@
           "description": "Inactivity threshold in days.",
           "x-epack-label": "Inactivity threshold",
           "x-epack-summary": "Days without a sign-in after which a user counts as inactive. It is 90.",
-          "x-epack-method": "Writes the fixed 90-day threshold of the inactivity count."
+          "x-epack-method": "Writes the fixed 90-day threshold of the inactivity count.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         },
         "inventory": {
           "type": "array",
@@ -134,68 +160,107 @@
                 "type": "string",
                 "description": "The user's primary email address.",
                 "x-epack-label": "User email",
-                "x-epack-summary": "Primary email address of the user."
+                "x-epack-summary": "Primary email address of the user.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-personal": true
               },
               "suspended": {
                 "type": "boolean",
                 "description": "Whether the account is suspended.",
                 "x-epack-label": "Suspended",
-                "x-epack-summary": "Whether the account is suspended."
+                "x-epack-summary": "Whether the account is suspended.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Suspended",
+                "x-epack-off": "Active"
               },
               "archived": {
                 "type": "boolean",
                 "description": "Whether the account is archived.",
                 "x-epack-label": "Archived",
-                "x-epack-summary": "Whether the account is archived. An archived user cannot sign in."
+                "x-epack-summary": "Whether the account is archived. An archived user cannot sign in.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Archived",
+                "x-epack-off": "Not archived"
               },
               "org_unit_path": {
                 "type": "string",
                 "description": "Path of the org unit the user belongs to.",
                 "x-epack-label": "Org unit",
-                "x-epack-summary": "Path of the org unit the user belongs to. Policies such as 2-step verification enforcement apply by org unit."
+                "x-epack-summary": "Path of the org unit the user belongs to. Policies such as 2-step verification enforcement apply by org unit.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access"
               },
               "created_at": {
                 "type": "string",
                 "format": "date-time",
                 "description": "When the account was created.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "Account creation timestamp."
+                "x-epack-summary": "Account creation timestamp.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context"
               },
               "agreed_to_terms": {
                 "type": "boolean",
                 "description": "Whether the user has accepted the Google Workspace terms of service.",
                 "x-epack-label": "Agreed to terms",
-                "x-epack-summary": "Whether the user has accepted the Google Workspace terms of service. A user accepts them at the first sign-in."
+                "x-epack-summary": "Whether the user has accepted the Google Workspace terms of service. A user accepts them at the first sign-in.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "context",
+                "x-epack-on": "Agreed",
+                "x-epack-off": "Not agreed"
               },
               "ip_allowlisted": {
                 "type": "boolean",
                 "description": "Whether the user's IP address is subject to Google's deprecated IP allowlist setting.",
                 "x-epack-label": "IP allowlisted",
-                "x-epack-summary": "Whether the user's IP address is subject to Google's deprecated IP allowlist setting."
+                "x-epack-summary": "Whether the user's IP address is subject to Google's deprecated IP allowlist setting.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Allowlisted",
+                "x-epack-off": "Not allowlisted"
               },
               "2sv_enrolled": {
                 "type": "boolean",
                 "description": "Whether the user is enrolled in 2-step verification.",
                 "x-epack-label": "Two-step enrolled",
-                "x-epack-summary": "Whether the user has set up 2-step verification."
+                "x-epack-summary": "Whether the user has set up 2-step verification.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Enrolled",
+                "x-epack-off": "Not enrolled"
               },
               "2sv_enforced": {
                 "type": "boolean",
                 "description": "Whether a policy requires 2-step verification for the user.",
                 "x-epack-label": "Two-step required",
-                "x-epack-summary": "Whether a policy requires 2-step verification for the user."
+                "x-epack-summary": "Whether a policy requires 2-step verification for the user.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Required",
+                "x-epack-off": "Not required"
               },
               "active_7d": {
                 "type": "boolean",
                 "description": "Whether the user last signed in within the 7 days before the run.",
                 "x-epack-label": "Active in 7 days",
-                "x-epack-summary": "Whether the user signed in within the 7 days before the run."
+                "x-epack-summary": "Whether the user signed in within the 7 days before the run.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Active",
+                "x-epack-off": "Inactive"
               },
               "active_30d": {
                 "type": "boolean",
                 "description": "Whether the user last signed in within the 30 days before the run.",
                 "x-epack-label": "Active in 30 days",
-                "x-epack-summary": "Whether the user signed in within the 30 days before the run."
+                "x-epack-summary": "Whether the user signed in within the 30 days before the run.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Active",
+                "x-epack-off": "Inactive"
               },
               "last_login_at": {
                 "type": "string",
@@ -203,25 +268,35 @@
                 "description": "When the user last signed in. Absent when the user has never signed in.",
                 "x-epack-label": "Last login",
                 "x-epack-summary": "When the user last signed in.",
-                "x-epack-level": "internal"
+                "x-epack-level": "internal",
+                "x-epack-kind": "date"
               },
               "change_password_at_next_login": {
                 "type": "boolean",
                 "description": "Whether the user must change their password at the next sign-in.",
                 "x-epack-label": "Password change pending",
                 "x-epack-summary": "Whether the user must change their password at the next sign-in. An admin often sets this after a password reset.",
-                "x-epack-level": "internal"
+                "x-epack-level": "internal",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Required",
+                "x-epack-off": "Not required"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "identity_access"
         },
         "truncated_inventory": {
           "type": "boolean",
           "description": "True when the per-user inventory was capped (50,000 rows, ACTIVE-first then email ascending). Omitted when within the cap.",
           "x-epack-label": "User inventory truncated",
           "x-epack-summary": "Whether the user list was capped at 50,000 rows. Active users are kept first.",
-          "x-epack-level": "audit"
+          "x-epack-level": "audit",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_inventory_dropped": {
           "type": "integer",
@@ -229,12 +304,15 @@
           "description": "Number of user inventory rows dropped by the cap. Omitted when within the cap.",
           "x-epack-label": "User rows dropped",
           "x-epack-summary": "Users left out of the list by the cap.",
-          "x-epack-level": "audit"
+          "x-epack-level": "audit",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Users",
-      "x-epack-summary": "User population and account-status metrics."
+      "x-epack-summary": "User population and account-status metrics.",
+      "x-epack-topic": "identity_access"
     },
     "activity": {
       "type": "object",
@@ -248,7 +326,10 @@
           "x-epack-denominator": "/users/active",
           "description": "Percentage of active users who logged in within the last 7 days, from the live Directory scan.",
           "x-epack-label": "Active in 7 days",
-          "x-epack-summary": "Share of active users who signed in within the last 7 days, from the live Directory scan."
+          "x-epack-summary": "Share of active users who signed in within the last 7 days, from the live Directory scan.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         },
         "active_30d_pct": {
           "type": ["number", "null"],
@@ -257,12 +338,16 @@
           "x-epack-denominator": "/users/active",
           "description": "Percentage of active users who logged in within the last 30 days, from the live Directory scan.",
           "x-epack-label": "Active in 30 days",
-          "x-epack-summary": "Share of active users who signed in within the last 30 days, from the live Directory scan."
+          "x-epack-summary": "Share of active users who signed in within the last 30 days, from the live Directory scan.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Login activity",
-      "x-epack-summary": "Shares of active users who signed in recently, from the live Directory scan."
+      "x-epack-summary": "Shares of active users who signed in recently, from the live Directory scan.",
+      "x-epack-topic": "context"
     },
     "authentication": {
       "type": "object",
@@ -276,7 +361,10 @@
           "description": "Percentage of active users enrolled in 2-step verification, from the live Directory scan.",
           "x-epack-label": "Two-step enrolled",
           "x-epack-summary": "Share of active users who have set up 2-step verification, from the live Directory scan. It counts users whether or not a policy requires it.",
-          "x-epack-method": "Counts the active Directory users with isEnrolledIn2Sv set, out of all active users."
+          "x-epack-method": "Counts the active Directory users with isEnrolledIn2Sv set, out of all active users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/9176657"
         },
         "2sv_enforced_pct": {
           "type": ["number", "null"],
@@ -286,7 +374,10 @@
           "description": "Percentage of active users with 2-step verification enforced by policy, from the live Directory scan.",
           "x-epack-label": "Two-step required",
           "x-epack-summary": "Share of active users whom a policy requires to use 2-step verification, from the live Directory scan.",
-          "x-epack-method": "Counts the active Directory users with isEnforcedIn2Sv set, out of all active users."
+          "x-epack-method": "Counts the active Directory users with isEnforcedIn2Sv set, out of all active users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/9176657"
         },
         "2sv_protected_pct": {
           "type": ["number", "null"],
@@ -297,7 +388,10 @@
           "description": "Percentage of users actually protected by 2-step verification.",
           "x-epack-label": "Two-step protected",
           "x-epack-summary": "Share of total users protected by 2-step verification, from the usage report.",
-          "x-epack-method": "Divides the usage report's accounts:num_users_2sv_protected by its accounts:num_users."
+          "x-epack-method": "Divides the usage report's accounts:num_users_2sv_protected by its accounts:num_users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification"
         },
         "passkey_users_pct": {
           "type": ["number", "null"],
@@ -308,7 +402,10 @@
           "description": "Percentage of users with passkeys enrolled.",
           "x-epack-label": "Passkey users",
           "x-epack-summary": "Share of total users with a passkey, from the usage report. Passkeys resist phishing.",
-          "x-epack-method": "Divides the usage report's accounts:num_users_with_passkeys_enrolled by its accounts:num_users."
+          "x-epack-method": "Divides the usage report's accounts:num_users_with_passkeys_enrolled by its accounts:num_users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings"
         },
         "security_keys_total": {
           "type": ["integer", "null"],
@@ -317,12 +414,17 @@
           "description": "Total number of registered security keys across the tenant.",
           "x-epack-label": "Security keys",
           "x-epack-summary": "Hardware security keys registered across the tenant, from the usage report. One user can register several.",
-          "x-epack-method": "Reads accounts:num_security_keys from the customer usage report."
+          "x-epack-method": "Reads accounts:num_security_keys from the customer usage report.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Two-step verification",
-      "x-epack-summary": "Adoption and enforcement of 2-step verification and passkeys. The enrolled and required shares are over active users, and the protected and passkey shares over total users."
+      "x-epack-summary": "Adoption and enforcement of 2-step verification and passkeys. The enrolled and required shares are over active users, and the protected and passkey shares over total users.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification"
     },
     "admins": {
       "type": "object",
@@ -338,7 +440,10 @@
           "description": "Number of unique active privileged users across super admin and delegated admin roles.",
           "x-epack-label": "Privileged users",
           "x-epack-summary": "Active users with a super admin or delegated admin role. Each user counts once.",
-          "x-epack-method": "Counts the active Directory users with isAdmin or isDelegatedAdmin set."
+          "x-epack-method": "Counts the active Directory users with isAdmin or isDelegatedAdmin set.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
         },
         "super_admin_count": {
           "type": ["integer", "null"],
@@ -351,7 +456,10 @@
           "description": "Number of active super administrators.",
           "x-epack-label": "Super admins",
           "x-epack-summary": "Active super admins. A super admin has full control of the tenant.",
-          "x-epack-method": "Counts the active Directory users with isAdmin set."
+          "x-epack-method": "Counts the active Directory users with isAdmin set.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
         },
         "delegated_admin_count": {
           "type": ["integer", "null"],
@@ -364,7 +472,10 @@
           "description": "Number of active delegated administrators.",
           "x-epack-label": "Delegated admins",
           "x-epack-summary": "Active users with a delegated admin role. A delegated role grants a limited set of admin privileges.",
-          "x-epack-method": "Counts the active Directory users with isDelegatedAdmin set."
+          "x-epack-method": "Counts the active Directory users with isDelegatedAdmin set.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
         },
         "privileged_users_2sv_enrolled_pct": {
           "type": ["number", "null"],
@@ -379,7 +490,10 @@
           "description": "Percentage of active privileged users enrolled in 2-step verification.",
           "x-epack-label": "Admin two-step enrolled",
           "x-epack-summary": "Share of active privileged users who have set up 2-step verification.",
-          "x-epack-method": "Counts the active privileged users with isEnrolledIn2Sv set, out of all active privileged users."
+          "x-epack-method": "Counts the active privileged users with isEnrolledIn2Sv set, out of all active privileged users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins"
         },
         "privileged_users_2sv_enforced_pct": {
           "type": ["number", "null"],
@@ -394,7 +508,10 @@
           "description": "Percentage of active privileged users with 2-step verification enforced.",
           "x-epack-label": "Admin two-step required",
           "x-epack-summary": "Share of active privileged users whom a policy requires to use 2-step verification. An admin who is enrolled but not required can turn 2-step verification off.",
-          "x-epack-method": "Counts the active privileged users with isEnforcedIn2Sv set, out of all active privileged users."
+          "x-epack-method": "Counts the active privileged users with isEnforcedIn2Sv set, out of all active privileged users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/about-2sv-enforcement-for-admins"
         },
         "inventory": {
           "type": "array",
@@ -410,51 +527,79 @@
                 "type": "string",
                 "description": "The admin's primary email address.",
                 "x-epack-label": "Admin email",
-                "x-epack-summary": "Primary email address of the privileged user."
+                "x-epack-summary": "Primary email address of the privileged user.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-personal": true
               },
               "super_admin": {
                 "type": "boolean",
                 "description": "Whether the user is a super administrator.",
                 "x-epack-label": "Super admin",
-                "x-epack-summary": "Whether the user is a super admin."
+                "x-epack-summary": "Whether the user is a super admin.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Yes",
+                "x-epack-off": "No"
               },
               "delegated_admin": {
                 "type": "boolean",
                 "description": "Whether the user holds a delegated admin role.",
                 "x-epack-label": "Delegated admin",
-                "x-epack-summary": "Whether the user holds a delegated admin role."
+                "x-epack-summary": "Whether the user holds a delegated admin role.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Yes",
+                "x-epack-off": "No"
               },
               "2sv_enrolled": {
                 "type": "boolean",
                 "description": "Whether the admin is enrolled in 2-step verification.",
                 "x-epack-label": "Two-step enrolled",
-                "x-epack-summary": "Whether the admin has set up 2-step verification."
+                "x-epack-summary": "Whether the admin has set up 2-step verification.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Enrolled",
+                "x-epack-off": "Not enrolled"
               },
               "2sv_enforced": {
                 "type": "boolean",
                 "description": "Whether a policy requires 2-step verification for the admin.",
                 "x-epack-label": "Two-step required",
-                "x-epack-summary": "Whether a policy requires 2-step verification for the admin."
+                "x-epack-summary": "Whether a policy requires 2-step verification for the admin.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Required",
+                "x-epack-off": "Not required"
               },
               "roles": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "x-epack-kind": "identifier"
                 },
                 "description": "Names of the admin roles assigned to the user, and for a delegated admin those assigned to a group the user is in. Absent when the role assignments could not be read.",
                 "x-epack-label": "Roles",
-                "x-epack-summary": "Admin roles granted to the user, such as User Management Admin."
+                "x-epack-summary": "Admin roles granted to the user, such as User Management Admin.",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/1219251"
               },
               "org_unit_scoped": {
                 "type": "boolean",
                 "description": "Whether any of the admin role grants is limited to an org unit.",
                 "x-epack-label": "Org-unit scoped",
                 "x-epack-summary": "Whether any of the admin's role grants is limited to an org unit.",
-                "x-epack-level": "internal"
+                "x-epack-level": "internal",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-on": "Scoped",
+                "x-epack-off": "Whole org"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
         },
         "custom_roles": {
           "type": "array",
@@ -470,29 +615,42 @@
                 "type": "string",
                 "description": "Role name.",
                 "x-epack-label": "Role name",
-                "x-epack-summary": "Name of the custom admin role."
+                "x-epack-summary": "Name of the custom admin role.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/2406043"
               },
               "description": {
                 "type": "string",
                 "description": "Role description.",
                 "x-epack-label": "Role description",
-                "x-epack-summary": "Description of the role."
+                "x-epack-summary": "Description of the role.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/2406043"
               },
               "privilege_count": {
                 "type": "integer",
                 "minimum": 0,
                 "description": "Number of privileges the role grants.",
                 "x-epack-label": "Privileges",
-                "x-epack-summary": "Privileges the custom role grants."
+                "x-epack-summary": "Privileges the custom role grants.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/1219251"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/2406043"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Administrators",
-      "x-epack-summary": "Privileged account counts and their 2-step verification coverage."
+      "x-epack-summary": "Privileged account counts and their 2-step verification coverage.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/users/about-administrator-roles"
     },
     "passwords": {
       "type": "object",
@@ -507,7 +665,10 @@
           "description": "Percentage of users with weak passwords.",
           "x-epack-label": "Weak passwords",
           "x-epack-summary": "Share of total users with a password rated weak, from the usage report.",
-          "x-epack-method": "Divides the usage report's accounts:num_users_password_strength_weak by its accounts:num_users."
+          "x-epack-method": "Divides the usage report's accounts:num_users_password_strength_weak by its accounts:num_users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
         },
         "password_length_non_compliant_pct": {
           "type": ["number", "null"],
@@ -518,7 +679,10 @@
           "description": "Percentage of users with passwords that do not meet length requirements.",
           "x-epack-label": "Short passwords",
           "x-epack-summary": "Share of total users whose password is shorter than the length policy requires, from the usage report.",
-          "x-epack-method": "Divides the usage report's accounts:num_users_password_length_non_compliant by its accounts:num_users."
+          "x-epack-method": "Divides the usage report's accounts:num_users_password_length_non_compliant by its accounts:num_users.",
+          "x-epack-kind": "percent",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
         },
         "policy": {
           "type": "object",
@@ -534,7 +698,10 @@
               "description": "Smallest minimum password length across every policy in force.",
               "x-epack-label": "Minimum length",
               "x-epack-summary": "Shortest password any policy in force accepts.",
-              "x-epack-method": "Takes the smallest minimumLength of the security.password policies from the Policy API."
+              "x-epack-method": "Takes the smallest minimumLength of the security.password policies from the Policy API.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
             },
             "maximum_length": {
               "type": "integer",
@@ -543,28 +710,44 @@
               "description": "Largest maximum password length across every policy in force.",
               "x-epack-label": "Maximum length",
               "x-epack-summary": "Longest password any policy in force accepts.",
-              "x-epack-method": "Takes the largest maximumLength of the security.password policies from the Policy API."
+              "x-epack-method": "Takes the largest maximumLength of the security.password policies from the Policy API.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
             },
             "allowed_strength": {
               "type": "string",
               "enum": ["strong", "weak"],
               "description": "strong only when every policy in force requires strong passwords. weak when any policy permits weak ones.",
               "x-epack-label": "Strength requirement",
-              "x-epack-summary": "Whether every policy in force requires a strong password. Google Workspace has no setting for character classes."
+              "x-epack-summary": "Whether every policy in force requires a strong password. Google Workspace has no setting for character classes.",
+              "x-epack-kind": "enum",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
             },
             "enforce_requirements_at_login": {
               "type": "boolean",
               "description": "True only when every policy in force binds users who already have a password. False means a non-compliant password survives until its owner changes it.",
               "x-epack-label": "Applies to existing users",
               "x-epack-summary": "Whether every policy in force applies to users who already have a password. When false, an old password that breaks the rules stays valid until its owner changes it.",
-              "x-epack-method": "Checks that every security.password policy from the Policy API sets enforceRequirementsAtLogin."
+              "x-epack-method": "Checks that every security.password policy from the Policy API sets enforceRequirementsAtLogin.",
+              "x-epack-kind": "status",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users",
+              "x-epack-on": "Enforced at next sign-in",
+              "x-epack-off": "New passwords only"
             },
             "allow_reuse": {
               "type": "boolean",
               "description": "True when any policy in force permits reusing a previous password.",
               "x-epack-label": "Password reuse",
               "x-epack-summary": "Whether any policy in force lets a user set a previous password again.",
-              "x-epack-method": "Checks whether any security.password policy from the Policy API sets allowReuse."
+              "x-epack-method": "Checks whether any security.password policy from the Policy API sets allowReuse.",
+              "x-epack-kind": "status",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users",
+              "x-epack-on": "Reuse allowed",
+              "x-epack-off": "Reuse blocked"
             },
             "expiration_days": {
               "type": "integer",
@@ -572,7 +755,10 @@
               "description": "Longest password expiration across every policy in force. 0 means passwords never expire, which is the weakest setting.",
               "x-epack-label": "Expiration",
               "x-epack-summary": "Longest time in days a password can be used before it must change, across the policies in force. 0 means passwords never expire.",
-              "x-epack-method": "Takes the longest expirationDuration of the security.password policies in whole days, and writes 0 when any policy has none."
+              "x-epack-method": "Takes the longest expirationDuration of the security.password policies in whole days, and writes 0 when any policy has none.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
             },
             "distinct_policies": {
               "type": "integer",
@@ -580,15 +766,22 @@
               "description": "Number of distinct password policies found. Greater than 1 means the tenant is not uniform and the values in this object describe the floor.",
               "x-epack-label": "Distinct policies",
               "x-epack-summary": "Distinct password policies the tenant defines. Org units and groups with the same rules count once. When there are several, the password policy values describe the weakest of them.",
-              "x-epack-method": "Counts the security.password policies from the Policy API, with policies that set the same rules counted once."
+              "x-epack-method": "Counts the security.password policies from the Policy API, with policies that set the same rules counted once.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Passwords",
-      "x-epack-summary": "Password strength and length across total users, from the usage report, and the password policy."
+      "x-epack-summary": "Password strength and length across total users, from the usage report, and the password policy.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/users/enforce-and-monitor-password-requirements-for-users"
     },
     "sign_in": {
       "type": "object",
@@ -601,7 +794,8 @@
           "x-epack-label": "Longest web session (min)",
           "x-epack-summary": "Longest time in minutes anyone can stay signed in on the web before signing in again, across the org units and groups that set one.",
           "x-epack-method": "Takes the longest webSessionDuration of the security.session_controls policies from the Policy API, in minutes, rounded up.",
-          "x-epack-goal": "lower"
+          "x-epack-goal": "lower",
+          "x-epack-kind": "count"
         },
         "less_secure_apps_allowed": {
           "type": "boolean",
@@ -609,12 +803,14 @@
           "x-epack-label": "Less secure apps allowed",
           "x-epack-summary": "Whether any org unit or group still has the retired less secure apps setting turned on. Since May 1, 2025, people can't use less secure apps to sign in with only a username and password.",
           "x-epack-method": "Checks whether any security.less_secure_apps policy from the Policy API sets allowLessSecureApps.",
-          "x-epack-goal": false
+          "x-epack-goal": false,
+          "x-epack-kind": "status"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Sign-in settings",
-      "x-epack-summary": "How long a web session lasts and whether apps with legacy sign-in are allowed, from the Policy API."
+      "x-epack-summary": "How long a web session lasts and whether apps with legacy sign-in are allowed, from the Policy API.",
+      "x-epack-topic": "identity_access"
     },
     "apps": {
       "type": "object",
@@ -627,12 +823,17 @@
           "x-epack-as-of": "/usage_report_date",
           "description": "Number of third-party apps authorized in the tenant.",
           "x-epack-label": "Authorized apps",
-          "x-epack-summary": "Third-party apps authorized to access tenant data, from the usage report."
+          "x-epack-summary": "Third-party apps authorized to access tenant data, from the usage report.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Connected apps",
-      "x-epack-summary": "Third-party application access metrics."
+      "x-epack-summary": "Third-party application access metrics.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://support.google.com/a/answer/7281227"
     },
     "device_access": {
       "type": "object",
@@ -644,7 +845,10 @@
           "description": "Number of days of Context-Aware Access audit history searched for device-state deny events.",
           "x-epack-label": "Lookback window",
           "x-epack-summary": "Days of Context-Aware Access audit history searched for deny events. It is 90.",
-          "x-epack-method": "Writes the fixed 90-day window of the deny event search."
+          "x-epack-method": "Writes the fixed 90-day window of the deny event search.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access"
         },
         "context_aware_access_denied_events": {
           "type": "integer",
@@ -652,7 +856,10 @@
           "description": "Total Context-Aware Access deny events observed in the lookback window.",
           "x-epack-label": "Access denials",
           "x-epack-summary": "Context-Aware Access deny events in the lookback window. Access levels in monitor mode log deny events too.",
-          "x-epack-method": "Counts the ACCESS_DENY_EVENT entries in the Reports API's context_aware_access log for the 90 days before the run."
+          "x-epack-method": "Counts the ACCESS_DENY_EVENT entries in the Reports API's context_aware_access log for the 90 days before the run.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access"
         },
         "device_state_denied_events": {
           "type": "integer",
@@ -660,14 +867,22 @@
           "description": "Count of deny events that included a device-state parameter, which is positive evidence that a device-state access level fired.",
           "x-epack-label": "Device-state denials",
           "x-epack-summary": "Deny events in the lookback window that cite the device's state. They show that an access level checked a device condition.",
-          "x-epack-method": "Counts the ACCESS_DENY_EVENT entries in the window that set CAA_DEVICE_STATE."
+          "x-epack-method": "Counts the ACCESS_DENY_EVENT entries in the window that set CAA_DEVICE_STATE.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access"
         },
         "managed_device_requirement_evidenced": {
           "type": "boolean",
           "description": "Whether Context-Aware Access audit logs show device-state-based access denials. This is deny-event evidence, not proof of complete policy coverage.",
           "x-epack-label": "Managed-device requirement seen",
           "x-epack-summary": "Whether any deny event in the lookback window cites the device's state. When false, the tenant may still require managed devices, since the audit log records only denials.",
-          "x-epack-method": "Checks whether any ACCESS_DENY_EVENT entry in the window sets CAA_DEVICE_STATE."
+          "x-epack-method": "Checks whether any ACCESS_DENY_EVENT entry in the window sets CAA_DEVICE_STATE.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
+          "x-epack-on": "Yes",
+          "x-epack-off": "No"
         },
         "access_context_manager": {
           "type": "object",
@@ -678,14 +893,20 @@
               "x-epack-level": "audit",
               "description": "Access Context Manager policy resource used for config enrichment (audit and above).",
               "x-epack-label": "Access policy",
-              "x-epack-summary": "Resource name of the Access Context Manager policy."
+              "x-epack-summary": "Resource name of the Access Context Manager policy.",
+              "x-epack-kind": "identifier",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://support.google.com/a/answer/9262032"
             },
             "access_policy_parent": {
               "type": "string",
               "x-epack-level": "audit",
               "description": "Parent organization resource for the access policy (audit and above).",
               "x-epack-label": "Policy parent",
-              "x-epack-summary": "Organization resource the access policy belongs to."
+              "x-epack-summary": "Organization resource the access policy belongs to.",
+              "x-epack-kind": "identifier",
+              "x-epack-topic": "context",
+              "x-epack-source": "https://support.google.com/a/answer/9262032"
             },
             "basic_access_levels_count": {
               "type": "integer",
@@ -693,7 +914,10 @@
               "description": "Number of basic Access Context Manager access levels in the resolved policy.",
               "x-epack-label": "Basic access levels",
               "x-epack-summary": "Basic access levels in the access policy.",
-              "x-epack-method": "Counts the access levels in the access policy that have no custom CEL expression."
+              "x-epack-method": "Counts the access levels in the access policy that have no custom CEL expression.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://support.google.com/a/answer/9262032"
             },
             "custom_access_levels_count": {
               "type": "integer",
@@ -701,7 +925,10 @@
               "description": "Number of custom CEL-based access levels in the resolved policy. These are not deeply analyzed by the collector.",
               "x-epack-label": "Custom access levels",
               "x-epack-summary": "Custom CEL access levels in the access policy. The device policy counts leave these out.",
-              "x-epack-method": "Counts the access levels in the access policy that have a custom CEL expression."
+              "x-epack-method": "Counts the access levels in the access policy that have a custom CEL expression.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://support.google.com/a/answer/9262032"
             },
             "basic_device_policy_access_levels_count": {
               "type": "integer",
@@ -709,7 +936,10 @@
               "description": "Number of basic access levels that include a devicePolicy condition.",
               "x-epack-label": "Levels with device policy",
               "x-epack-summary": "Basic access levels with a device policy condition.",
-              "x-epack-method": "Counts the basic access levels with a devicePolicy in any condition."
+              "x-epack-method": "Counts the basic access levels with a devicePolicy in any condition.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
             },
             "basic_managed_device_access_levels_count": {
               "type": "integer",
@@ -717,16 +947,22 @@
               "description": "Number of basic access levels whose required device policies restrict allowed device management levels to managed devices.",
               "x-epack-label": "Levels requiring managed devices",
               "x-epack-summary": "Basic access levels that require a managed device on every request.",
-              "x-epack-method": "Counts the basic access levels whose required device policies set allowedDeviceManagementLevels and leave out NONE and MANAGEMENT_UNSPECIFIED. A device policy is required when its condition is not negated and the level joins its conditions with AND or has only one condition."
+              "x-epack-method": "Counts the basic access levels whose required device policies set allowedDeviceManagementLevels and leave out NONE and MANAGEMENT_UNSPECIFIED. A device policy is required when its condition is not negated and the level joins its conditions with AND or has only one condition.",
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
             },
             "basic_device_policy_access_level_titles": {
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "string",
+                "x-epack-kind": "identifier"
               },
               "description": "Titles of basic access levels that include a devicePolicy condition.",
               "x-epack-label": "Device-policy level titles",
-              "x-epack-summary": "Titles of the basic access levels that carry a device-policy condition."
+              "x-epack-summary": "Titles of the basic access levels that carry a device-policy condition.",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
             },
             "levels": {
               "type": "array",
@@ -742,108 +978,159 @@
                     "type": "string",
                     "description": "The access level's title, or its resource name when it has no title.",
                     "x-epack-label": "Level title",
-                    "x-epack-summary": "Display title of the access level."
+                    "x-epack-summary": "Display title of the access level.",
+                    "x-epack-kind": "identifier",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://support.google.com/a/answer/9262032"
                   },
                   "custom": {
                     "type": "boolean",
                     "description": "Whether the access level is a custom CEL level.",
                     "x-epack-label": "Custom level",
-                    "x-epack-summary": "Whether the access level is a custom CEL level."
+                    "x-epack-summary": "Whether the access level is a custom CEL level.",
+                    "x-epack-kind": "status",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-on": "Custom",
+                    "x-epack-off": "Basic"
                   },
                   "has_device_policy": {
                     "type": "boolean",
                     "description": "Whether the access level has a devicePolicy condition.",
                     "x-epack-label": "Has device policy",
-                    "x-epack-summary": "Whether the access level has a device policy condition."
+                    "x-epack-summary": "Whether the access level has a device policy condition.",
+                    "x-epack-kind": "status",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices",
+                    "x-epack-on": "Yes",
+                    "x-epack-off": "No"
                   },
                   "requires_screenlock": {
                     "type": "boolean",
                     "description": "Whether a required device policy asks for a screen lock.",
                     "x-epack-label": "Requires screen lock",
-                    "x-epack-summary": "Whether every request that meets the access level needs a device with a screen lock."
+                    "x-epack-summary": "Whether every request that meets the access level needs a device with a screen lock.",
+                    "x-epack-kind": "status",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices",
+                    "x-epack-on": "Required",
+                    "x-epack-off": "Not required"
                   },
                   "requires_admin_approval": {
                     "type": "boolean",
                     "description": "Whether a required device policy asks for a device an admin has approved.",
                     "x-epack-label": "Requires admin approval",
-                    "x-epack-summary": "Whether every request that meets the access level needs a device an admin has approved."
+                    "x-epack-summary": "Whether every request that meets the access level needs a device an admin has approved.",
+                    "x-epack-kind": "status",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices",
+                    "x-epack-on": "Required",
+                    "x-epack-off": "Not required"
                   },
                   "requires_corp_owned": {
                     "type": "boolean",
                     "description": "Whether a required device policy asks for a company-owned device.",
                     "x-epack-label": "Requires company-owned",
-                    "x-epack-summary": "Whether every request that meets the access level needs a company-owned device."
+                    "x-epack-summary": "Whether every request that meets the access level needs a company-owned device.",
+                    "x-epack-kind": "status",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices",
+                    "x-epack-on": "Required",
+                    "x-epack-off": "Not required"
                   },
                   "os_constraint_count": {
                     "type": "integer",
                     "minimum": 0,
                     "description": "Number of operating system constraints in the required device policies.",
                     "x-epack-label": "OS constraints",
-                    "x-epack-summary": "Operating system constraints, such as a minimum version, in the device policies every request must meet."
+                    "x-epack-summary": "Operating system constraints, such as a minimum version, in the device policies every request must meet.",
+                    "x-epack-kind": "count",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
                   },
                   "allowed_device_management_levels": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "type": "string",
+                      "x-epack-kind": "identifier"
                     },
                     "description": "Device management levels the required device policies allow.",
                     "x-epack-label": "Allowed management levels",
                     "x-epack-summary": "Device-management levels the access level accepts on every request, for example BASIC or COMPLETE.",
-                    "x-epack-level": "internal"
+                    "x-epack-level": "internal",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
                   },
                   "allowed_encryption_statuses": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "type": "string",
+                      "x-epack-kind": "identifier"
                     },
                     "description": "Encryption statuses the required device policies allow.",
                     "x-epack-label": "Allowed encryption",
                     "x-epack-summary": "Encryption statuses the access level accepts on every request, for example ENCRYPTED.",
-                    "x-epack-level": "internal"
+                    "x-epack-level": "internal",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
                   },
                   "ip_subnetworks": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "type": "string",
+                      "x-epack-kind": "identifier"
                     },
                     "description": "IP ranges the access level allows.",
                     "x-epack-label": "IP subnetworks",
                     "x-epack-summary": "IP ranges the access level allows.",
-                    "x-epack-level": "internal"
+                    "x-epack-level": "internal",
+                    "x-epack-topic": "context",
+                    "x-epack-source": "https://support.google.com/a/answer/9262032"
                   },
                   "regions": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "type": "string",
+                      "x-epack-kind": "identifier"
                     },
                     "description": "Regions the access level allows.",
                     "x-epack-label": "Regions",
                     "x-epack-summary": "Geographic regions the rule allows.",
-                    "x-epack-level": "internal"
+                    "x-epack-level": "internal",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://support.google.com/a/answer/9262032"
                   },
                   "required_access_levels": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "type": "string",
+                      "x-epack-kind": "identifier"
                     },
                     "description": "Other access levels this level requires.",
                     "x-epack-label": "Required access levels",
                     "x-epack-summary": "Other access levels a request must also meet.",
-                    "x-epack-level": "internal"
+                    "x-epack-level": "internal",
+                    "x-epack-topic": "identity_access",
+                    "x-epack-source": "https://support.google.com/a/answer/9262032"
                   }
                 },
                 "additionalProperties": false
-              }
+              },
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://support.google.com/a/answer/9262032"
             }
           },
           "additionalProperties": false,
           "x-epack-label": "Access Context Manager",
-          "x-epack-summary": "Access levels in the Access Context Manager policy. Present when organization_id or access_policy is configured and the policy can be read."
+          "x-epack-summary": "Access levels in the Access Context Manager policy. Present when organization_id or access_policy is configured and the policy can be read.",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/9262032"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Device access",
-      "x-epack-summary": "Context-Aware Access deny events and Access Context Manager settings."
+      "x-epack-summary": "Context-Aware Access deny events and Access Context Manager settings.",
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access"
     },
     "groups": {
       "type": "object",
@@ -857,28 +1144,40 @@
           "minimum": 0,
           "description": "Groups in the tenant.",
           "x-epack-label": "Total groups",
-          "x-epack-summary": "Groups in the tenant."
+          "x-epack-summary": "Groups in the tenant.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
         },
         "admin_created": {
           "type": "integer",
           "minimum": 0,
           "description": "Groups an admin created.",
           "x-epack-label": "Admin-created groups",
-          "x-epack-summary": "Groups an admin created."
+          "x-epack-summary": "Groups an admin created.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
         },
         "user_created": {
           "type": "integer",
           "minimum": 0,
           "description": "Groups a user created.",
           "x-epack-label": "User-created groups",
-          "x-epack-summary": "Groups a user created."
+          "x-epack-summary": "Groups a user created.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
         },
         "external_members_allowed": {
           "type": ["integer", "null"],
           "minimum": 0,
           "description": "Groups whose settings allow external members. Null when the settings of some groups could not be read.",
           "x-epack-label": "Groups allowing outsiders",
-          "x-epack-summary": "Groups whose settings allow members from outside the tenant."
+          "x-epack-summary": "Groups whose settings allow members from outside the tenant.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
         },
         "inventory": {
           "type": "array",
@@ -890,50 +1189,77 @@
                 "type": "string",
                 "description": "The group's email address.",
                 "x-epack-label": "Group email",
-                "x-epack-summary": "Group address."
+                "x-epack-summary": "Group address.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               },
               "name": {
                 "type": "string",
                 "description": "Group name.",
                 "x-epack-label": "Group name",
-                "x-epack-summary": "Display name of the group."
+                "x-epack-summary": "Display name of the group.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               },
               "description": {
                 "type": "string",
                 "description": "Group description.",
                 "x-epack-label": "Group description",
-                "x-epack-summary": "Description of the group."
+                "x-epack-summary": "Description of the group.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               },
               "member_count": {
                 "type": "integer",
                 "minimum": 0,
                 "description": "Direct members of the group.",
                 "x-epack-label": "Members",
-                "x-epack-summary": "Direct members of the group."
+                "x-epack-summary": "Direct members of the group.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               },
               "admin_created": {
                 "type": "boolean",
                 "description": "Whether an admin created the group.",
                 "x-epack-label": "Admin created",
-                "x-epack-summary": "Whether an admin created the group."
+                "x-epack-summary": "Whether an admin created the group.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "context",
+                "x-epack-on": "Admin",
+                "x-epack-off": "User"
               },
               "allow_external_members": {
                 "type": ["boolean", "null"],
                 "description": "Whether the group settings allow members from outside the tenant. Null when the settings could not be read.",
                 "x-epack-label": "Allows outsiders",
-                "x-epack-summary": "Whether the group's settings allow members from outside the tenant."
+                "x-epack-summary": "Whether the group's settings allow members from outside the tenant.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization",
+                "x-epack-on": "Yes",
+                "x-epack-off": "No"
               },
               "who_can_join": {
                 "type": "string",
                 "description": "Who can join the group.",
                 "x-epack-label": "Who can join",
-                "x-epack-summary": "Join setting, such as ALL_IN_DOMAIN_CAN_JOIN or INVITED_CAN_JOIN."
+                "x-epack-summary": "Join setting, such as ALL_IN_DOMAIN_CAN_JOIN or INVITED_CAN_JOIN.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               },
               "who_can_post_message": {
                 "type": "string",
                 "description": "Who can post to the group.",
                 "x-epack-label": "Who can post",
-                "x-epack-summary": "Posting setting, such as ANYONE_CAN_POST."
+                "x-epack-summary": "Posting setting, such as ANYONE_CAN_POST.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               },
               "members": {
                 "type": "array",
@@ -945,31 +1271,47 @@
                       "type": "string",
                       "description": "The member's email address.",
                       "x-epack-label": "Member email",
-                      "x-epack-summary": "Email of the group member."
+                      "x-epack-summary": "Email of the group member.",
+                      "x-epack-kind": "identifier",
+                      "x-epack-topic": "context",
+                      "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization",
+                      "x-epack-personal": true
                     },
                     "role": {
                       "type": "string",
                       "description": "Role in the group, such as OWNER, MANAGER, or MEMBER.",
                       "x-epack-label": "Member role",
-                      "x-epack-summary": "Role in the group, such as OWNER, MANAGER, or MEMBER."
+                      "x-epack-summary": "Role in the group, such as OWNER, MANAGER, or MEMBER.",
+                      "x-epack-kind": "enum",
+                      "x-epack-topic": "identity_access",
+                      "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
                     },
                     "type": {
                       "type": "string",
                       "description": "Kind of member, such as USER or GROUP.",
                       "x-epack-label": "Member type",
-                      "x-epack-summary": "Member type, such as USER or GROUP."
+                      "x-epack-summary": "Member type, such as USER or GROUP.",
+                      "x-epack-kind": "enum",
+                      "x-epack-topic": "context",
+                      "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
                     },
                     "status": {
                       "type": "string",
                       "description": "The member's account status.",
                       "x-epack-label": "Member status",
-                      "x-epack-summary": "Membership status, for example ACTIVE or SUSPENDED."
+                      "x-epack-summary": "Membership status, for example ACTIVE or SUSPENDED.",
+                      "x-epack-kind": "enum",
+                      "x-epack-topic": "context",
+                      "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
                     },
                     "delivery_settings": {
                       "type": "string",
                       "description": "How the member gets mail sent to the group.",
                       "x-epack-label": "Delivery setting",
-                      "x-epack-summary": "How the member gets mail sent to the group."
+                      "x-epack-summary": "How the member gets mail sent to the group.",
+                      "x-epack-kind": "enum",
+                      "x-epack-topic": "context",
+                      "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
                     }
                   },
                   "additionalProperties": false
@@ -977,38 +1319,54 @@
                 "description": "Direct members of the group.",
                 "x-epack-label": "Group members",
                 "x-epack-summary": "Member rows for the group.",
-                "x-epack-level": "internal"
+                "x-epack-level": "internal",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               }
             },
             "additionalProperties": false
           },
           "description": "Per-group rows, sorted by member count when the list is capped.",
           "x-epack-label": "Group inventory",
-          "x-epack-summary": "Per-group rows with member count, settings, and member lists."
+          "x-epack-summary": "Per-group rows with member count, settings, and member lists.",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
         },
         "truncated_inventory": {
           "type": "boolean",
           "description": "Whether the group list was capped at 10,000 rows.",
           "x-epack-label": "Group inventory truncated",
-          "x-epack-summary": "Whether the group list was capped at 10,000 rows. The largest groups are kept first."
+          "x-epack-summary": "Whether the group list was capped at 10,000 rows. The largest groups are kept first.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_inventory_dropped": {
           "type": "integer",
           "minimum": 0,
           "description": "Groups left out of the list by the cap.",
           "x-epack-label": "Group rows dropped",
-          "x-epack-summary": "Groups left out of the list by the cap."
+          "x-epack-summary": "Groups left out of the list by the cap.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         },
         "truncated_group_memberships": {
           "type": "boolean",
           "x-epack-level": "internal",
           "description": "Whether the member lists were capped at 200,000 rows across all groups.",
           "x-epack-label": "Memberships truncated",
-          "x-epack-summary": "Whether the member lists were capped at 200,000 rows across all groups."
+          "x-epack-summary": "Whether the member lists were capped at 200,000 rows across all groups.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         }
       },
       "additionalProperties": false,
-      "required": ["total", "admin_created", "user_created", "external_members_allowed"]
+      "required": ["total", "admin_created", "user_created", "external_members_allowed"],
+      "x-epack-topic": "context",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
     },
     "org_units": {
       "type": "object",
@@ -1026,14 +1384,20 @@
           },
           "description": "Org units in the tenant.",
           "x-epack-label": "Total org units",
-          "x-epack-summary": "Org units in the tenant."
+          "x-epack-summary": "Org units in the tenant.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
         },
         "max_depth": {
           "type": "integer",
           "minimum": 0,
           "description": "Deepest nesting of an org unit below the root, which is depth 0.",
           "x-epack-label": "Max depth",
-          "x-epack-summary": "Deepest nesting of an org unit below the root. An org unit directly under the root is at depth 1."
+          "x-epack-summary": "Deepest nesting of an org unit below the root. An org unit directly under the root is at depth 1.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
         },
         "inventory": {
           "type": "array",
@@ -1045,43 +1409,64 @@
                 "type": "string",
                 "description": "The org unit's path.",
                 "x-epack-label": "Path",
-                "x-epack-summary": "Full org-unit path."
+                "x-epack-summary": "Full org-unit path.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
               },
               "parent_path": {
                 "type": "string",
                 "description": "The parent org unit's path.",
                 "x-epack-label": "Parent path",
-                "x-epack-summary": "Path of the parent org unit."
+                "x-epack-summary": "Path of the parent org unit.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
               },
               "description": {
                 "type": "string",
                 "description": "Org unit description.",
                 "x-epack-label": "Description",
-                "x-epack-summary": "Description of the org unit."
+                "x-epack-summary": "Description of the org unit.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
               },
               "user_count": {
                 "type": ["integer", "null"],
                 "minimum": 0,
                 "description": "Users in the org unit, from the live Directory scan. Null when the scan failed.",
                 "x-epack-label": "Users in OU",
-                "x-epack-summary": "Users in any state placed directly in the org unit, from the live Directory scan."
+                "x-epack-summary": "Users in any state placed directly in the org unit, from the live Directory scan.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
               },
               "block_inheritance": {
                 "type": "boolean",
                 "description": "Whether the org unit blocks settings inherited from its parent.",
                 "x-epack-label": "Blocks inheritance",
-                "x-epack-summary": "Whether the org unit blocks settings inherited from its parent."
+                "x-epack-summary": "Whether the org unit blocks settings inherited from its parent.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "configuration",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works",
+                "x-epack-on": "Blocks",
+                "x-epack-off": "Inherits"
               }
             },
             "additionalProperties": false
           },
           "description": "Per-org-unit rows, sorted by path.",
           "x-epack-label": "Org-unit inventory",
-          "x-epack-summary": "Per-org-unit rows with path, user count, and the inheritance setting."
+          "x-epack-summary": "Per-org-unit rows with path, user count, and the inheritance setting.",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
         }
       },
       "additionalProperties": false,
-      "required": ["total", "max_depth"]
+      "required": ["total", "max_depth"],
+      "x-epack-topic": "context",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works"
     },
     "endpoint": {
       "type": "object",
@@ -1095,7 +1480,9 @@
           "minimum": 0,
           "description": "Mobile and Chrome OS devices the tenant manages.",
           "x-epack-label": "Total devices",
-          "x-epack-summary": "Managed mobile and Chrome OS devices."
+          "x-epack-summary": "Managed mobile and Chrome OS devices.",
+          "x-epack-kind": "count",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
         },
         "managed_by_os": {
           "type": "object",
@@ -1106,15 +1493,21 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Devices on this OS",
-            "x-epack-summary": "Managed devices running this operating system."
-          }
+            "x-epack-summary": "Managed devices running this operating system.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
         },
         "not_synced_30d": {
           "type": "integer",
           "minimum": 0,
           "description": "Managed devices that have not synced in the 30 days before the run, or have never synced.",
           "x-epack-label": "Devices not synced",
-          "x-epack-summary": "Managed devices that have not synced in the 30 days before the run, or have never synced."
+          "x-epack-summary": "Managed devices that have not synced in the 30 days before the run, or have never synced.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
         },
         "compliant_by_os": {
           "type": "object",
@@ -1125,8 +1518,11 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Compliant devices on this OS",
-            "x-epack-summary": "Managed devices on this operating system that count as compliant."
-          }
+            "x-epack-summary": "Managed devices on this operating system that count as compliant.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://support.google.com/a/answer/7422256"
         },
         "non_compliant_by_os": {
           "type": "object",
@@ -1137,8 +1533,11 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Non-compliant devices on this OS",
-            "x-epack-summary": "Managed devices on this operating system that do not count as compliant."
-          }
+            "x-epack-summary": "Managed devices on this operating system that do not count as compliant.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://support.google.com/a/answer/7422256"
         },
         "inventory": {
           "type": "array",
@@ -1154,67 +1553,107 @@
                 "type": "string",
                 "description": "Device platform, mobile or Chrome OS.",
                 "x-epack-label": "Platform",
-                "x-epack-summary": "Device platform, MOBILE or CHROME_OS."
+                "x-epack-summary": "Device platform, MOBILE or CHROME_OS.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
               },
               "os": {
                 "type": "string",
                 "description": "Operating system.",
                 "x-epack-label": "OS",
-                "x-epack-summary": "Operating system of the device."
+                "x-epack-summary": "Operating system of the device.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "configuration",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
               },
               "os_version": {
                 "type": "string",
                 "description": "Operating system version.",
                 "x-epack-label": "OS version",
-                "x-epack-summary": "Operating system version."
+                "x-epack-summary": "Operating system version.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "configuration",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
               },
               "model": {
                 "type": "string",
                 "description": "Device model.",
                 "x-epack-label": "Model",
-                "x-epack-summary": "Device model."
+                "x-epack-summary": "Device model.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
               },
               "owner_email": {
                 "type": "string",
                 "description": "The device owner's email address. For a Chrome OS device it is the annotatedUser an admin set, kept only when it is an email address.",
                 "x-epack-label": "Owner",
-                "x-epack-summary": "Email of the device owner. A Chrome OS device has one only when an admin noted an email address as its user."
+                "x-epack-summary": "Email of the device owner. A Chrome OS device has one only when an admin noted an email address as its user.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management",
+                "x-epack-personal": true
               },
               "compliant": {
                 "type": ["boolean", "null"],
                 "description": "Whether the device counts as compliant. A mobile device counts when no compromise is detected, and a Chrome OS device when its status is active. Null when Google reports no compromise status for a mobile device.",
                 "x-epack-label": "Compliant",
-                "x-epack-summary": "Whether the device counts as compliant. A mobile device counts when no compromise is detected, and a Chrome OS device when its status is active."
+                "x-epack-summary": "Whether the device counts as compliant. A mobile device counts when no compromise is detected, and a Chrome OS device when its status is active.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "configuration",
+                "x-epack-source": "https://support.google.com/a/answer/7422256",
+                "x-epack-on": "Compliant",
+                "x-epack-off": "Non-compliant"
               },
               "encrypted": {
-                "type": "boolean",
-                "description": "Whether the device is encrypted.",
+                "type": ["boolean", "null"],
+                "description": "Whether the device is encrypted. Null when Google reports no encryption status for a mobile device.",
                 "x-epack-label": "Encrypted",
-                "x-epack-summary": "Whether the device's storage is encrypted. It is true for every Chrome OS device, since Chrome OS storage is always encrypted."
+                "x-epack-summary": "Whether the device's storage is encrypted. It is true for every Chrome OS device, since Chrome OS storage is always encrypted, and null for a mobile device Google reports no encryption status for.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "configuration",
+                "x-epack-source": "https://support.google.com/a/answer/7422256",
+                "x-epack-on": "Encrypted",
+                "x-epack-off": "Not encrypted"
               },
               "screen_lock_enforced": {
-                "type": "boolean",
-                "description": "Whether the device enforces a screen lock.",
+                "type": ["boolean", "null"],
+                "description": "Whether the device enforces a screen lock. Null when Google reports no password status for a mobile device.",
                 "x-epack-label": "Screen lock enforced",
-                "x-epack-summary": "Whether a mobile device has a screen lock password set. It is false for every Chrome OS device."
+                "x-epack-summary": "Whether a mobile device has a screen lock password set. It is false for every Chrome OS device, and null for a mobile device Google reports no password status for.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "configuration",
+                "x-epack-source": "https://support.google.com/a/answer/7422256",
+                "x-epack-on": "Enforced",
+                "x-epack-off": "Not enforced"
               },
               "last_sync": {
                 "type": "string",
                 "format": "date-time",
                 "description": "When the device last synced.",
                 "x-epack-label": "Last sync",
-                "x-epack-summary": "Timestamp of the device's last sync."
+                "x-epack-summary": "Timestamp of the device's last sync.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "configuration",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
         },
         "truncated_devices": {
           "type": "boolean",
           "x-epack-level": "internal",
           "description": "Whether the device list was capped at 5,000 rows.",
           "x-epack-label": "Device inventory truncated",
-          "x-epack-summary": "Whether the device list was capped at 5,000 rows. The most recently synced devices are kept first."
+          "x-epack-summary": "Whether the device list was capped at 5,000 rows. The most recently synced devices are kept first.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_devices_dropped": {
           "type": "integer",
@@ -1222,11 +1661,15 @@
           "x-epack-level": "internal",
           "description": "Devices left out of the list by the cap.",
           "x-epack-label": "Device rows dropped",
-          "x-epack-summary": "Devices left out of the list by the cap."
+          "x-epack-summary": "Devices left out of the list by the cap.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         }
       },
       "additionalProperties": false,
-      "required": ["total", "managed_by_os", "not_synced_30d"]
+      "required": ["total", "managed_by_os", "not_synced_30d"],
+      "x-epack-topic": "configuration",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/devices/overview-manage-devices-with-google-endpoint-management"
     },
     "drive_external_sharing": {
       "type": "object",
@@ -1240,21 +1683,30 @@
           "minimum": 0,
           "description": "Days of Drive audit history the counts cover.",
           "x-epack-label": "Count window",
-          "x-epack-summary": "Days of Drive audit history the counts cover. It is 30."
+          "x-epack-summary": "Days of Drive audit history the counts cover. It is 30.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/60781"
         },
         "external_share_events": {
           "type": ["integer", "null"],
           "minimum": 0,
           "description": "Drive events in the count window that gave an address or a whole domain outside the primary domain access to a file. An event that removed access does not count. Null when the primary domain could not be read.",
           "x-epack-label": "External shares",
-          "x-epack-summary": "Drive events in the count window that gave an address or a domain outside the primary domain access to a file."
+          "x-epack-summary": "Drive events in the count window that gave an address or a domain outside the primary domain access to a file.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://support.google.com/a/answer/60781"
         },
         "public_on_web_events": {
           "type": "integer",
           "minimum": 0,
           "description": "Drive events in the count window that made a file public or open to anyone with the link.",
           "x-epack-label": "Public-on-web shares",
-          "x-epack-summary": "Drive events in the count window that made a file public or open to anyone with the link."
+          "x-epack-summary": "Drive events in the count window that made a file public or open to anyone with the link.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://support.google.com/a/answer/60781"
         },
         "event_window_days": {
           "type": "integer",
@@ -1262,7 +1714,10 @@
           "description": "Days of Drive audit history the event list covers.",
           "x-epack-label": "Event window",
           "x-epack-summary": "Days of Drive audit history the event list covers. It is 7.",
-          "minimum": 0
+          "minimum": 0,
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/60781"
         },
         "events": {
           "type": "array",
@@ -1278,42 +1733,63 @@
                 "format": "date-time",
                 "description": "When the event happened.",
                 "x-epack-label": "Event time",
-                "x-epack-summary": "Timestamp of the share event."
+                "x-epack-summary": "Timestamp of the share event.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/60781"
               },
               "file_id": {
                 "type": "string",
                 "description": "The shared file's ID.",
                 "x-epack-label": "File ID",
-                "x-epack-summary": "Drive file ID. File names and contents are never collected."
+                "x-epack-summary": "Drive file ID. File names and contents are never collected.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/60781"
               },
               "sharer_email": {
                 "type": "string",
                 "description": "Email address of the user who shared the file.",
                 "x-epack-label": "Shared by",
-                "x-epack-summary": "Email address of the user who shared the file."
+                "x-epack-summary": "Email address of the user who shared the file.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "data_protection",
+                "x-epack-source": "https://support.google.com/a/answer/60781"
               },
               "recipient_domain": {
                 "type": "string",
                 "description": "The recipient's email domain, or the domain itself when the file was shared with a whole domain. The full address is never collected.",
                 "x-epack-label": "Recipient domain",
-                "x-epack-summary": "Email domain of the recipient, or the domain a file was shared with. The full address is never collected."
+                "x-epack-summary": "Email domain of the recipient, or the domain a file was shared with. The full address is never collected.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "data_protection",
+                "x-epack-source": "https://support.google.com/a/answer/60781"
               },
               "target_role": {
                 "type": "string",
                 "description": "Access the share grants, such as reader or writer.",
                 "x-epack-label": "Granted role",
-                "x-epack-summary": "Access the share grants, such as reader, commenter, or writer."
+                "x-epack-summary": "Access the share grants, such as reader, commenter, or writer.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "data_protection",
+                "x-epack-source": "https://support.google.com/a/answer/60781"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://support.google.com/a/answer/60781"
         },
         "truncated_events": {
           "type": "boolean",
           "x-epack-level": "internal",
           "description": "Whether the event list was capped at 5,000 rows.",
           "x-epack-label": "Sharing events truncated",
-          "x-epack-summary": "Whether the event list was capped at 5,000 rows. The newest events are kept first."
+          "x-epack-summary": "Whether the event list was capped at 5,000 rows. The newest events are kept first.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_events_dropped": {
           "type": "integer",
@@ -1321,11 +1797,15 @@
           "x-epack-level": "internal",
           "description": "Events left out of the list by the cap.",
           "x-epack-label": "Sharing rows dropped",
-          "x-epack-summary": "Events left out of the list by the cap."
+          "x-epack-summary": "Events left out of the list by the cap.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         }
       },
       "additionalProperties": false,
-      "required": ["count_window_days", "external_share_events", "public_on_web_events"]
+      "required": ["count_window_days", "external_share_events", "public_on_web_events"],
+      "x-epack-topic": "data_protection",
+      "x-epack-source": "https://support.google.com/a/answer/60781"
     },
     "admin_audit_log": {
       "type": "object",
@@ -1339,7 +1819,10 @@
           "minimum": 0,
           "description": "Days of admin audit history the counts cover.",
           "x-epack-label": "Window",
-          "x-epack-summary": "Days of admin audit history the counts cover. It is 7."
+          "x-epack-summary": "Days of admin audit history the counts cover. It is 7.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/4579579"
         },
         "counts_by_category": {
           "type": "object",
@@ -1350,8 +1833,11 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Actions in this category",
-            "x-epack-summary": "Security-relevant admin actions in this category in the window."
-          }
+            "x-epack-summary": "Security-relevant admin actions in this category in the window.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://support.google.com/a/answer/4579579"
         },
         "events": {
           "type": "array",
@@ -1368,36 +1854,54 @@
                 "format": "date-time",
                 "description": "When the action happened.",
                 "x-epack-label": "Event time",
-                "x-epack-summary": "Timestamp of the admin action."
+                "x-epack-summary": "Timestamp of the admin action.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/4579579"
               },
               "actor_email": {
                 "type": "string",
                 "description": "Email address of the admin who acted.",
                 "x-epack-label": "Actor",
-                "x-epack-summary": "Email of the admin who performed the action."
+                "x-epack-summary": "Email of the admin who performed the action.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "logging_monitoring",
+                "x-epack-source": "https://support.google.com/a/answer/4579579"
               },
               "name": {
                 "type": "string",
                 "description": "Google's event name for the action.",
                 "x-epack-label": "Action",
-                "x-epack-summary": "Google's name for the action, such as GRANT_ADMIN_PRIVILEGE."
+                "x-epack-summary": "Google's name for the action, such as GRANT_ADMIN_PRIVILEGE.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "logging_monitoring",
+                "x-epack-source": "https://support.google.com/a/answer/4579579"
               },
               "category": {
                 "type": "string",
                 "description": "Category the action is counted under.",
                 "x-epack-label": "Category",
-                "x-epack-summary": "Category the action falls under."
+                "x-epack-summary": "Category the action falls under.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/4579579"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://support.google.com/a/answer/4579579"
         },
         "truncated_events": {
           "type": "boolean",
           "x-epack-level": "internal",
           "description": "Whether the event list was capped at 5,000 rows.",
           "x-epack-label": "Admin events truncated",
-          "x-epack-summary": "Whether the event list was capped at 5,000 rows. The newest events are kept first."
+          "x-epack-summary": "Whether the event list was capped at 5,000 rows. The newest events are kept first.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_events_dropped": {
           "type": "integer",
@@ -1405,11 +1909,15 @@
           "x-epack-level": "internal",
           "description": "Events left out of the list by the cap.",
           "x-epack-label": "Admin rows dropped",
-          "x-epack-summary": "Events left out of the list by the cap."
+          "x-epack-summary": "Events left out of the list by the cap.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         }
       },
       "additionalProperties": false,
-      "required": ["window_days", "counts_by_category"]
+      "required": ["window_days", "counts_by_category"],
+      "x-epack-topic": "logging_monitoring",
+      "x-epack-source": "https://support.google.com/a/answer/4579579"
     },
     "login_audit_log": {
       "type": "object",
@@ -1423,28 +1931,40 @@
           "minimum": 0,
           "description": "Days of login audit history the counts cover.",
           "x-epack-label": "Window",
-          "x-epack-summary": "Days of login audit history the counts cover. It is 7."
+          "x-epack-summary": "Days of login audit history the counts cover. It is 7.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         },
         "suspicious_logins": {
           "type": "integer",
           "minimum": 0,
           "description": "Sign-ins Google flagged as suspicious in the window.",
           "x-epack-label": "Suspicious logins",
-          "x-epack-summary": "Sign-ins marked suspicious in the login audit log in the window."
+          "x-epack-summary": "Sign-ins marked suspicious in the login audit log in the window.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         },
         "failed_logins": {
           "type": "integer",
           "minimum": 0,
           "description": "Failed sign-ins in the window.",
           "x-epack-label": "Failed logins",
-          "x-epack-summary": "Failed sign-ins in the window. A spike can mean password spraying or a brute-force attempt."
+          "x-epack-summary": "Failed sign-ins in the window. A spike can mean password spraying or a brute-force attempt.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         },
         "password_leak_events": {
           "type": "integer",
           "minimum": 0,
           "description": "Accounts disabled in the window after their password was found in a leak.",
           "x-epack-label": "Leaked-password alerts",
-          "x-epack-summary": "Accounts disabled in the window after their password was found in a leak."
+          "x-epack-summary": "Accounts disabled in the window after their password was found in a leak.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         },
         "events": {
           "type": "array",
@@ -1461,36 +1981,54 @@
                 "format": "date-time",
                 "description": "When the event happened.",
                 "x-epack-label": "Event time",
-                "x-epack-summary": "Timestamp of the login event."
+                "x-epack-summary": "Timestamp of the login event.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/9022875"
               },
               "actor_email": {
                 "type": "string",
                 "description": "Email address of the user signing in.",
                 "x-epack-label": "Actor",
-                "x-epack-summary": "Email address of the account the event is about."
+                "x-epack-summary": "Email address of the account the event is about.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "logging_monitoring",
+                "x-epack-source": "https://support.google.com/a/answer/9022875"
               },
               "ip_address": {
                 "type": "string",
                 "description": "IP address the sign-in came from.",
                 "x-epack-label": "IP address",
-                "x-epack-summary": "IP address the sign-in came from. No location is collected."
+                "x-epack-summary": "IP address the sign-in came from. No location is collected.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/9022875"
               },
               "name": {
                 "type": "string",
                 "description": "Google's event name.",
                 "x-epack-label": "Event",
-                "x-epack-summary": "Event type, such as login_failure or suspicious_login."
+                "x-epack-summary": "Event type, such as login_failure or suspicious_login.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "logging_monitoring",
+                "x-epack-source": "https://support.google.com/a/answer/9022875"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "logging_monitoring",
+          "x-epack-source": "https://support.google.com/a/answer/9022875"
         },
         "truncated_events": {
           "type": "boolean",
           "x-epack-level": "internal",
           "description": "Whether the event list was capped at 5,000 rows.",
           "x-epack-label": "Login events truncated",
-          "x-epack-summary": "Whether the event list was capped at 5,000 rows. The newest events are kept first."
+          "x-epack-summary": "Whether the event list was capped at 5,000 rows. The newest events are kept first.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_events_dropped": {
           "type": "integer",
@@ -1498,11 +2036,15 @@
           "x-epack-level": "internal",
           "description": "Events left out of the list by the cap.",
           "x-epack-label": "Login rows dropped",
-          "x-epack-summary": "Events left out of the list by the cap."
+          "x-epack-summary": "Events left out of the list by the cap.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         }
       },
       "additionalProperties": false,
-      "required": ["window_days", "suspicious_logins", "failed_logins", "password_leak_events"]
+      "required": ["window_days", "suspicious_logins", "failed_logins", "password_leak_events"],
+      "x-epack-topic": "context",
+      "x-epack-source": "https://support.google.com/a/answer/9022875"
     },
     "oauth_tokens": {
       "type": "object",
@@ -1517,21 +2059,30 @@
           "minimum": 0,
           "description": "Days of token audit history the counts cover.",
           "x-epack-label": "Window",
-          "x-epack-summary": "Days of token audit history the counts cover. It is 7."
+          "x-epack-summary": "Days of token audit history the counts cover. It is 7.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         },
         "tokens_issued": {
           "type": "integer",
           "minimum": 0,
           "description": "OAuth grants users made to apps in the window.",
           "x-epack-label": "Tokens issued",
-          "x-epack-summary": "OAuth grants users made to apps in the window."
+          "x-epack-summary": "OAuth grants users made to apps in the window.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         },
         "apps_with_new_tokens": {
           "type": "integer",
           "minimum": 0,
           "description": "Apps, by OAuth client ID, with at least one grant in the window.",
           "x-epack-label": "Apps with new grants",
-          "x-epack-summary": "Apps with at least one grant in the window."
+          "x-epack-summary": "Apps with at least one grant in the window.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         },
         "counts_by_app": {
           "type": "object",
@@ -1542,8 +2093,11 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Grants to this app",
-            "x-epack-summary": "OAuth grants to this app in the window."
-          }
+            "x-epack-summary": "OAuth grants to this app in the window.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         },
         "counts_by_scope_sensitivity": {
           "type": "object",
@@ -1554,8 +2108,11 @@
             "type": "integer",
             "minimum": 0,
             "x-epack-label": "Grants at this sensitivity",
-            "x-epack-summary": "OAuth grants in the window whose most sensitive scope is at this level."
-          }
+            "x-epack-summary": "OAuth grants in the window whose most sensitive scope is at this level.",
+            "x-epack-kind": "count"
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         },
         "tokens": {
           "type": "array",
@@ -1566,58 +2123,83 @@
                 "type": "string",
                 "description": "Email address of the user who granted access.",
                 "x-epack-label": "User",
-                "x-epack-summary": "Email of the user who authorized the app."
+                "x-epack-summary": "Email of the user who authorized the app.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/7281227"
               },
               "client_id": {
                 "type": "string",
                 "description": "The app's OAuth client ID.",
                 "x-epack-label": "Client ID",
-                "x-epack-summary": "OAuth client ID of the app."
+                "x-epack-summary": "OAuth client ID of the app.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/7281227"
               },
               "display_name": {
                 "type": "string",
                 "description": "The app's name.",
                 "x-epack-label": "App name",
-                "x-epack-summary": "Display name of the authorized app."
+                "x-epack-summary": "Display name of the authorized app.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/7281227"
               },
               "scopes": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "x-epack-kind": "identifier"
                 },
                 "description": "OAuth scopes the grant includes.",
                 "x-epack-label": "Scopes",
-                "x-epack-summary": "OAuth scopes the user granted to the app."
+                "x-epack-summary": "OAuth scopes the user granted to the app.",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/7281227"
               },
               "granted_at": {
                 "type": "string",
                 "format": "date-time",
                 "description": "When the grant happened.",
                 "x-epack-label": "Granted",
-                "x-epack-summary": "Timestamp of the grant."
+                "x-epack-summary": "Timestamp of the grant.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/7281227"
               }
             },
             "additionalProperties": false
           },
           "description": "OAuth grants in the window, newest first when the list is capped. Token values are never collected.",
           "x-epack-label": "Token grants",
-          "x-epack-summary": "Per-grant rows with the user, the app, and the scopes granted."
+          "x-epack-summary": "Per-grant rows with the user, the app, and the scopes granted.",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/7281227"
         },
         "truncated_tokens": {
           "type": "boolean",
           "description": "Whether the grant list was capped at 5,000 rows.",
           "x-epack-label": "Token list truncated",
-          "x-epack-summary": "Whether the grant list was capped at 5,000 rows. The newest grants are kept first."
+          "x-epack-summary": "Whether the grant list was capped at 5,000 rows. The newest grants are kept first.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "context",
+          "x-epack-on": "Truncated",
+          "x-epack-off": "Complete"
         },
         "truncated_tokens_dropped": {
           "type": "integer",
           "minimum": 0,
           "description": "Grants left out of the list by the cap.",
           "x-epack-label": "Token rows dropped",
-          "x-epack-summary": "Grants left out of the list by the cap."
+          "x-epack-summary": "Grants left out of the list by the cap.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context"
         }
       },
-      "required": ["window_days", "tokens_issued", "apps_with_new_tokens"]
+      "required": ["window_days", "tokens_issued", "apps_with_new_tokens"],
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://support.google.com/a/answer/7281227"
     },
     "domain_settings": {
       "type": "object",
@@ -1630,7 +2212,12 @@
           "type": ["boolean", "null"],
           "description": "Whether the tenant has a SAML SSO profile. Null when the profiles could not be read.",
           "x-epack-label": "SSO configured",
-          "x-epack-summary": "Whether the tenant has at least one SAML SSO profile."
+          "x-epack-summary": "Whether the tenant has at least one SAML SSO profile.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/apps/about-sso",
+          "x-epack-on": "Configured",
+          "x-epack-off": "Not configured"
         },
         "saml_profile_count": {
           "type": ["integer", "null"],
@@ -1641,7 +2228,10 @@
           },
           "description": "SAML SSO profiles the tenant has.",
           "x-epack-label": "SAML profiles",
-          "x-epack-summary": "SAML SSO profiles the tenant has. Different org units or groups can sign in through different identity providers."
+          "x-epack-summary": "SAML SSO profiles the tenant has. Different org units or groups can sign in through different identity providers.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/12032922"
         },
         "verified_domain_count": {
           "type": ["integer", "null"],
@@ -1653,13 +2243,18 @@
           },
           "description": "Domains the tenant has verified.",
           "x-epack-label": "Verified domains",
-          "x-epack-summary": "Domains the tenant has verified."
+          "x-epack-summary": "Domains the tenant has verified.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace"
         },
         "primary_domain": {
           "type": "string",
           "description": "The tenant's primary domain, from the domain list.",
           "x-epack-label": "Primary domain",
-          "x-epack-summary": "The tenant's primary domain."
+          "x-epack-summary": "The tenant's primary domain.",
+          "x-epack-kind": "identifier",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace"
         },
         "saml_profiles": {
           "type": "array",
@@ -1670,27 +2265,38 @@
                 "type": "string",
                 "description": "Profile name.",
                 "x-epack-label": "Profile name",
-                "x-epack-summary": "Display name of the SSO profile."
+                "x-epack-summary": "Display name of the SSO profile.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/12032922"
               },
               "idp_entity_id": {
                 "type": "string",
                 "description": "The identity provider's entity ID.",
                 "x-epack-label": "IdP entity ID",
-                "x-epack-summary": "Entity ID of the identity provider the profile trusts."
+                "x-epack-summary": "Entity ID of the identity provider the profile trusts.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://support.google.com/a/answer/12032922"
               },
               "sso_service_host": {
                 "type": "string",
                 "description": "Host of the identity provider's sign-in URL. The full URL is never collected.",
                 "x-epack-label": "SSO host",
                 "x-epack-summary": "Host of the identity provider's sign-in URL. The full URL, certificates, and metadata are never collected.",
-                "x-epack-level": "internal"
+                "x-epack-level": "internal",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/a/answer/12032922"
               }
             },
             "additionalProperties": false
           },
           "description": "SAML SSO profiles the tenant has.",
           "x-epack-label": "SAML profile inventory",
-          "x-epack-summary": "Per-profile rows with the name, identity provider entity ID, and sign-in host."
+          "x-epack-summary": "Per-profile rows with the name, identity provider entity ID, and sign-in host.",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://support.google.com/a/answer/12032922"
         },
         "domains": {
           "type": "array",
@@ -1702,29 +2308,45 @@
                 "type": "string",
                 "description": "Domain name.",
                 "x-epack-label": "Domain",
-                "x-epack-summary": "Domain name registered to the tenant."
+                "x-epack-summary": "Domain name registered to the tenant.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace"
               },
               "verified": {
                 "type": "boolean",
                 "description": "Whether the domain is verified.",
                 "x-epack-label": "Verified",
-                "x-epack-summary": "Whether the tenant has verified the domain."
+                "x-epack-summary": "Whether the tenant has verified the domain.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace",
+                "x-epack-on": "Verified",
+                "x-epack-off": "Unverified"
               },
               "primary": {
                 "type": "boolean",
                 "description": "Whether the domain is the tenant's primary domain.",
                 "x-epack-label": "Primary",
-                "x-epack-summary": "Whether the domain is the tenant's primary domain."
+                "x-epack-summary": "Whether the domain is the tenant's primary domain.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "context",
+                "x-epack-on": "Primary",
+                "x-epack-off": "Secondary"
               }
             },
             "additionalProperties": false
           },
           "description": "Domains the tenant has added.",
           "x-epack-label": "Domain inventory",
-          "x-epack-summary": "Per-domain rows with the name, verification, and primary flag."
+          "x-epack-summary": "Per-domain rows with the name, verification, and primary flag.",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-for-google-workspace"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://knowledge.workspace.google.com/admin/apps/about-sso"
     },
     "vault": {
       "type": "object",
@@ -1737,7 +2359,12 @@
           "type": "boolean",
           "description": "Whether the tenant's edition includes Vault.",
           "x-epack-label": "Vault licensed",
-          "x-epack-summary": "Whether the tenant's edition includes Google Vault. Without it, the matter and hold counts are null."
+          "x-epack-summary": "Whether the tenant's edition includes Google Vault. Without it, the matter and hold counts are null.",
+          "x-epack-kind": "status",
+          "x-epack-topic": "backup_recovery",
+          "x-epack-source": "https://support.google.com/vault/answer/2462365",
+          "x-epack-on": "Licensed",
+          "x-epack-off": "Not licensed"
         },
         "matters_count": {
           "type": ["integer", "null"],
@@ -1748,7 +2375,10 @@
           },
           "description": "Vault matters in the tenant. Null when the tenant has no Vault license.",
           "x-epack-label": "Matters",
-          "x-epack-summary": "Vault matters in the tenant. A matter groups the holds, searches, and exports for one case."
+          "x-epack-summary": "Vault matters in the tenant. A matter groups the holds, searches, and exports for one case.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "backup_recovery",
+          "x-epack-source": "https://support.google.com/vault/answer/2462419"
         },
         "holds_count": {
           "type": ["integer", "null"],
@@ -1759,7 +2389,10 @@
           },
           "description": "Legal holds across all matters. Null when the tenant has no Vault license.",
           "x-epack-label": "Legal holds",
-          "x-epack-summary": "Legal holds across all matters. A hold keeps data from deletion until someone removes the hold."
+          "x-epack-summary": "Legal holds across all matters. A hold keeps data from deletion until someone removes the hold.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "backup_recovery",
+          "x-epack-source": "https://support.google.com/vault/answer/7664657"
         },
         "matters": {
           "type": "array",
@@ -1771,33 +2404,47 @@
                 "type": "string",
                 "description": "The matter's ID.",
                 "x-epack-label": "Matter ID",
-                "x-epack-summary": "Matter ID."
+                "x-epack-summary": "Matter ID.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/vault/answer/2462419"
               },
               "name": {
                 "type": "string",
                 "description": "Matter name.",
                 "x-epack-label": "Matter name",
-                "x-epack-summary": "Name of the matter."
+                "x-epack-summary": "Name of the matter.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-source": "https://support.google.com/vault/answer/2462419"
               },
               "state": {
                 "type": "string",
                 "description": "Matter state, such as OPEN or CLOSED.",
                 "x-epack-label": "State",
-                "x-epack-summary": "Matter lifecycle state, for example OPEN, CLOSED, or DELETED."
+                "x-epack-summary": "Matter lifecycle state, for example OPEN, CLOSED, or DELETED.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-source": "https://support.google.com/vault/answer/2462419"
               },
               "hold_count": {
                 "type": ["integer", "null"],
                 "minimum": 0,
                 "description": "Legal holds in the matter. Null when its holds could not be read.",
                 "x-epack-label": "Holds in matter",
-                "x-epack-summary": "Legal holds in this matter."
+                "x-epack-summary": "Legal holds in this matter.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657"
               }
             },
             "additionalProperties": false
           },
           "description": "Per-matter rows.",
           "x-epack-label": "Matter inventory",
-          "x-epack-summary": "Per-matter rows with the name, state, and hold count."
+          "x-epack-summary": "Per-matter rows with the name, state, and hold count.",
+          "x-epack-topic": "backup_recovery",
+          "x-epack-source": "https://support.google.com/vault/answer/2462419"
         },
         "holds": {
           "type": "array",
@@ -1813,47 +2460,71 @@
                 "type": "string",
                 "description": "The hold's ID.",
                 "x-epack-label": "Hold ID",
-                "x-epack-summary": "Hold ID."
+                "x-epack-summary": "Hold ID.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657"
               },
               "matter_id": {
                 "type": "string",
                 "description": "ID of the matter the hold belongs to.",
                 "x-epack-label": "Matter ID",
-                "x-epack-summary": "ID of the matter the hold belongs to."
+                "x-epack-summary": "ID of the matter the hold belongs to.",
+                "x-epack-kind": "identifier",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657"
               },
               "corpus": {
                 "type": "string",
                 "description": "Service the hold covers, such as MAIL or DRIVE.",
                 "x-epack-label": "Corpus",
-                "x-epack-summary": "Data type the hold preserves, for example MAIL, DRIVE, or CHAT."
+                "x-epack-summary": "Data type the hold preserves, for example MAIL, DRIVE, or CHAT.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657"
               },
               "account_count": {
                 "type": "integer",
                 "minimum": 0,
                 "description": "Accounts the hold names.",
                 "x-epack-label": "Accounts held",
-                "x-epack-summary": "Accounts the hold names. It is 0 for a hold on an org unit."
+                "x-epack-summary": "Accounts the hold names. It is 0 for a hold on an org unit.",
+                "x-epack-kind": "count",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657"
               },
               "org_unit_scoped": {
                 "type": "boolean",
                 "description": "Whether the hold covers an org unit instead of named accounts.",
                 "x-epack-label": "Org-unit scoped",
-                "x-epack-summary": "Whether the hold covers an org unit instead of named accounts."
+                "x-epack-summary": "Whether the hold covers an org unit instead of named accounts.",
+                "x-epack-kind": "status",
+                "x-epack-topic": "backup_recovery",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657",
+                "x-epack-on": "Org unit",
+                "x-epack-off": "Accounts"
               },
               "updated_at": {
                 "type": "string",
                 "format": "date-time",
                 "description": "When the hold last changed.",
                 "x-epack-label": "Updated",
-                "x-epack-summary": "Timestamp the hold was last modified."
+                "x-epack-summary": "Timestamp the hold was last modified.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://support.google.com/vault/answer/7664657"
               }
             },
             "additionalProperties": false
-          }
+          },
+          "x-epack-topic": "backup_recovery",
+          "x-epack-source": "https://support.google.com/vault/answer/7664657"
         }
       },
       "additionalProperties": false,
-      "required": ["licensed", "matters_count", "holds_count"]
+      "required": ["licensed", "matters_count", "holds_count"],
+      "x-epack-topic": "backup_recovery",
+      "x-epack-source": "https://support.google.com/vault/answer/2462365"
     },
     "diagnostics": {
       "type": "object",
@@ -1861,25 +2532,30 @@
         "permission_errors": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "x-epack-kind": "text"
           },
           "description": "Surfaces skipped because an OAuth scope or admin role is missing (a permission the customer can grant).",
           "x-epack-label": "Permission gaps",
-          "x-epack-summary": "Surfaces skipped because an OAuth scope or admin role is missing. Granting it fills the gap."
+          "x-epack-summary": "Surfaces skipped because an OAuth scope or admin role is missing. Granting it fills the gap.",
+          "x-epack-topic": "context"
         },
         "warnings": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "x-epack-kind": "text"
           },
           "description": "Informational warnings about data gaps or caveats (licensing, report lag, truncation). Below the audit level a warning names no customer, organization, or access policy ID, and gives a failed call's error code in place of Google's message.",
           "x-epack-label": "Warnings",
-          "x-epack-summary": "Notes on caveats, such as usage report lag or a capped list."
+          "x-epack-summary": "Notes on caveats, such as usage report lag or a capped list.",
+          "x-epack-topic": "context"
         }
       },
       "additionalProperties": false,
       "x-epack-label": "Diagnostics",
-      "x-epack-summary": "Permission gaps and warnings from the run."
+      "x-epack-summary": "Permission gaps and warnings from the run.",
+      "x-epack-topic": "context"
     }
   },
   "additionalProperties": false

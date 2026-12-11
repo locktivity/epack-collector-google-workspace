@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- The collector is built on epack v0.14.3. The test suite declares the checks it softens as waivers with a reason and an expiry date, and `make check` runs what CI runs.
+- An answer without a field the collector reads fails that call with `invalid_response`, so the values it feeds are left out with a gap instead of read as false or 0. Each call lists the fields Google sends on every item, such as a user's admin, 2-Step Verification, suspended and archived flags, a group's member count, a domain's verified flag, a usage report parameter's count, and an audit event parameter's value. A field Google leaves out to mean a value, such as an empty list, a device policy left unset, or a role assignment with no expiry, is still read as that value, and the test suite gives the reason for each one.
+- A users list, admin roles list, or domains list with no entries fails its read with `invalid_response`, since each always lists the signed-in admin, Google's system roles, or the primary domain.
+- A password policy without a minimum or maximum length, or any Policy API policy with no setting value, fails the read with `invalid_response`. Through v0.5.10 a policy with no setting value was skipped.
+- An access level that is neither basic nor custom, a basic access level with no conditions, and a Vault hold that covers neither accounts nor an org unit each fail their read with `invalid_response`.
+- A `GOOGLE_SERVICE_ACCOUNT_JSON` that holds no service account key exits 3, an authentication error, as a key Google rejects does. Through v0.5.10 it exited 2, a config error.
+- `endpoint.inventory[].encrypted` and `screen_lock_enforced` are null, with a gap, for a mobile device Google reports no encryption or password status for. Through v0.5.10 they were `false`.
+- Each release attaches `epack-collector-google-workspace.manifest.json`, which the binary prints with `--describe`: every field the collector can write, with its label, summary, kind, topic and level, the vendor page that explains it where one does, and for each level the question it answers and the access it needs, from `docs/schema/levels.json`. The schema now gives every number and true-or-false value a kind and a topic, and most other fields too, with `context` for identifiers, timestamps and notes on the collection that no reviewer judges.
+
 ## v0.5.10
 
 - The collector is built on Go 1.27.5.

@@ -34,8 +34,8 @@ func (c *APIClient) ListMobileDevices(ctx context.Context, customerID string, ca
 				Model:              d.Model,
 				Status:             d.Status,
 				Compliant:          compromiseVerdict(d.DeviceCompromisedStatus),
-				Encrypted:          strings.EqualFold(d.EncryptionStatus, "encrypted"),
-				ScreenLockEnforced: strings.EqualFold(d.DevicePasswordStatus, "on"),
+				Encrypted:          statusIs(d.EncryptionStatus, "encrypted"),
+				ScreenLockEnforced: statusIs(d.DevicePasswordStatus, "on"),
 			}
 			if len(d.Email) > 0 {
 				device.OwnerEmail = d.Email[0]
@@ -63,6 +63,16 @@ func compromiseVerdict(status string) *bool {
 	}
 	compliant := strings.EqualFold(status, "No compromise detected")
 	return &compliant
+}
+
+// statusIs is whether a mobile device's status is want, or nil when Google
+// reported no status for the device.
+func statusIs(status, want string) *bool {
+	if status == "" {
+		return nil
+	}
+	is := strings.EqualFold(status, want)
+	return &is
 }
 
 // mobileOS returns a normalized OS family for a mobile device. The directory
@@ -102,6 +112,7 @@ func (c *APIClient) ListChromeOSDevices(ctx context.Context, customerID string, 
 				continue
 			}
 			active := strings.EqualFold(d.Status, "active")
+			encrypted, screenLock := true, false
 			device := Device{
 				Platform:   "CHROME_OS",
 				OS:         "CHROME_OS",
@@ -110,7 +121,9 @@ func (c *APIClient) ListChromeOSDevices(ctx context.Context, customerID string, 
 				OwnerEmail: annotatedEmail(d.AnnotatedUser),
 				Status:     d.Status,
 				Compliant:  &active,
-				Encrypted:  true, // Chrome OS storage is always encrypted.
+				// Chrome OS storage is always encrypted.
+				Encrypted:          &encrypted,
+				ScreenLockEnforced: &screenLock,
 			}
 			if ts, err := time.Parse(time.RFC3339, d.LastSync); err == nil {
 				device.LastSync = ts

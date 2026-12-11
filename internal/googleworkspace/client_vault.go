@@ -45,6 +45,9 @@ func (c *APIClient) ListVaultHolds(ctx context.Context, matterID string, callbac
 			if h == nil {
 				continue
 			}
+			if len(h.Accounts) == 0 && h.OrgUnit == nil {
+				return invalidResponse("a Vault hold covers neither accounts nor an org unit")
+			}
 			hold := VaultHold{
 				HoldID:        h.HoldId,
 				MatterID:      matterID,

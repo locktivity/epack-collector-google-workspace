@@ -21,6 +21,7 @@ func Spec(version, commit string) componentsdk.CollectorSpec {
 		Schemas:  map[string][]byte{detailedPath: schema.V1},
 		Methods:  schema.Methods(),
 		TraceMap: schema.TraceMap,
+		Levels:   schema.Levels,
 		Writes:   []string{idpSchema},
 	}
 }
@@ -56,10 +57,14 @@ func Run(ctx componentsdk.CollectorContext) error {
 		NamesPermission:  googleworkspace.NamesPermission,
 	})
 
-	// Every way of misconfiguring authentication is a config error: the operator
-	// changes a profile key or a workflow permission, not a Google grant.
+	// Every other way of misconfiguring authentication is a config error: the
+	// operator changes a profile key or a workflow permission, not a Google
+	// grant. A secret that holds no key is an authentication error.
 	c, err := New(ctx.Context(), config)
 	if err != nil {
+		if componentsdk.Classify(err) == componentsdk.CodeAuthFailed {
+			return componentsdk.NewAuthError("creating collector: %v", err)
+		}
 		return componentsdk.NewConfigError("creating collector: %v", err)
 	}
 
