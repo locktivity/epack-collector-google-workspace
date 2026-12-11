@@ -4,7 +4,7 @@
 
 ## v0.5.12
 
-- A usage report parameter without an `intValue` is read as 0 again, since Google leaves a zero count out. v0.5.11 failed the whole report on one, which left out every usage report value, such as the account, suspended, locked and 2-Step Verification counts, for any tenant with a zero count.
+- A usage report parameter without an `intValue` is read as 0, as it was through v0.5.10. v0.5.11 failed the whole usage report when one had none.
 
 ## v0.5.11
 
