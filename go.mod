@@ -2,7 +2,7 @@ module github.com/locktivity/epack-collector-google-workspace
 
 go 1.26.0
 
-toolchain go1.26.12
+toolchain go1.27.5
 
 require (
 	github.com/locktivity/epack v0.12.2
