@@ -39,8 +39,6 @@ var requiredFields = map[string][]string{
 	OpOrgUnitsList:        {"/organizationUnits/*/orgUnitPath"},
 	OpDomainsList:         {"/domains/*/isPrimary", "/domains/*/verified"},
 	OpChromeOSDevicesList: {"/chromeosdevices/*/status"},
-	OpUsageReportGet:      {"/usageReports/*/parameters/*/intValue"},
-	OpUserUsageReportGet:  {"/usageReports/*/parameters/*/intValue"},
 	OpActivitiesList: {
 		"/items/*/events/*/name", "/items/*/events/*/parameters/*/name",
 		"/items/*/events/*/parameters/*/" + parameterValue,

@@ -40,6 +40,10 @@ func kitOmissions() []collectortest.Omission {
 			Reason: "Google sets expirationDetails only on a role assignment that expires, so an assignment without it is standing. https://developers.google.com/workspace/admin/directory/reference/rest/v1/roleAssignments",
 		},
 		{
+			Operation: googleworkspace.OpUsageReportGet, Field: "/usageReports/*/parameters/*/intValue",
+			Reason: "Google leaves intValue out of a parameter whose count is 0, as the google-workspace sandbox's usage report does for its locked and archived accounts. " + protoJSON,
+		},
+		{
 			Operation: googleworkspace.OpOrgUnitsList, Field: "/organizationUnits/*/blockInheritance",
 			Reason: "Google deprecated blockInheritance and no longer lets an admin set it, so an org unit without it inherits its parent's settings. https://developers.google.com/workspace/admin/directory/reference/rest/v1/orgunits",
 		},
@@ -117,6 +121,10 @@ func kitPopulations() []collectortest.Population {
 // that limit their 2-Step Verification methods, and through an admins group.
 func privilegedOmissions() []collectortest.Omission {
 	return []collectortest.Omission{
+		{
+			Operation: googleworkspace.OpUserUsageReportGet, Field: "/usageReports/*/parameters/*/intValue",
+			Reason: "Google leaves intValue out of a parameter whose count is 0, as the google-workspace sandbox's usage report does for a user with no passkey. " + protoJSON,
+		},
 		{
 			Operation: googleworkspace.OpMembersList, Field: "/members",
 			Reason: "Google leaves an empty list out of the answer, so an answer without members lists none. " + protoJSON,
