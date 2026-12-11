@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.5.11
+
 - The collector is built on epack v0.14.3. The test suite declares the checks it softens as waivers with a reason and an expiry date, and `make check` runs what CI runs.
 - An answer without a field the collector reads fails that call with `invalid_response`, so the values it feeds are left out with a gap instead of read as false or 0. Each call lists the fields Google sends on every item, such as a user's admin, 2-Step Verification, suspended and archived flags, a group's member count, a domain's verified flag, a usage report parameter's count, and an audit event parameter's value. A field Google leaves out to mean a value, such as an empty list, a device policy left unset, or a role assignment with no expiry, is still read as that value, and the test suite gives the reason for each one.
 - A users list, admin roles list, or domains list with no entries fails its read with `invalid_response`, since each always lists the signed-in admin, Google's system roles, or the primary domain.
