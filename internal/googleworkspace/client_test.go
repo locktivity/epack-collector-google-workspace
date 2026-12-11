@@ -685,6 +685,7 @@ func TestAPIClientListPasswordPoliciesDropsIdentifiers(t *testing.T) {
 							"type": "settings/security.password",
 							"value": map[string]any{
 								"minimumLength":   8,
+								"maximumLength":   100,
 								"allowedStrength": "WEAK",
 								"allowReuse":      true,
 							},

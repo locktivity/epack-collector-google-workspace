@@ -260,8 +260,8 @@ type Device struct {
 	OwnerEmail         string
 	Status             string
 	Compliant          *bool // nil when a mobile device reports no compromise status
-	Encrypted          bool
-	ScreenLockEnforced bool
+	Encrypted          *bool // nil when a mobile device reports no encryption status
+	ScreenLockEnforced *bool // nil when a mobile device reports no password status
 	LastSync           time.Time
 	LastSyncMissing    bool
 }

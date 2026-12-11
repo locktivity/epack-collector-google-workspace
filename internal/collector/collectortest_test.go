@@ -404,16 +404,28 @@ func kitSuite() collectortest.Suite {
 				"/vault/holds_count": 0, "/vault/matters/0/hold_count": 0,
 			}),
 		},
-		Ignore: map[string][]string{
-			detailedPath: {"/diagnostics"},
+		Waivers: []collectortest.Waiver{
+			{Check: collectortest.WaiveIgnore, Subject: detailedPath + " /diagnostics", Reason: "The diagnostics repeat the run's gaps in text, so a fault changes them as it should.", Expires: kitWaiverExpires},
+			insensitive(googleworkspace.OpToken, kitSignIn),
+			{Check: collectortest.WaiveRecording, Subject: "google-workspace", Reason: "The suite builds Google's answers by hand; no recording of the google-workspace sandbox is replayed yet.", Expires: kitWaiverExpires},
 		},
+		Omissions:   kitOmissions(),
+		Populations: kitPopulations(),
 		Operations:  kitOperations,
-		Insensitive: []string{googleworkspace.OpToken},
 		Faults: []collectortest.Fault{
 			collectortest.StatusFault("403-rate-limited-once", http.StatusForbidden, nil, kitRateLimited, "", true),
 			collectortest.StatusFault("403-rate-limited", http.StatusForbidden, nil, kitRateLimited, componentsdk.CodeRateLimited, false),
 		},
 	}
+}
+
+// kitWaiverExpires is when the suite's waivers lapse and are read again.
+const kitWaiverExpires = "2027-12-11"
+
+const kitSignIn = "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it."
+
+func insensitive(op, reason string) collectortest.Waiver {
+	return collectortest.Waiver{Check: collectortest.WaiveInsensitive, Subject: op, Reason: reason, Expires: kitWaiverExpires}
 }
 
 func TestCollectorKit(t *testing.T) {
@@ -442,6 +454,7 @@ func oidcTokenResponses() []collectortest.Response {
 
 func oidcSuite() collectortest.Suite {
 	s := kitSuite()
+	s.Name = "google-workspace-oidc"
 	s.Config = map[string]any{
 		"admin_email":                kitAdminEmail,
 		"auth_mode":                  "oidc",
@@ -475,12 +488,13 @@ func oidcSuite() collectortest.Suite {
 		googleworkspace.OpSignJWT, googleworkspace.OpToken,
 	}
 	s.Required = tokenOps
-	// A trust run reads the org units only to place the users an SSO
-	// assignment covers. The clean tenant's assignment covers users, and
-	// no change to the org units can lower that count, since an org unit
-	// the collector cannot place counts as covering everyone. The scenario
-	// with an assignment on an empty org unit pins the values they give.
-	s.Insensitive = append(slices.Clone(tokenOps), googleworkspace.OpOrgUnitsList)
+	s.Waivers = slices.DeleteFunc(slices.Clone(s.Waivers), func(w collectortest.Waiver) bool {
+		return w.Check == collectortest.WaiveInsensitive
+	})
+	for _, op := range tokenOps {
+		s.Waivers = append(s.Waivers, insensitive(op, kitSignIn))
+	}
+	s.Waivers = append(s.Waivers, insensitive(googleworkspace.OpOrgUnitsList, "A trust run reads the org units only to place the users an SSO assignment covers. The clean tenant's assignment covers users, and no change to the org units can lower that count, since an org unit the collector cannot place counts as covering everyone. The scenario with an assignment on an empty org unit pins the values they give."))
 	s.Operations = append(append([]string(nil), tokenOps...),
 		googleworkspace.OpCustomersGet, googleworkspace.OpUsageReportGet, googleworkspace.OpUserUsageReportGet, googleworkspace.OpUsersList,
 		googleworkspace.OpRolesList, googleworkspace.OpUserAssignmentsList,
@@ -497,6 +511,16 @@ func oidcSuite() collectortest.Suite {
 	noProfiles.Operation, noProfiles.Meaning = googleworkspace.OpSAMLProfilesList, "no SAML profile is configured"
 	s.Semantics = append(s.Semantics, noProfiles)
 	s.Faults = nil
+	// A trust run writes no inventory, device, Vault, Drive or OAuth values,
+	// no access level values without Context-Aware Access denials, and no
+	// value an expiring role assignment moves in this tenant.
+	withoutDeclared(&s,
+		googleworkspace.OpAccessLevelsList, googleworkspace.OpAccessPoliciesList, googleworkspace.OpChromeOSDevicesList,
+		googleworkspace.OpGroupsList, googleworkspace.OpMobileDevicesList, googleworkspace.OpOrgUnitsList,
+		googleworkspace.OpRolesList+" /items/*/isSystemRole", googleworkspace.OpVaultMattersList, googleworkspace.OpVaultHoldsList,
+		googleworkspace.OpActivitiesList,
+		googleworkspace.OpUserAssignmentsList+" /items/*/expirationDetails",
+	)
 	return s
 }
 
@@ -507,6 +531,7 @@ func oidcSuite() collectortest.Suite {
 // fault matrix and the trace map reach those reads only here.
 func privilegedSignInSuite() collectortest.Suite {
 	s := kitSuite()
+	s.Name = "google-workspace-privileged-sign-in"
 	s.Config = kitConfig()
 	s.Config["level"] = "trust"
 	s.Scenarios = []collectortest.Scenario{
@@ -536,10 +561,8 @@ func privilegedSignInSuite() collectortest.Suite {
 		googleworkspace.OpSAMLProfilesList, googleworkspace.OpSSOAssignmentsList,
 		googleworkspace.OpOrgUnitsList, googleworkspace.OpMembersList,
 	}
-	// The tenant's SSO assignment is on an org unit with no users, so no
-	// change to the SAML profiles or the SSO assignments moves a value. The
-	// kit suite's clean tenant pins what they give.
-	s.Insensitive = append(slices.Clone(s.Insensitive), googleworkspace.OpSAMLProfilesList, googleworkspace.OpSSOAssignmentsList)
+	const emptyOrgUnit = "The tenant's SSO assignment is on an org unit with no users, so no change to the SAML profiles or the SSO assignments moves a value. The kit suite's clean tenant pins what they give."
+	s.Waivers = append(slices.Clone(s.Waivers), insensitive(googleworkspace.OpSAMLProfilesList, emptyOrgUnit), insensitive(googleworkspace.OpSSOAssignmentsList, emptyOrgUnit))
 	noSSO := collectortest.Semantic{
 		Operation: googleworkspace.OpSSOAssignmentsList,
 		Fault:     "empty-object",
@@ -553,6 +576,20 @@ func privilegedSignInSuite() collectortest.Suite {
 	})
 	s.Semantics = append(s.Semantics, noSSO, noProfiles)
 	s.Faults = nil
+	s.Omissions = append(slices.Clone(s.Omissions), privilegedOmissions()...)
+	s.Populations = append(slices.Clone(s.Populations), privilegedPopulations()...)
+	// A trust run writes no inventory, device, Vault, Drive or OAuth values,
+	// its SSO assignment covers no user, its access level sets no OS or
+	// screen lock rule, and no role assignment in it expires.
+	withoutDeclared(&s,
+		googleworkspace.OpChromeOSDevicesList, googleworkspace.OpGroupsList, googleworkspace.OpMobileDevicesList,
+		googleworkspace.OpOrgUnitsList, googleworkspace.OpRolesList+" /items/*/isSystemRole", googleworkspace.OpVaultMattersList,
+		googleworkspace.OpVaultHoldsList, googleworkspace.OpActivitiesList, googleworkspace.OpSAMLProfilesList,
+		googleworkspace.OpSSOAssignmentsList,
+		googleworkspace.OpUserAssignmentsList+" /items/*/expirationDetails",
+		googleworkspace.OpAccessLevelsList+" /accessLevels/*/basic/conditions/*/devicePolicy/osConstraints",
+		googleworkspace.OpAccessLevelsList+" /accessLevels/*/basic/conditions/*/devicePolicy/requireScreenlock",
+	)
 	return s
 }
 

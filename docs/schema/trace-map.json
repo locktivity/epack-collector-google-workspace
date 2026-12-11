@@ -81,11 +81,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -172,11 +172,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -1059,19 +1059,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:18"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:22"
+            "line": "internal/googleworkspace/client_roles.go:19"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:23"
           },
           {
-            "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:34"
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:24"
           },
           {
             "role": "input",
@@ -1084,6 +1080,10 @@
           {
             "role": "input",
             "line": "internal/googleworkspace/client_roles.go:37"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:38"
           }
         ],
         "gaps": [
@@ -1109,23 +1109,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:18"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:22"
+            "line": "internal/googleworkspace/client_roles.go:19"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:23"
           },
           {
-            "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:35"
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:24"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:37"
+            "line": "internal/googleworkspace/client_roles.go:36"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:38"
           }
         ],
         "gaps": [
@@ -1151,23 +1151,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:18"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:22"
+            "line": "internal/googleworkspace/client_roles.go:19"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:23"
           },
           {
-            "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:34"
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:24"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:37"
+            "line": "internal/googleworkspace/client_roles.go:35"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:38"
           }
         ],
         "gaps": [
@@ -1193,23 +1193,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:18"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:22"
+            "line": "internal/googleworkspace/client_roles.go:19"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:23"
           },
           {
-            "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:36"
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:24"
           },
           {
             "role": "input",
             "line": "internal/googleworkspace/client_roles.go:37"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:38"
           }
         ],
         "gaps": [
@@ -1263,7 +1263,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           }
         ],
         "gaps": [
@@ -1349,23 +1349,23 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:217"
-          },
-          {
-            "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
-          },
-          {
-            "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
-          },
-          {
-            "role": "input",
             "line": "internal/googleworkspace/client_users.go:222"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:225"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:226"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:227"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -1423,15 +1423,15 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -1489,15 +1489,15 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:222"
+            "line": "internal/googleworkspace/client_users.go:227"
           }
         ],
         "gaps": [
@@ -1555,11 +1555,11 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           }
         ],
         "gaps": [
@@ -1716,23 +1716,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:78"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:82"
-          },
-          {
-            "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:83"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:87"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:88"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:89"
+            "line": "internal/googleworkspace/client_roles.go:92"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:94"
           }
         ],
         "gaps": [
@@ -1792,15 +1792,15 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:217"
+            "line": "internal/googleworkspace/client_users.go:222"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           }
         ],
         "gaps": [
@@ -1940,39 +1940,39 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:18"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:22"
+            "line": "internal/googleworkspace/client_roles.go:19"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:23"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:24"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:34"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:78"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:82"
+            "line": "internal/googleworkspace/client_roles.go:35"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:83"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:87"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:88"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:92"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:93"
           }
         ],
         "gaps": [
@@ -2114,39 +2114,39 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:18"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:22"
+            "line": "internal/googleworkspace/client_roles.go:19"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:23"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_roles.go:24"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_roles.go:34"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:78"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_roles.go:82"
+            "line": "internal/googleworkspace/client_roles.go:35"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:83"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:87"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/googleworkspace/client_roles.go:88"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:92"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_roles.go:93"
           }
         ],
         "gaps": [
@@ -2206,11 +2206,11 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           }
         ],
         "gaps": [
@@ -2301,15 +2301,15 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -2400,15 +2400,15 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:222"
+            "line": "internal/googleworkspace/client_users.go:227"
           }
         ],
         "gaps": [
@@ -2482,11 +2482,11 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:221"
+            "line": "internal/googleworkspace/client_users.go:226"
           }
         ],
         "gaps": [
@@ -2540,7 +2540,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           }
         ],
         "gaps": [
@@ -2685,7 +2685,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -2756,7 +2756,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:222"
+            "line": "internal/googleworkspace/client_users.go:227"
           }
         ],
         "gaps": [
@@ -3058,11 +3058,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:36"
+            "line": "internal/collector/handler.go:37"
           },
           {
             "role": "condition",
@@ -3115,15 +3115,15 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/handler.go:35"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
             "line": "internal/collector/handler.go:36"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/handler.go:37"
           },
           {
             "role": "condition",
@@ -3314,7 +3314,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:65"
+            "line": "internal/googleworkspace/client_accesscontext.go:71"
           }
         ],
         "gaps": [
@@ -3339,55 +3339,55 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
-          },
-          {
-            "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:72"
-          },
-          {
-            "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
             "line": "internal/googleworkspace/client_accesscontext.go:78"
           },
           {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "role": "input",
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:99"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:112"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:113"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:116"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_accesscontext.go:105"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_accesscontext.go:118"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_accesscontext.go:119"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:126"
+            "line": "internal/googleworkspace/client_accesscontext.go:122"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_accesscontext.go:132"
           }
         ],
         "gaps": [
@@ -3412,55 +3412,55 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:73"
+            "line": "internal/googleworkspace/client_accesscontext.go:79"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:99"
+            "line": "internal/googleworkspace/client_accesscontext.go:105"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:118"
+            "line": "internal/googleworkspace/client_accesscontext.go:124"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:119"
+            "line": "internal/googleworkspace/client_accesscontext.go:125"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:122"
+            "line": "internal/googleworkspace/client_accesscontext.go:128"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:127"
+            "line": "internal/googleworkspace/client_accesscontext.go:133"
           }
         ],
         "gaps": [
@@ -3481,7 +3481,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:65"
+            "line": "internal/googleworkspace/client_accesscontext.go:71"
           }
         ],
         "gaps": [
@@ -3502,35 +3502,35 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:94"
+            "line": "internal/googleworkspace/client_accesscontext.go:100"
           }
         ],
         "gaps": [
@@ -3555,31 +3555,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:87"
+            "line": "internal/googleworkspace/client_accesscontext.go:93"
           }
         ],
         "gaps": [
@@ -3600,39 +3600,39 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:99"
+            "line": "internal/googleworkspace/client_accesscontext.go:105"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:111"
+            "line": "internal/googleworkspace/client_accesscontext.go:117"
           }
         ],
         "gaps": [
@@ -3657,31 +3657,31 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:88"
+            "line": "internal/googleworkspace/client_accesscontext.go:94"
           }
         ],
         "gaps": [
@@ -3702,43 +3702,43 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
-          },
-          {
-            "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:99"
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_accesscontext.go:105"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_accesscontext.go:111"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:106"
+            "line": "internal/googleworkspace/client_accesscontext.go:112"
           }
         ],
         "gaps": [
@@ -3759,43 +3759,43 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:99"
+            "line": "internal/googleworkspace/client_accesscontext.go:105"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:108"
+            "line": "internal/googleworkspace/client_accesscontext.go:114"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:109"
+            "line": "internal/googleworkspace/client_accesscontext.go:115"
           }
         ],
         "gaps": [
@@ -3816,43 +3816,43 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:68"
+            "line": "internal/googleworkspace/client_accesscontext.go:74"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:75"
+            "line": "internal/googleworkspace/client_accesscontext.go:81"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:76"
+            "line": "internal/googleworkspace/client_accesscontext.go:82"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:77"
+            "line": "internal/googleworkspace/client_accesscontext.go:83"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:78"
+            "line": "internal/googleworkspace/client_accesscontext.go:84"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:86"
+            "line": "internal/googleworkspace/client_accesscontext.go:92"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:91"
+            "line": "internal/googleworkspace/client_accesscontext.go:97"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:99"
+            "line": "internal/googleworkspace/client_accesscontext.go:105"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_accesscontext.go:102"
+            "line": "internal/googleworkspace/client_accesscontext.go:108"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_accesscontext.go:103"
+            "line": "internal/googleworkspace/client_accesscontext.go:109"
           }
         ],
         "gaps": [
@@ -6368,7 +6368,7 @@
           {
             "role": "helper",
             "line": "internal/collector/endpoint.go:19",
-            "end": 107
+            "end": 113
           }
         ],
         "gaps": [
@@ -6451,27 +6451,27 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:104"
+            "line": "internal/googleworkspace/client_devices.go:114"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:112"
+            "line": "internal/googleworkspace/client_devices.go:123"
           }
         ],
         "gaps": [
@@ -6554,27 +6554,27 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:104"
+            "line": "internal/googleworkspace/client_devices.go:114"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:112"
+            "line": "internal/googleworkspace/client_devices.go:123"
           }
         ],
         "gaps": [
@@ -6637,23 +6637,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:104"
+            "line": "internal/googleworkspace/client_devices.go:114"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:112"
+            "line": "internal/googleworkspace/client_devices.go:123"
           }
         ],
         "gaps": [
@@ -6716,19 +6716,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:113"
+            "line": "internal/googleworkspace/client_devices.go:115"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_devices.go:125"
           }
         ],
         "gaps": [
@@ -6799,23 +6803,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:115"
+            "line": "internal/googleworkspace/client_devices.go:128"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:118"
+            "line": "internal/googleworkspace/client_devices.go:131"
           }
         ],
         "gaps": [
@@ -6878,19 +6882,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:109"
+            "line": "internal/googleworkspace/client_devices.go:120"
           }
         ],
         "gaps": [
@@ -6953,19 +6957,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           }
         ],
         "gaps": [
@@ -7028,19 +7032,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:108"
+            "line": "internal/googleworkspace/client_devices.go:119"
           }
         ],
         "gaps": [
@@ -7107,19 +7111,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:110"
+            "line": "internal/googleworkspace/client_devices.go:121"
           }
         ],
         "gaps": [
@@ -7182,19 +7186,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:106"
+            "line": "internal/googleworkspace/client_devices.go:117"
           }
         ],
         "gaps": [
@@ -7254,6 +7258,26 @@
           {
             "role": "input",
             "line": "internal/googleworkspace/client_devices.go:38"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_devices.go:106"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_devices.go:110"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_devices.go:111"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_devices.go:115"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_devices.go:126"
           }
         ],
         "gaps": [
@@ -7308,19 +7332,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           }
         ]
       },
@@ -7376,19 +7400,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           }
         ],
         "gaps": [
@@ -7447,19 +7471,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           }
         ],
         "gaps": [
@@ -7518,19 +7542,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           }
         ],
         "gaps": [
@@ -7609,19 +7633,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:107"
+            "line": "internal/googleworkspace/client_devices.go:118"
           }
         ],
         "gaps": [
@@ -7688,23 +7712,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:96"
+            "line": "internal/googleworkspace/client_devices.go:106"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:100"
+            "line": "internal/googleworkspace/client_devices.go:110"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:101"
+            "line": "internal/googleworkspace/client_devices.go:111"
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_devices.go:115"
+            "line": "internal/googleworkspace/client_devices.go:128"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_devices.go:118"
+            "line": "internal/googleworkspace/client_devices.go:131"
           }
         ],
         "gaps": [
@@ -10616,7 +10640,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:224"
+            "line": "internal/googleworkspace/client_users.go:229"
           }
         ],
         "gaps": [
@@ -11088,8 +11112,12 @@
             "line": "internal/googleworkspace/client_policies.go:47"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_policies.go:50"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_policies.go:55"
+            "line": "internal/googleworkspace/client_policies.go:58"
           }
         ],
         "gaps": [
@@ -11126,8 +11154,12 @@
             "line": "internal/googleworkspace/client_policies.go:47"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_policies.go:50"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_policies.go:53"
+            "line": "internal/googleworkspace/client_policies.go:56"
           }
         ],
         "gaps": [
@@ -11194,8 +11226,12 @@
             "line": "internal/googleworkspace/client_policies.go:47"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_policies.go:50"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_policies.go:54"
+            "line": "internal/googleworkspace/client_policies.go:57"
           }
         ],
         "gaps": [
@@ -11252,8 +11288,12 @@
             "line": "internal/googleworkspace/client_policies.go:47"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_policies.go:50"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_policies.go:56"
+            "line": "internal/googleworkspace/client_policies.go:59"
           }
         ],
         "gaps": [
@@ -11286,8 +11326,12 @@
             "line": "internal/googleworkspace/client_policies.go:47"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_policies.go:50"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_policies.go:52"
+            "line": "internal/googleworkspace/client_policies.go:55"
           }
         ],
         "gaps": [
@@ -11320,8 +11364,12 @@
             "line": "internal/googleworkspace/client_policies.go:47"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_policies.go:50"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_policies.go:51"
+            "line": "internal/googleworkspace/client_policies.go:54"
           }
         ],
         "gaps": [
@@ -11648,11 +11696,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -11736,7 +11784,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -11754,7 +11802,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:222"
+            "line": "internal/googleworkspace/client_users.go:227"
           }
         ],
         "gaps": [
@@ -11776,11 +11824,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -11802,11 +11850,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -11824,7 +11872,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:225"
+            "line": "internal/googleworkspace/client_users.go:230"
           }
         ],
         "gaps": [
@@ -11842,7 +11890,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:219"
+            "line": "internal/googleworkspace/client_users.go:224"
           }
         ],
         "gaps": [
@@ -11864,7 +11912,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:227"
+            "line": "internal/googleworkspace/client_users.go:232"
           }
         ],
         "gaps": [
@@ -11900,7 +11948,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:226"
+            "line": "internal/googleworkspace/client_users.go:231"
           }
         ],
         "gaps": [
@@ -11926,11 +11974,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -11948,7 +11996,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:224"
+            "line": "internal/googleworkspace/client_users.go:229"
           }
         ],
         "gaps": [
@@ -11966,7 +12014,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:217"
+            "line": "internal/googleworkspace/client_users.go:222"
           }
         ],
         "gaps": [
@@ -11984,7 +12032,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:218"
+            "line": "internal/googleworkspace/client_users.go:223"
           }
         ],
         "gaps": [
@@ -12251,12 +12299,8 @@
             "line": "internal/googleworkspace/client_vault.go:45"
           },
           {
-            "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:49"
-          },
-          {
-            "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:50"
+            "role": "condition",
+            "line": "internal/googleworkspace/client_vault.go:48"
           },
           {
             "role": "input",
@@ -12268,7 +12312,15 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:54"
+            "line": "internal/googleworkspace/client_vault.go:55"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_vault.go:56"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_vault.go:57"
           }
         ],
         "gaps": [
@@ -12339,8 +12391,12 @@
             "line": "internal/googleworkspace/client_vault.go:45"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_vault.go:48"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:53"
+            "line": "internal/googleworkspace/client_vault.go:56"
           }
         ],
         "gaps": [
@@ -12412,8 +12468,12 @@
             "line": "internal/googleworkspace/client_vault.go:45"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_vault.go:48"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:52"
+            "line": "internal/googleworkspace/client_vault.go:55"
           }
         ],
         "gaps": [
@@ -12485,8 +12545,12 @@
             "line": "internal/googleworkspace/client_vault.go:45"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_vault.go:48"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:49"
+            "line": "internal/googleworkspace/client_vault.go:52"
           }
         ],
         "gaps": [
@@ -12558,8 +12622,12 @@
             "line": "internal/googleworkspace/client_vault.go:45"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_vault.go:48"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:50"
+            "line": "internal/googleworkspace/client_vault.go:53"
           }
         ],
         "gaps": [
@@ -12631,8 +12699,12 @@
             "line": "internal/googleworkspace/client_vault.go:45"
           },
           {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_vault.go:48"
+          },
+          {
             "role": "input",
-            "line": "internal/googleworkspace/client_vault.go:54"
+            "line": "internal/googleworkspace/client_vault.go:57"
           }
         ],
         "gaps": [
@@ -14087,7 +14159,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -14275,7 +14347,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -14443,7 +14515,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           }
         ],
         "gaps": [
@@ -15069,11 +15141,11 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:216"
+            "line": "internal/googleworkspace/client_users.go:221"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:224"
+            "line": "internal/googleworkspace/client_users.go:229"
           }
         ],
         "gaps": [
@@ -15806,23 +15878,23 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:216"
+            "line": "internal/googleworkspace/client_users.go:221"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:222"
+            "line": "internal/googleworkspace/client_users.go:227"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:224"
+            "line": "internal/googleworkspace/client_users.go:229"
           }
         ],
         "gaps": [
@@ -15950,23 +16022,23 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:216"
+            "line": "internal/googleworkspace/client_users.go:221"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:222"
+            "line": "internal/googleworkspace/client_users.go:227"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:223"
+            "line": "internal/googleworkspace/client_users.go:228"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:224"
+            "line": "internal/googleworkspace/client_users.go:229"
           }
         ],
         "gaps": [
@@ -16037,7 +16109,7 @@
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:220"
+            "line": "internal/googleworkspace/client_users.go:225"
           }
         ],
         "gaps": [
@@ -16185,11 +16257,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -16267,11 +16339,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/googleworkspace/client_users.go:234"
+            "line": "internal/googleworkspace/client_users.go:239"
           },
           {
             "role": "input",
-            "line": "internal/googleworkspace/client_users.go:237"
+            "line": "internal/googleworkspace/client_users.go:242"
           }
         ],
         "gaps": [
@@ -17678,10 +17750,16 @@
     "internal/collector/endpoint.go:101": "\t\t\tif row.Compliant == nil {",
     "internal/collector/endpoint.go:102": "\t\t\t\tc.gaps.leaveOut(noStatus, itemPointer(\"/endpoint/inventory\", i, \"compliant\"))",
     "internal/collector/endpoint.go:103": "\t\t\t}",
-    "internal/collector/endpoint.go:104": "\t\t}",
-    "internal/collector/endpoint.go:105": "\t}",
-    "internal/collector/endpoint.go:106": "\treturn result",
-    "internal/collector/endpoint.go:107": "}",
+    "internal/collector/endpoint.go:104": "\t\t\tif row.Encrypted == nil {",
+    "internal/collector/endpoint.go:105": "\t\t\t\tc.gaps.leaveOut(failed(invalidResponse(\"Google reported no encryption status for a mobile device\")), itemPointer(\"/endpoint/inventory\", i, \"encrypted\"))",
+    "internal/collector/endpoint.go:106": "\t\t\t}",
+    "internal/collector/endpoint.go:107": "\t\t\tif row.ScreenLockEnforced == nil {",
+    "internal/collector/endpoint.go:108": "\t\t\t\tc.gaps.leaveOut(failed(invalidResponse(\"Google reported no password status for a mobile device\")), itemPointer(\"/endpoint/inventory\", i, \"screen_lock_enforced\"))",
+    "internal/collector/endpoint.go:109": "\t\t\t}",
+    "internal/collector/endpoint.go:110": "\t\t}",
+    "internal/collector/endpoint.go:111": "\t}",
+    "internal/collector/endpoint.go:112": "\treturn result",
+    "internal/collector/endpoint.go:113": "}",
     "internal/collector/groups.go:22": "func (c *Collector) scanGroups(ctx context.Context, scope scanScope) *Groups {",
     "internal/collector/groups.go:23": "\tif !scope.level.AtLeast(componentsdk.LevelAudit) {",
     "internal/collector/groups.go:24": "\t\treturn nil",
@@ -17794,9 +17872,9 @@
     "internal/collector/groups.go:149": "\t\t\t\t\tDeliverySettings: m.DeliverySettings,",
     "internal/collector/groups.go:155": "\t\tif err != nil \u0026\u0026 !errors.Is(err, errMembershipCapReached) {",
     "internal/collector/groups.go:163": "\t\tinventory[i].Members = members",
-    "internal/collector/handler.go:32": "\tcfg := ctx.Config()",
-    "internal/collector/handler.go:35": "\t\tOrganizationID:  getString(cfg, \"organization_id\"),",
-    "internal/collector/handler.go:36": "\t\tAccessPolicy:    getString(cfg, \"access_policy\"),",
+    "internal/collector/handler.go:33": "\tcfg := ctx.Config()",
+    "internal/collector/handler.go:36": "\t\tOrganizationID:  getString(cfg, \"organization_id\"),",
+    "internal/collector/handler.go:37": "\t\tAccessPolicy:    getString(cfg, \"access_policy\"),",
     "internal/collector/login_audit_log.go:20": "var securityRelevantLoginEvents = []string{",
     "internal/collector/login_audit_log.go:32": "func (c *Collector) scanLoginAuditLog(ctx context.Context, scope scanScope) *LoginAuditLog {",
     "internal/collector/login_audit_log.go:33": "\tif !scope.level.AtLeast(componentsdk.LevelAudit) {",
@@ -18238,35 +18316,35 @@
     "internal/googleworkspace/client_accesscontext.go:22": "\t\t\tif policy == nil {",
     "internal/googleworkspace/client_accesscontext.go:26": "\t\t\t\tName:   policy.Name,",
     "internal/googleworkspace/client_accesscontext.go:27": "\t\t\t\tParent: policy.Parent,",
-    "internal/googleworkspace/client_accesscontext.go:65": "\t\tCustom: level.Custom != nil,",
-    "internal/googleworkspace/client_accesscontext.go:68": "\tif level.Basic == nil {",
-    "internal/googleworkspace/client_accesscontext.go:72": "\tdeviceManagementLevels := map[string]struct{}{}",
-    "internal/googleworkspace/client_accesscontext.go:73": "\tencryptionStatuses := map[string]struct{}{}",
-    "internal/googleworkspace/client_accesscontext.go:75": "\tvar conditions []*accesscontextmanager.Condition",
-    "internal/googleworkspace/client_accesscontext.go:76": "\tfor _, condition := range level.Basic.Conditions {",
-    "internal/googleworkspace/client_accesscontext.go:77": "\t\tif condition != nil {",
-    "internal/googleworkspace/client_accesscontext.go:78": "\t\t\tconditions = append(conditions, condition)",
-    "internal/googleworkspace/client_accesscontext.go:86": "\tfor _, condition := range conditions {",
-    "internal/googleworkspace/client_accesscontext.go:87": "\t\tmapped.IPSubnetworks = append(mapped.IPSubnetworks, condition.IpSubnetworks...)",
-    "internal/googleworkspace/client_accesscontext.go:88": "\t\tmapped.Regions = append(mapped.Regions, condition.Regions...)",
-    "internal/googleworkspace/client_accesscontext.go:91": "\t\tif condition.DevicePolicy == nil {",
-    "internal/googleworkspace/client_accesscontext.go:94": "\t\tmapped.HasDevicePolicy = true",
-    "internal/googleworkspace/client_accesscontext.go:99": "\t\tif !everyConditionApplies || condition.Negate {",
-    "internal/googleworkspace/client_accesscontext.go:102": "\t\tif condition.DevicePolicy.RequireScreenlock {",
-    "internal/googleworkspace/client_accesscontext.go:103": "\t\t\tmapped.RequiresScreenlock = true",
-    "internal/googleworkspace/client_accesscontext.go:105": "\t\tif condition.DevicePolicy.RequireAdminApproval {",
-    "internal/googleworkspace/client_accesscontext.go:106": "\t\t\tmapped.RequiresAdminApproval = true",
-    "internal/googleworkspace/client_accesscontext.go:108": "\t\tif condition.DevicePolicy.RequireCorpOwned {",
-    "internal/googleworkspace/client_accesscontext.go:109": "\t\t\tmapped.RequiresCorpOwned = true",
-    "internal/googleworkspace/client_accesscontext.go:111": "\t\tmapped.OSConstraintCount += len(condition.DevicePolicy.OsConstraints)",
-    "internal/googleworkspace/client_accesscontext.go:112": "\t\tfor _, level := range condition.DevicePolicy.AllowedDeviceManagementLevels {",
-    "internal/googleworkspace/client_accesscontext.go:113": "\t\t\tif level == \"\" {",
-    "internal/googleworkspace/client_accesscontext.go:116": "\t\t\tdeviceManagementLevels[level] = struct{}{}",
-    "internal/googleworkspace/client_accesscontext.go:118": "\t\tfor _, status := range condition.DevicePolicy.AllowedEncryptionStatuses {",
-    "internal/googleworkspace/client_accesscontext.go:119": "\t\t\tif status == \"\" {",
-    "internal/googleworkspace/client_accesscontext.go:122": "\t\t\tencryptionStatuses[status] = struct{}{}",
-    "internal/googleworkspace/client_accesscontext.go:126": "\tmapped.AllowedDeviceManagementLevels = sortedStringSet(deviceManagementLevels)",
-    "internal/googleworkspace/client_accesscontext.go:127": "\tmapped.AllowedEncryptionStatuses = sortedStringSet(encryptionStatuses)",
+    "internal/googleworkspace/client_accesscontext.go:71": "\t\tCustom: level.Custom != nil,",
+    "internal/googleworkspace/client_accesscontext.go:74": "\tif level.Basic == nil {",
+    "internal/googleworkspace/client_accesscontext.go:78": "\tdeviceManagementLevels := map[string]struct{}{}",
+    "internal/googleworkspace/client_accesscontext.go:79": "\tencryptionStatuses := map[string]struct{}{}",
+    "internal/googleworkspace/client_accesscontext.go:81": "\tvar conditions []*accesscontextmanager.Condition",
+    "internal/googleworkspace/client_accesscontext.go:82": "\tfor _, condition := range level.Basic.Conditions {",
+    "internal/googleworkspace/client_accesscontext.go:83": "\t\tif condition != nil {",
+    "internal/googleworkspace/client_accesscontext.go:84": "\t\t\tconditions = append(conditions, condition)",
+    "internal/googleworkspace/client_accesscontext.go:92": "\tfor _, condition := range conditions {",
+    "internal/googleworkspace/client_accesscontext.go:93": "\t\tmapped.IPSubnetworks = append(mapped.IPSubnetworks, condition.IpSubnetworks...)",
+    "internal/googleworkspace/client_accesscontext.go:94": "\t\tmapped.Regions = append(mapped.Regions, condition.Regions...)",
+    "internal/googleworkspace/client_accesscontext.go:97": "\t\tif condition.DevicePolicy == nil {",
+    "internal/googleworkspace/client_accesscontext.go:100": "\t\tmapped.HasDevicePolicy = true",
+    "internal/googleworkspace/client_accesscontext.go:105": "\t\tif !everyConditionApplies || condition.Negate {",
+    "internal/googleworkspace/client_accesscontext.go:108": "\t\tif condition.DevicePolicy.RequireScreenlock {",
+    "internal/googleworkspace/client_accesscontext.go:109": "\t\t\tmapped.RequiresScreenlock = true",
+    "internal/googleworkspace/client_accesscontext.go:111": "\t\tif condition.DevicePolicy.RequireAdminApproval {",
+    "internal/googleworkspace/client_accesscontext.go:112": "\t\t\tmapped.RequiresAdminApproval = true",
+    "internal/googleworkspace/client_accesscontext.go:114": "\t\tif condition.DevicePolicy.RequireCorpOwned {",
+    "internal/googleworkspace/client_accesscontext.go:115": "\t\t\tmapped.RequiresCorpOwned = true",
+    "internal/googleworkspace/client_accesscontext.go:117": "\t\tmapped.OSConstraintCount += len(condition.DevicePolicy.OsConstraints)",
+    "internal/googleworkspace/client_accesscontext.go:118": "\t\tfor _, level := range condition.DevicePolicy.AllowedDeviceManagementLevels {",
+    "internal/googleworkspace/client_accesscontext.go:119": "\t\t\tif level == \"\" {",
+    "internal/googleworkspace/client_accesscontext.go:122": "\t\t\tdeviceManagementLevels[level] = struct{}{}",
+    "internal/googleworkspace/client_accesscontext.go:124": "\t\tfor _, status := range condition.DevicePolicy.AllowedEncryptionStatuses {",
+    "internal/googleworkspace/client_accesscontext.go:125": "\t\t\tif status == \"\" {",
+    "internal/googleworkspace/client_accesscontext.go:128": "\t\t\tencryptionStatuses[status] = struct{}{}",
+    "internal/googleworkspace/client_accesscontext.go:132": "\tmapped.AllowedDeviceManagementLevels = sortedStringSet(deviceManagementLevels)",
+    "internal/googleworkspace/client_accesscontext.go:133": "\tmapped.AllowedEncryptionStatuses = sortedStringSet(encryptionStatuses)",
     "internal/googleworkspace/client_audit.go:93": "\tfor _, activity := range activities {",
     "internal/googleworkspace/client_audit.go:94": "\t\tif activity == nil {",
     "internal/googleworkspace/client_audit.go:103": "\t\tactorEmail := \"\"",
@@ -18296,25 +18374,27 @@
     "internal/googleworkspace/client_devices.go:33": "\t\t\t\tOSVersion:          d.Os,",
     "internal/googleworkspace/client_devices.go:34": "\t\t\t\tModel:              d.Model,",
     "internal/googleworkspace/client_devices.go:36": "\t\t\t\tCompliant:          compromiseVerdict(d.DeviceCompromisedStatus),",
-    "internal/googleworkspace/client_devices.go:37": "\t\t\t\tEncrypted:          strings.EqualFold(d.EncryptionStatus, \"encrypted\"),",
-    "internal/googleworkspace/client_devices.go:38": "\t\t\t\tScreenLockEnforced: strings.EqualFold(d.DevicePasswordStatus, \"on\"),",
+    "internal/googleworkspace/client_devices.go:37": "\t\t\t\tEncrypted:          statusIs(d.EncryptionStatus, \"encrypted\"),",
+    "internal/googleworkspace/client_devices.go:38": "\t\t\t\tScreenLockEnforced: statusIs(d.DevicePasswordStatus, \"on\"),",
     "internal/googleworkspace/client_devices.go:40": "\t\t\tif len(d.Email) \u003e 0 {",
     "internal/googleworkspace/client_devices.go:41": "\t\t\t\tdevice.OwnerEmail = d.Email[0]",
     "internal/googleworkspace/client_devices.go:43": "\t\t\tif ts, err := time.Parse(time.RFC3339, d.LastSync); err == nil {",
     "internal/googleworkspace/client_devices.go:46": "\t\t\t\tdevice.LastSyncMissing = true",
-    "internal/googleworkspace/client_devices.go:96": "\t\tif resp.Kind == \"\" {",
-    "internal/googleworkspace/client_devices.go:100": "\t\tfor _, d := range resp.Chromeosdevices {",
-    "internal/googleworkspace/client_devices.go:101": "\t\t\tif d == nil {",
-    "internal/googleworkspace/client_devices.go:104": "\t\t\tactive := strings.EqualFold(d.Status, \"active\")",
-    "internal/googleworkspace/client_devices.go:106": "\t\t\t\tPlatform:   \"CHROME_OS\",",
-    "internal/googleworkspace/client_devices.go:107": "\t\t\t\tOS:         \"CHROME_OS\",",
-    "internal/googleworkspace/client_devices.go:108": "\t\t\t\tOSVersion:  d.OsVersion,",
-    "internal/googleworkspace/client_devices.go:109": "\t\t\t\tModel:      d.Model,",
-    "internal/googleworkspace/client_devices.go:110": "\t\t\t\tOwnerEmail: annotatedEmail(d.AnnotatedUser),",
-    "internal/googleworkspace/client_devices.go:112": "\t\t\t\tCompliant:  \u0026active,",
-    "internal/googleworkspace/client_devices.go:113": "\t\t\t\tEncrypted:  true, // Chrome OS storage is always encrypted.",
-    "internal/googleworkspace/client_devices.go:115": "\t\t\tif ts, err := time.Parse(time.RFC3339, d.LastSync); err == nil {",
-    "internal/googleworkspace/client_devices.go:118": "\t\t\t\tdevice.LastSyncMissing = true",
+    "internal/googleworkspace/client_devices.go:106": "\t\tif resp.Kind == \"\" {",
+    "internal/googleworkspace/client_devices.go:110": "\t\tfor _, d := range resp.Chromeosdevices {",
+    "internal/googleworkspace/client_devices.go:111": "\t\t\tif d == nil {",
+    "internal/googleworkspace/client_devices.go:114": "\t\t\tactive := strings.EqualFold(d.Status, \"active\")",
+    "internal/googleworkspace/client_devices.go:115": "\t\t\tencrypted, screenLock := true, false",
+    "internal/googleworkspace/client_devices.go:117": "\t\t\t\tPlatform:   \"CHROME_OS\",",
+    "internal/googleworkspace/client_devices.go:118": "\t\t\t\tOS:         \"CHROME_OS\",",
+    "internal/googleworkspace/client_devices.go:119": "\t\t\t\tOSVersion:  d.OsVersion,",
+    "internal/googleworkspace/client_devices.go:120": "\t\t\t\tModel:      d.Model,",
+    "internal/googleworkspace/client_devices.go:121": "\t\t\t\tOwnerEmail: annotatedEmail(d.AnnotatedUser),",
+    "internal/googleworkspace/client_devices.go:123": "\t\t\t\tCompliant:  \u0026active,",
+    "internal/googleworkspace/client_devices.go:125": "\t\t\t\tEncrypted:          \u0026encrypted,",
+    "internal/googleworkspace/client_devices.go:126": "\t\t\t\tScreenLockEnforced: \u0026screenLock,",
+    "internal/googleworkspace/client_devices.go:128": "\t\t\tif ts, err := time.Parse(time.RFC3339, d.LastSync); err == nil {",
+    "internal/googleworkspace/client_devices.go:131": "\t\t\t\tdevice.LastSyncMissing = true",
     "internal/googleworkspace/client_domains.go:22": "\t\tfor _, p := range resp.InboundSamlSsoProfiles {",
     "internal/googleworkspace/client_domains.go:23": "\t\t\tif p == nil {",
     "internal/googleworkspace/client_domains.go:26": "\t\t\tprofile := SAMLProfile{Name: p.Name, DisplayName: p.DisplayName}",
@@ -18358,25 +18438,26 @@
     "internal/googleworkspace/client_orgunits.go:36": "\t\t\tDescription:      ou.Description,",
     "internal/googleworkspace/client_orgunits.go:37": "\t\t\tBlockInheritance: ou.BlockInheritance,",
     "internal/googleworkspace/client_policies.go:47": "\t\tif err := json.Unmarshal(raw, \u0026value); err != nil {",
-    "internal/googleworkspace/client_policies.go:51": "\t\t\tMinimumLength:              value.MinimumLength,",
-    "internal/googleworkspace/client_policies.go:52": "\t\t\tMaximumLength:              value.MaximumLength,",
-    "internal/googleworkspace/client_policies.go:53": "\t\t\tAllowedStrength:            value.AllowedStrength,",
-    "internal/googleworkspace/client_policies.go:54": "\t\t\tEnforceRequirementsAtLogin: value.EnforceRequirementsAtLogin,",
-    "internal/googleworkspace/client_policies.go:55": "\t\t\tAllowReuse:                 value.AllowReuse,",
-    "internal/googleworkspace/client_policies.go:56": "\t\t\tExpirationDays:             durationToDays(value.ExpirationDuration),",
-    "internal/googleworkspace/client_roles.go:18": "\t\tif resp.Kind == \"\" {",
-    "internal/googleworkspace/client_roles.go:22": "\t\tfor _, role := range resp.Items {",
-    "internal/googleworkspace/client_roles.go:23": "\t\t\tif role == nil {",
-    "internal/googleworkspace/client_roles.go:34": "\t\t\t\tName:           role.RoleName,",
-    "internal/googleworkspace/client_roles.go:35": "\t\t\t\tDescription:    role.RoleDescription,",
-    "internal/googleworkspace/client_roles.go:36": "\t\t\t\tPrivilegeCount: len(role.RolePrivileges),",
-    "internal/googleworkspace/client_roles.go:37": "\t\t\t\tIsSystem:       role.IsSystemRole,",
-    "internal/googleworkspace/client_roles.go:78": "\t\tif resp.Kind == \"\" {",
-    "internal/googleworkspace/client_roles.go:82": "\t\tfor _, a := range resp.Items {",
-    "internal/googleworkspace/client_roles.go:83": "\t\t\tif a == nil {",
-    "internal/googleworkspace/client_roles.go:87": "\t\t\t\tAssignedTo: a.AssignedTo,",
-    "internal/googleworkspace/client_roles.go:88": "\t\t\t\tRoleID:     strconv.FormatInt(a.RoleId, 10),",
-    "internal/googleworkspace/client_roles.go:89": "\t\t\t\tScopeType:  a.ScopeType,",
+    "internal/googleworkspace/client_policies.go:50": "\t\tif value.MinimumLength == nil || value.MaximumLength == nil {",
+    "internal/googleworkspace/client_policies.go:54": "\t\t\tMinimumLength:              *value.MinimumLength,",
+    "internal/googleworkspace/client_policies.go:55": "\t\t\tMaximumLength:              *value.MaximumLength,",
+    "internal/googleworkspace/client_policies.go:56": "\t\t\tAllowedStrength:            value.AllowedStrength,",
+    "internal/googleworkspace/client_policies.go:57": "\t\t\tEnforceRequirementsAtLogin: value.EnforceRequirementsAtLogin,",
+    "internal/googleworkspace/client_policies.go:58": "\t\t\tAllowReuse:                 value.AllowReuse,",
+    "internal/googleworkspace/client_policies.go:59": "\t\t\tExpirationDays:             durationToDays(value.ExpirationDuration),",
+    "internal/googleworkspace/client_roles.go:19": "\t\tif resp.Kind == \"\" {",
+    "internal/googleworkspace/client_roles.go:23": "\t\tfor _, role := range resp.Items {",
+    "internal/googleworkspace/client_roles.go:24": "\t\t\tif role == nil {",
+    "internal/googleworkspace/client_roles.go:35": "\t\t\t\tName:           role.RoleName,",
+    "internal/googleworkspace/client_roles.go:36": "\t\t\t\tDescription:    role.RoleDescription,",
+    "internal/googleworkspace/client_roles.go:37": "\t\t\t\tPrivilegeCount: len(role.RolePrivileges),",
+    "internal/googleworkspace/client_roles.go:38": "\t\t\t\tIsSystem:       role.IsSystemRole,",
+    "internal/googleworkspace/client_roles.go:83": "\t\tif resp.Kind == \"\" {",
+    "internal/googleworkspace/client_roles.go:87": "\t\tfor _, a := range resp.Items {",
+    "internal/googleworkspace/client_roles.go:88": "\t\t\tif a == nil {",
+    "internal/googleworkspace/client_roles.go:92": "\t\t\t\tAssignedTo: a.AssignedTo,",
+    "internal/googleworkspace/client_roles.go:93": "\t\t\t\tRoleID:     strconv.FormatInt(a.RoleId, 10),",
+    "internal/googleworkspace/client_roles.go:94": "\t\t\t\tScopeType:  a.ScopeType,",
     "internal/googleworkspace/client_users.go:42": "\tif err != nil {",
     "internal/googleworkspace/client_users.go:45": "\tif resp.Kind == \"\" {",
     "internal/googleworkspace/client_users.go:50": "\t\tID:            resp.Id,",
@@ -18407,29 +18488,210 @@
     "internal/googleworkspace/client_users.go:115": "\t\t\treport.NumAuthorizedApps = p.IntValue",
     "internal/googleworkspace/client_users.go:116": "\t\tcase \"accounts:num_locked_users\":",
     "internal/googleworkspace/client_users.go:117": "\t\t\treport.NumLockedUsers = p.IntValue",
-    "internal/googleworkspace/client_users.go:216": "\t\tID:                        user.Id,",
-    "internal/googleworkspace/client_users.go:217": "\t\tPrimaryEmail:              user.PrimaryEmail,",
-    "internal/googleworkspace/client_users.go:218": "\t\tSuspended:                 user.Suspended,",
-    "internal/googleworkspace/client_users.go:219": "\t\tArchived:                  user.Archived,",
-    "internal/googleworkspace/client_users.go:220": "\t\tIsAdmin:                   user.IsAdmin,",
-    "internal/googleworkspace/client_users.go:221": "\t\tIsDelegatedAdmin:          user.IsDelegatedAdmin,",
-    "internal/googleworkspace/client_users.go:222": "\t\tIsEnrolledIn2Sv:           user.IsEnrolledIn2Sv,",
-    "internal/googleworkspace/client_users.go:223": "\t\tIsEnforcedIn2Sv:           user.IsEnforcedIn2Sv,",
-    "internal/googleworkspace/client_users.go:224": "\t\tOrgUnitPath:               user.OrgUnitPath,",
-    "internal/googleworkspace/client_users.go:225": "\t\tAgreedToTerms:             user.AgreedToTerms,",
-    "internal/googleworkspace/client_users.go:226": "\t\tIPWhitelisted:             user.IpWhitelisted,",
-    "internal/googleworkspace/client_users.go:227": "\t\tChangePasswordAtNextLogin: user.ChangePasswordAtNextLogin,",
-    "internal/googleworkspace/client_users.go:234": "\tif ts, ok := parseLastLogin(user.LastLoginTime); ok {",
-    "internal/googleworkspace/client_users.go:237": "\t\tmapped.LastLoginMissing = true",
+    "internal/googleworkspace/client_users.go:221": "\t\tID:                        user.Id,",
+    "internal/googleworkspace/client_users.go:222": "\t\tPrimaryEmail:              user.PrimaryEmail,",
+    "internal/googleworkspace/client_users.go:223": "\t\tSuspended:                 user.Suspended,",
+    "internal/googleworkspace/client_users.go:224": "\t\tArchived:                  user.Archived,",
+    "internal/googleworkspace/client_users.go:225": "\t\tIsAdmin:                   user.IsAdmin,",
+    "internal/googleworkspace/client_users.go:226": "\t\tIsDelegatedAdmin:          user.IsDelegatedAdmin,",
+    "internal/googleworkspace/client_users.go:227": "\t\tIsEnrolledIn2Sv:           user.IsEnrolledIn2Sv,",
+    "internal/googleworkspace/client_users.go:228": "\t\tIsEnforcedIn2Sv:           user.IsEnforcedIn2Sv,",
+    "internal/googleworkspace/client_users.go:229": "\t\tOrgUnitPath:               user.OrgUnitPath,",
+    "internal/googleworkspace/client_users.go:230": "\t\tAgreedToTerms:             user.AgreedToTerms,",
+    "internal/googleworkspace/client_users.go:231": "\t\tIPWhitelisted:             user.IpWhitelisted,",
+    "internal/googleworkspace/client_users.go:232": "\t\tChangePasswordAtNextLogin: user.ChangePasswordAtNextLogin,",
+    "internal/googleworkspace/client_users.go:239": "\tif ts, ok := parseLastLogin(user.LastLoginTime); ok {",
+    "internal/googleworkspace/client_users.go:242": "\t\tmapped.LastLoginMissing = true",
     "internal/googleworkspace/client_vault.go:21": "\t\tfor _, m := range resp.Matters {",
     "internal/googleworkspace/client_vault.go:22": "\t\t\tif m == nil {",
     "internal/googleworkspace/client_vault.go:25": "\t\t\tmatters = append(matters, VaultMatter{MatterID: m.MatterId, Name: m.Name, State: m.State})",
     "internal/googleworkspace/client_vault.go:44": "\t\tfor _, h := range resp.Holds {",
     "internal/googleworkspace/client_vault.go:45": "\t\t\tif h == nil {",
-    "internal/googleworkspace/client_vault.go:49": "\t\t\t\tHoldID:        h.HoldId,",
-    "internal/googleworkspace/client_vault.go:50": "\t\t\t\tMatterID:      matterID,",
-    "internal/googleworkspace/client_vault.go:52": "\t\t\t\tCorpus:        h.Corpus,",
-    "internal/googleworkspace/client_vault.go:53": "\t\t\t\tAccountCount:  len(h.Accounts),",
-    "internal/googleworkspace/client_vault.go:54": "\t\t\t\tOrgUnitScoped: h.OrgUnit != nil,"
-  }
+    "internal/googleworkspace/client_vault.go:48": "\t\t\tif len(h.Accounts) == 0 \u0026\u0026 h.OrgUnit == nil {",
+    "internal/googleworkspace/client_vault.go:52": "\t\t\t\tHoldID:        h.HoldId,",
+    "internal/googleworkspace/client_vault.go:53": "\t\t\t\tMatterID:      matterID,",
+    "internal/googleworkspace/client_vault.go:55": "\t\t\t\tCorpus:        h.Corpus,",
+    "internal/googleworkspace/client_vault.go:56": "\t\t\t\tAccountCount:  len(h.Accounts),",
+    "internal/googleworkspace/client_vault.go:57": "\t\t\t\tOrgUnitScoped: h.OrgUnit != nil,"
+  },
+  "suites": [
+    {
+      "name": "google-workspace",
+      "operations": [
+        "accesscontextmanager.access_levels.list",
+        "accesscontextmanager.access_policies.list",
+        "cloudidentity.policies.list",
+        "cloudidentity.saml_profiles.list",
+        "cloudidentity.sso_assignments.list",
+        "directory.chromeos_devices.list",
+        "directory.customers.get",
+        "directory.domains.list",
+        "directory.groups.list",
+        "directory.members.list",
+        "directory.mobile_devices.list",
+        "directory.orgunits.list",
+        "directory.role_assignments.list",
+        "directory.roles.list",
+        "directory.user_role_assignments.list",
+        "directory.users.list",
+        "groupssettings.groups.get",
+        "oauth2.token.create",
+        "reports.activities.list",
+        "reports.context_aware_access.list",
+        "reports.customer_usage.get",
+        "reports.user_usage.get",
+        "vault.holds.list",
+        "vault.matters.list"
+      ],
+      "scenarios": 19,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/google-workspace.details.json /diagnostics",
+          "reason": "The diagnostics repeat the run's gaps in text, so a fault changes them as it should.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "oauth2.token.create",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "recording",
+          "subject": "google-workspace",
+          "reason": "The suite builds Google's answers by hand; no recording of the google-workspace sandbox is replayed yet.",
+          "expires": "2027-12-11"
+        }
+      ]
+    },
+    {
+      "name": "google-workspace-oidc",
+      "operations": [
+        "cloudidentity.policies.list",
+        "cloudidentity.saml_profiles.list",
+        "cloudidentity.sso_assignments.list",
+        "directory.customers.get",
+        "directory.orgunits.list",
+        "directory.roles.list",
+        "directory.user_role_assignments.list",
+        "directory.users.list",
+        "github.id_token.get",
+        "iamcredentials.access_token.create",
+        "iamcredentials.sign_jwt.create",
+        "oauth2.token.create",
+        "reports.context_aware_access.list",
+        "reports.customer_usage.get",
+        "reports.user_usage.get",
+        "sts.token.create"
+      ],
+      "scenarios": 3,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/google-workspace.details.json /diagnostics",
+          "reason": "The diagnostics repeat the run's gaps in text, so a fault changes them as it should.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "directory.orgunits.list",
+          "reason": "A trust run reads the org units only to place the users an SSO assignment covers. The clean tenant's assignment covers users, and no change to the org units can lower that count, since an org unit the collector cannot place counts as covering everyone. The scenario with an assignment on an empty org unit pins the values they give.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "github.id_token.get",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "iamcredentials.access_token.create",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "iamcredentials.sign_jwt.create",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "oauth2.token.create",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "sts.token.create",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "recording",
+          "subject": "google-workspace",
+          "reason": "The suite builds Google's answers by hand; no recording of the google-workspace sandbox is replayed yet.",
+          "expires": "2027-12-11"
+        }
+      ]
+    },
+    {
+      "name": "google-workspace-privileged-sign-in",
+      "operations": [
+        "accesscontextmanager.access_levels.list",
+        "accesscontextmanager.access_policies.list",
+        "cloudidentity.policies.list",
+        "cloudidentity.saml_profiles.list",
+        "cloudidentity.sso_assignments.list",
+        "directory.customers.get",
+        "directory.members.list",
+        "directory.orgunits.list",
+        "directory.roles.list",
+        "directory.user_role_assignments.list",
+        "directory.users.list",
+        "oauth2.token.create",
+        "reports.context_aware_access.list",
+        "reports.customer_usage.get",
+        "reports.user_usage.get"
+      ],
+      "scenarios": 2,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/google-workspace.details.json /diagnostics",
+          "reason": "The diagnostics repeat the run's gaps in text, so a fault changes them as it should.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "cloudidentity.saml_profiles.list",
+          "reason": "The tenant's SSO assignment is on an org unit with no users, so no change to the SAML profiles or the SSO assignments moves a value. The kit suite's clean tenant pins what they give.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "cloudidentity.sso_assignments.list",
+          "reason": "The tenant's SSO assignment is on an org unit with no users, so no change to the SAML profiles or the SSO assignments moves a value. The kit suite's clean tenant pins what they give.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "insensitive",
+          "subject": "oauth2.token.create",
+          "reason": "This call is the run's sign-in. Its answer decides only whether the run starts and which credentials later calls sign with, so no value in the artifacts changes with it.",
+          "expires": "2027-12-11"
+        },
+        {
+          "check": "recording",
+          "subject": "google-workspace",
+          "reason": "The suite builds Google's answers by hand; no recording of the google-workspace sandbox is replayed yet.",
+          "expires": "2027-12-11"
+        }
+      ]
+    }
+  ]
 }

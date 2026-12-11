@@ -939,11 +939,11 @@ func TestCollect_EndpointByLevel(t *testing.T) {
 			usageReport: googleworkspace.CustomerUsageReport{NumUsers: 3},
 			users:       []googleworkspace.User{{PrimaryEmail: "u@example.com", LastLoginTime: now}},
 			mobileDevices: []googleworkspace.Device{
-				{Platform: "MOBILE", OS: "ANDROID", OSVersion: "14", Model: "Pixel", OwnerEmail: "u@example.com", Compliant: boolPtr(true), Encrypted: true, ScreenLockEnforced: true, LastSync: now.AddDate(0, 0, -2)},
+				{Platform: "MOBILE", OS: "ANDROID", OSVersion: "14", Model: "Pixel", OwnerEmail: "u@example.com", Compliant: boolPtr(true), Encrypted: boolPtr(true), ScreenLockEnforced: boolPtr(true), LastSync: now.AddDate(0, 0, -2)},
 				{Platform: "MOBILE", OS: "IOS", Model: "iPhone", OwnerEmail: "v@example.com", Compliant: boolPtr(false), LastSync: now.AddDate(0, 0, -60)},
 			},
 			chromeDevices: []googleworkspace.Device{
-				{Platform: "CHROME_OS", OS: "CHROME_OS", OSVersion: "120", Compliant: boolPtr(true), Encrypted: true, LastSync: now.AddDate(0, 0, -1)},
+				{Platform: "CHROME_OS", OS: "CHROME_OS", OSVersion: "120", Compliant: boolPtr(true), Encrypted: boolPtr(true), ScreenLockEnforced: boolPtr(false), LastSync: now.AddDate(0, 0, -1)},
 			},
 		}
 	}
@@ -999,7 +999,7 @@ func TestCollect_EndpointByLevel(t *testing.T) {
 		for _, row := range e.Inventory {
 			if row.Platform == "CHROME_OS" {
 				sawChrome = true
-				if !row.Encrypted {
+				if row.Encrypted == nil || !*row.Encrypted {
 					t.Fatalf("Chrome OS device should report encrypted")
 				}
 			}

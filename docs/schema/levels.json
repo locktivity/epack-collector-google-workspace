@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "Org-wide aggregates and on/off flags: user and admin counts, 2-step verification and passkey coverage, password-hygiene percentages and the configured password policy, and Context-Aware Access device-state deny counts. No user emails, group names, device details, or audit-log events.",
+    "access": ["admin.directory.user.readonly", "admin.directory.customer.readonly", "admin.reports.usage.readonly", "admin.reports.audit.readonly", "cloud-identity.policies.readonly", "admin.directory.rolemanagement.readonly", "cloud-identity.inboundsso.readonly"]
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "Adds inventories of users, admins and their roles, custom roles, groups, org units, SAML profiles, domains, and Vault matters, plus managed device counts by OS and counts of admin, login, and external Drive sharing events over a recent window. Email is the only user identifier.",
+    "access": ["admin.directory.group.readonly", "admin.directory.group.member.readonly", "apps.groups.settings", "admin.directory.orgunit.readonly", "admin.directory.device.mobile.readonly", "admin.directory.device.chromeos.readonly", "admin.directory.domain.readonly", "ediscovery.readonly"]
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "Adds per-user last-login times, group member rosters, per-device records, admin, login, and Drive sharing event slices, OAuth token grants with their scopes, SSO service hosts, and Vault hold metadata.",
+    "access": []
+  }
+}

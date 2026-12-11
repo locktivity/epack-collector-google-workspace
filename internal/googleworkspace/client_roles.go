@@ -14,6 +14,7 @@ func (c *APIClient) ListRoles(ctx context.Context, customerID string, callback f
 		MaxResults(maxRolesPerPage).
 		Fields(googleapi.Field("kind,nextPageToken,items(roleId,roleName,roleDescription,isSystemRole,isSuperAdminRole,rolePrivileges)"))
 
+	listed := 0
 	err := call.Pages(named(ctx, OpRolesList), func(resp *admin.Roles) error {
 		if resp.Kind == "" {
 			return invalidResponse("admin roles page has no kind")
@@ -42,8 +43,12 @@ func (c *APIClient) ListRoles(ctx context.Context, customerID string, callback f
 		if len(roles) == 0 {
 			return nil
 		}
+		listed += len(roles)
 		return callback(roles)
 	})
+	if err == nil && listed == 0 {
+		err = invalidResponse("the admin roles list is empty, though it always holds Google's system roles")
+	}
 	return listError(OpRolesList, "listing admin roles", err)
 }
 

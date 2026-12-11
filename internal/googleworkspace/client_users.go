@@ -198,6 +198,7 @@ func (c *APIClient) ListUsers(ctx context.Context, customerKey string, callback 
 		ViewType("admin_view").
 		Fields(googleapi.Field("kind,nextPageToken,users(id,primaryEmail,suspended,archived,isAdmin,isDelegatedAdmin,isEnrolledIn2Sv,isEnforcedIn2Sv,lastLoginTime,orgUnitPath,creationTime,agreedToTerms,ipWhitelisted,changePasswordAtNextLogin)"))
 
+	listed := 0
 	err := call.Pages(named(ctx, OpUsersList), func(resp *admin.Users) error {
 		if resp.Kind == "" {
 			return invalidResponse("users page has no kind")
@@ -206,8 +207,12 @@ func (c *APIClient) ListUsers(ctx context.Context, customerKey string, callback 
 		for _, user := range resp.Users {
 			users = append(users, mapUser(user))
 		}
+		listed += len(users)
 		return callback(users)
 	})
+	if err == nil && listed == 0 {
+		err = invalidResponse("the users list is empty, though it always holds the admin the collector signs in as")
+	}
 	return listError(OpUsersList, "listing users", err)
 }
 

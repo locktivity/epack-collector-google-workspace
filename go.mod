@@ -1,11 +1,11 @@
 module github.com/locktivity/epack-collector-google-workspace
 
-go 1.26.0
+go 1.27.0
 
 toolchain go1.27.5
 
 require (
-	github.com/locktivity/epack v0.12.2
+	github.com/locktivity/epack v0.14.3
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.315.0
 )
@@ -14,7 +14,7 @@ require (
 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
-	github.com/aws/smithy-go v1.25.1 // indirect
+	github.com/aws/smithy-go v1.28.5 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
