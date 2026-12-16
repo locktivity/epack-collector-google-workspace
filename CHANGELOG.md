@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.5.13
+
 - `user_security.mfa_user_count` is written from the audit level: the active users enrolled in 2-Step Verification, when their share is the one `mfa_coverage_pct` holds. When the usage report's passkey share is larger, it is left out with an `unsupported` gap. Through v0.5.12 it was left out with no gap.
 - `user_security.phishing_resistant_user_count`, `locked_out_user_count`, `weak_password_user_count` and `password_policy_noncompliant_user_count` are written from the audit level when the usage report counts none, or as 0 when there are no active users. The report counts all accounts, suspended and archived ones too, so any other count is left out with an `unsupported` gap. Through v0.5.12 all four were left out with no gap.
 - `app_security.authorized_third_party_apps_count` is written from the audit level, as the idp-posture schema places it. Through v0.5.12 it was written only at the internal level and was left out with no gap below it. The detailed artifact's `apps` block still appears only at the internal level.
