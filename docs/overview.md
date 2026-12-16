@@ -142,21 +142,21 @@ A value the collector could not read is `null` in the detailed artifact, or abse
 }
 ```
 
-The normalized artifact follows the `evidencepack/idp-posture@v1` schema, matching the same shape used by the Okta and other IDP collectors. The example is an audit-level artifact. At the trust level the counts are left out and the `*_present` flags stay. `app_security.authorized_third_party_apps_count` is written at the internal level only.
+The normalized artifact follows the `evidencepack/idp-posture@v1` schema, matching the same shape used by the Okta and other IDP collectors. The example is an audit-level artifact. At the trust level the counts are left out and the `*_present` flags stay. `app_security.authorized_third_party_apps_count` is written from the audit level, though the detailed artifact's `apps.authorized_apps_count` appears only at the internal level.
 
 Each normalized percentage is a whole number. A percentage where more is better, such as MFA coverage, rounds down. One where more is worse, such as inactive users, rounds up. The detailed artifact keeps two decimal places.
 
-`user_security.user_count` is the live Directory scan's active users. `inactive_pct` is taken over it, and so is the 2SV share in `mfa_coverage_pct`. The other `user_security` percentages come from the usage report and are taken over its total users, which include suspended and archived accounts. Their counts are left out, because their total differs from `user_count`. When the user scan fails, `users_present` is unknown and those percentages are left out.
+`user_security.user_count` is the live Directory scan's active users. `inactive_pct` is taken over it, and so is the 2SV share in `mfa_coverage_pct`. The other `user_security` percentages come from the usage report and are taken over its total users, which include suspended and archived accounts. Their counts are written only when the report counts no such users, since 0 is then also the count of active users, or when there are no active users. Otherwise they are left out with an `unsupported` gap, because their total differs from `user_count`. `mfa_user_count` is the active users enrolled in 2SV when that share is the one `mfa_coverage_pct` holds. When the user scan fails, `users_present` is unknown and those percentages and counts are left out.
 
 | Normalized field | Google Workspace source | Notes |
 |---|---|---|
 | `user_security.users_present`, `user_count` | `users.active` | Users in the live Directory scan who are not suspended or archived |
-| `user_security.mfa_coverage_pct` | `authentication.2sv_enrolled_pct`, `passkey_users_pct` | The larger of two shares. One is the active users enrolled in 2SV, over the live scan's active users. The other is the usage report's passkey users, over its total users. Suspended and archived users are left out of the 2SV share |
-| `user_security.mfa_phishing_resistant_pct` | `passkey_users_pct` | Passkey adoption as phishing-resistant proxy |
+| `user_security.mfa_coverage_pct`, `mfa_user_count` | `authentication.2sv_enrolled_pct`, `passkey_users_pct` | The larger of two shares. One is the active users enrolled in 2SV, over the live scan's active users. The other is the usage report's passkey users, over its total users. Suspended and archived users are left out of the 2SV share |
+| `user_security.mfa_phishing_resistant_pct`, `phishing_resistant_user_count` | `passkey_users_pct` | Passkey adoption as phishing-resistant proxy |
 | `user_security.inactive_pct`, `inactive_user_count` | `users.inactive_pct` | Over the live scan's active users |
-| `user_security.locked_out_pct` | `users.locked_pct` | Over the usage report's total users |
-| `user_security.weak_password_pct` | `weak_password_pct` | Over the usage report's total users |
-| `user_security.password_policy_noncompliant_pct` | `password_length_non_compliant_pct` | Users that fail the tenant password length policy |
+| `user_security.locked_out_pct`, `locked_out_user_count` | `users.locked_pct` | Over the usage report's total users |
+| `user_security.weak_password_pct`, `weak_password_user_count` | `weak_password_pct` | Over the usage report's total users |
+| `user_security.password_policy_noncompliant_pct`, `password_policy_noncompliant_user_count` | `password_length_non_compliant_pct` | Users that fail the tenant password length policy |
 | `app_security.authorized_third_party_apps_count` | `authorized_apps_count` | OAuth-connected third-party application count |
 | `privileged_access.privileged_users_present`, `privileged_users_count` | `privileged_users_count`, admin roles | Active super admins, and active delegated admins with a role that can change users, groups, org units, security, or settings, whether the role is assigned to them or to a group they are in. A role that can only retrieve or read does not count |
 | `privileged_access.super_admin_count` | `super_admin_count` | Excludes suspended and archived admins |

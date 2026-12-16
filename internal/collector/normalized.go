@@ -2,6 +2,7 @@ package collector
 
 import (
 	"encoding/json"
+	"slices"
 
 	"github.com/locktivity/epack/componentsdk"
 )
@@ -41,23 +42,30 @@ func (p Percentage) MarshalJSON() ([]byte, error) { return json.Marshal(p.Value)
 
 // IDPPostureUserSecurity contains user security metrics. Its users are the
 // active users of the live Directory scan. The usage report percentages are
-// taken over the report's total users, so their counts are not written. See
-// ToIDPPosture.
+// taken over the report's total users, so their counts are written only when
+// they are the same over both. See ToIDPPosture.
 type IDPPostureUserSecurity struct {
-	UsersPresent                  *bool      `json:"users_present,omitempty"`
-	UserCount                     *int       `json:"user_count,omitempty"`
-	InactiveUserCount             *int       `json:"inactive_user_count,omitempty"`
-	MFACoveragePct                Percentage `json:"mfa_coverage_pct,omitzero"`
-	MFAPhishingResistantPct       Percentage `json:"mfa_phishing_resistant_pct,omitzero"`
-	InactivePct                   Percentage `json:"inactive_pct,omitzero"`
-	LockedOutPct                  Percentage `json:"locked_out_pct,omitzero"`
-	WeakPasswordPct               Percentage `json:"weak_password_pct,omitzero"`
-	PasswordPolicyNoncompliantPct Percentage `json:"password_policy_noncompliant_pct,omitzero"`
+	UsersPresent                        *bool      `json:"users_present,omitempty"`
+	UserCount                           *int       `json:"user_count,omitempty"`
+	InactiveUserCount                   *int       `json:"inactive_user_count,omitempty"`
+	MFAUserCount                        *int       `json:"mfa_user_count,omitempty"`
+	PhishingResistantUserCount          *int       `json:"phishing_resistant_user_count,omitempty"`
+	LockedOutUserCount                  *int       `json:"locked_out_user_count,omitempty"`
+	WeakPasswordUserCount               *int       `json:"weak_password_user_count,omitempty"`
+	PasswordPolicyNoncompliantUserCount *int       `json:"password_policy_noncompliant_user_count,omitempty"`
+	MFACoveragePct                      Percentage `json:"mfa_coverage_pct,omitzero"`
+	MFAPhishingResistantPct             Percentage `json:"mfa_phishing_resistant_pct,omitzero"`
+	InactivePct                         Percentage `json:"inactive_pct,omitzero"`
+	LockedOutPct                        Percentage `json:"locked_out_pct,omitzero"`
+	WeakPasswordPct                     Percentage `json:"weak_password_pct,omitzero"`
+	PasswordPolicyNoncompliantPct       Percentage `json:"password_policy_noncompliant_pct,omitzero"`
 }
 
-// IDPPostureAppSecurity contains application security metrics. Per-app SSO
-// and provisioning settings are not in the Google Workspace APIs, so those
-// values are left out with an unsupported gap. See idpPostureLeftOut.
+// IDPPostureAppSecurity contains application security metrics. The
+// authorized apps come from the usage report, which the detailed artifact
+// shows only from the internal level. Per-app SSO and provisioning settings
+// are not in the Google Workspace APIs, so those values are left out with an
+// unsupported gap. See idpPostureLeftOut.
 type IDPPostureAppSecurity struct {
 	AuthorizedThirdPartyAppsCount *int `json:"authorized_third_party_apps_count,omitempty"`
 }
@@ -126,8 +134,11 @@ type IDPPostureDeviceAccess struct {
 // and inactive_pct is taken over it. mfa_coverage_pct takes its 2-step
 // verification share over it too. The other user_security percentages come
 // from the usage report and are taken over its total users, which include
-// suspended and archived ones. They are written without their counts. They
-// are left out when the scan failed, since users_present comes from the scan.
+// suspended and archived ones. Their counts are written only when the report
+// counts no such users, since 0 is then also the count of active users, or
+// when there are no active users. mfa_user_count is the scan's users enrolled
+// in 2-step verification when mfa_coverage_pct is their share. Both are left
+// out when the scan failed, since users_present comes from the scan.
 //
 // The privileged values are over the privileged users, as countPrivileged
 // counts them. The standing values say which of them hold a privileged role
@@ -167,27 +178,33 @@ func (o *OrgPosture) ToIDPPosture() *IDPPosture {
 		return over(usersPresent, count, reportUsers, rounding)
 	}
 	userSecurity := IDPPostureUserSecurity{
-		UsersPresent:                  usersPresent,
-		UserCount:                     atAudit(active),
-		InactiveUserCount:             atAudit(n.inactiveUsers),
-		MFACoveragePct:                mfaCoverage(usersPresent, n.enrolled2SVUsers, active, n.passkeyUsers, reportUsers),
-		MFAPhishingResistantPct:       reported(n.passkeyUsers, componentsdk.RoundDown),
-		InactivePct:                   share(n.inactiveUsers, active, componentsdk.RoundUp),
-		LockedOutPct:                  reported(n.lockedUsers, componentsdk.RoundUp),
-		WeakPasswordPct:               reported(n.weakPasswordUsers, componentsdk.RoundUp),
-		PasswordPolicyNoncompliantPct: reported(n.shortPasswordUsers, componentsdk.RoundUp),
+		UsersPresent:                        usersPresent,
+		UserCount:                           atAudit(active),
+		InactiveUserCount:                   atAudit(n.inactiveUsers),
+		MFACoveragePct:                      mfaCoverage(usersPresent, n.enrolled2SVUsers, active, n.passkeyUsers, reportUsers),
+		MFAPhishingResistantPct:             reported(n.passkeyUsers, componentsdk.RoundDown),
+		InactivePct:                         share(n.inactiveUsers, active, componentsdk.RoundUp),
+		LockedOutPct:                        reported(n.lockedUsers, componentsdk.RoundUp),
+		WeakPasswordPct:                     reported(n.weakPasswordUsers, componentsdk.RoundUp),
+		PasswordPolicyNoncompliantPct:       reported(n.shortPasswordUsers, componentsdk.RoundUp),
+		PhishingResistantUserCount:          atAudit(o.reportUserCount(n.passkeyUsers)),
+		LockedOutUserCount:                  atAudit(o.reportUserCount(n.lockedUsers)),
+		WeakPasswordUserCount:               atAudit(o.reportUserCount(n.weakPasswordUsers)),
+		PasswordPolicyNoncompliantUserCount: atAudit(o.reportUserCount(n.shortPasswordUsers)),
+	}
+	if mfaUsers, _ := o.mfaUserCount(); mfaUsers != nil {
+		userSecurity.MFAUserCount = atAudit(mfaUsers)
 	}
 	if o.thirdPartySSO != nil {
 		userSecurity.MFACoveragePct, userSecurity.MFAPhishingResistantPct = Percentage{}, Percentage{}
+		userSecurity.MFAUserCount, userSecurity.PhishingResistantUserCount = nil, nil
 	}
 	if userSecurity != (IDPPostureUserSecurity{}) {
 		posture.UserSecurity = &userSecurity
 	}
 
-	if o.Apps != nil && o.Apps.AuthorizedAppsCount != nil {
-		posture.AppSecurity = &IDPPostureAppSecurity{
-			AuthorizedThirdPartyAppsCount: atAudit(o.Apps.AuthorizedAppsCount),
-		}
+	if apps := atAudit(n.authorizedApps); apps != nil {
+		posture.AppSecurity = &IDPPostureAppSecurity{AuthorizedThirdPartyAppsCount: apps}
 	}
 
 	privileged := n.privileged
@@ -297,6 +314,42 @@ func mfaCoverage(usersPresent *bool, enrolled, active, passkeys, reportUsers *in
 	return passkey
 }
 
+// mfaUserCount returns the active users enrolled in 2-step verification
+// when mfa_coverage_pct is their share, and 0 when there are no active
+// users. When the usage report's passkey users give the larger share, it
+// returns nil and true: the report counts them among all accounts.
+func (o *OrgPosture) mfaUserCount() (count *int, fromReport bool) {
+	n, active := o.counts, o.Users.Active
+	if active != nil && *active == 0 {
+		return intPtr(0), false
+	}
+	coverage := mfaCoverage(present(active), n.enrolled2SVUsers, active, n.passkeyUsers, o.Users.Total)
+	if coverage.Value == nil {
+		return nil, false
+	}
+	if twoSV := share(n.enrolled2SVUsers, active, componentsdk.RoundDown); twoSV.Value != nil && *twoSV.Value == *coverage.Value {
+		return n.enrolled2SVUsers, false
+	}
+	return nil, true
+}
+
+// reportUserCount returns a usage report count of users as a count of the
+// active users. The report counts users among all accounts, suspended and
+// archived ones too, so the two are the same only when the report counts
+// none, or when there are no active users. Otherwise it returns nil. A count
+// the report left out stays nil, with the gap of its percentage.
+func (o *OrgPosture) reportUserCount(count *int) *int {
+	switch active, total := o.Users.Active, o.Users.Total; {
+	case active == nil || count == nil:
+		return nil
+	case *active == 0:
+		return intPtr(0)
+	case total == nil || *total == 0 || *count != 0:
+		return nil
+	}
+	return count
+}
+
 // all returns whether count is all of total, or nil when either was not read
 // or total is 0.
 func all(count, total *int) *bool {
@@ -335,6 +388,11 @@ var idpSources = []struct {
 	{"/user_security/users_present", []string{"/users/active"}},
 	{"/user_security/user_count", []string{"/users/active"}},
 	{"/user_security/inactive_user_count", []string{"/users/inactive_pct"}},
+	{"/user_security/mfa_user_count", []string{"/users/active", "/authentication/2sv_enrolled_pct", "/authentication/passkey_users_pct"}},
+	{"/user_security/phishing_resistant_user_count", []string{"/users/active", "/authentication/passkey_users_pct"}},
+	{"/user_security/locked_out_user_count", []string{"/users/active", "/users/locked_pct"}},
+	{"/user_security/weak_password_user_count", []string{"/users/active", "/passwords/weak_password_pct"}},
+	{"/user_security/password_policy_noncompliant_user_count", []string{"/users/active", "/passwords/password_length_non_compliant_pct"}},
 	{"/user_security/mfa_coverage_pct", []string{"/users/active", "/authentication/2sv_enrolled_pct", "/authentication/passkey_users_pct"}},
 	{"/user_security/mfa_phishing_resistant_pct", []string{"/users/active", "/authentication/passkey_users_pct"}},
 	{"/user_security/inactive_pct", []string{"/users/active", "/users/inactive_pct"}},
@@ -375,6 +433,18 @@ var reportPercentages = []string{
 	"/user_security/password_policy_noncompliant_pct",
 }
 
+// reportCounts are the user_security counts of usage report users, as each
+// is read from counts. They are audit-level fields.
+var reportCounts = []struct {
+	pointer string
+	count   func(postureCounts) *int
+}{
+	{"/user_security/phishing_resistant_user_count", func(n postureCounts) *int { return n.passkeyUsers }},
+	{"/user_security/locked_out_user_count", func(n postureCounts) *int { return n.lockedUsers }},
+	{"/user_security/weak_password_user_count", func(n postureCounts) *int { return n.weakPasswordUsers }},
+	{"/user_security/password_policy_noncompliant_user_count", func(n postureCounts) *int { return n.shortPasswordUsers }},
+}
+
 // idpPostureLeftOut lists the normalized values the collector leaves out,
 // with the gap code and the reason. Google Workspace has no data for them.
 // The audit ones are audit-level counts.
@@ -403,6 +473,8 @@ const (
 	adminDevices    = "No Google Workspace API reports the Context-Aware Access levels assigned to apps."
 	noDeviceDenials = "No Context-Aware Access denial in the lookback window cites device state. The audit logs record only denials, and no Google Workspace API reports the access levels assigned to apps, so the collector cannot tell whether a managed device is required."
 	appPasswords    = "Google Workspace does not report whether users can sign in to mail and calendar apps with app passwords."
+	allAccounts     = "The usage report counts these users among all accounts, suspended and archived ones too, so it gives the count of active users only when it counts none. The percentage is taken over all accounts."
+	passkeyMFA      = "The usage report's passkey users give the larger MFA share. The report counts them among all accounts, suspended and archived ones too, so the count of active users with MFA is not known. The percentage is taken over all accounts."
 )
 
 // recordIDPPostureGaps records, at each normalized value, the gap of the
@@ -431,6 +503,8 @@ var thirdPartyMFA = []struct {
 }{
 	{"/user_security/mfa_coverage_pct", false},
 	{"/user_security/mfa_phishing_resistant_pct", false},
+	{"/user_security/mfa_user_count", true},
+	{"/user_security/phishing_resistant_user_count", true},
 	{"/policy/mfa_required", false},
 	{"/policy/mfa_required_user_count", true},
 	{"/policy/mfa_required_coverage_pct", false},
@@ -502,13 +576,35 @@ func (c *Collector) recordIDPPostureGaps(posture *OrgPosture, level componentsdk
 	if da := posture.DeviceAccess; da != nil && !da.ManagedDeviceRequirementEvidenced {
 		c.gaps.rec.NotCollectedCode(idpLocation("/device_access/managed_device_required"), componentsdk.CodeUnsupported, noDeviceDenials)
 	}
+	if audit && !level.AtLeast(componentsdk.LevelInternal) && n.authorizedApps == nil {
+		c.gaps.record(idpLocation("/app_security/authorized_third_party_apps_count"), n.authorizedAppsWhy, 0)
+	}
 	if active := posture.Users.Active; active == nil || *active == 0 {
 		return
 	}
 	if total := posture.Users.Total; total != nil && *total == 0 {
-		for _, pointer := range reportPercentages {
+		noUsers := slices.Clone(reportPercentages)
+		if audit {
+			noUsers = append(noUsers, "/user_security/mfa_user_count")
+			for _, v := range reportCounts {
+				noUsers = append(noUsers, v.pointer)
+			}
+		}
+		for _, pointer := range noUsers {
 			c.gaps.rec.NotCollectedCode(componentsdk.Location{Path: idpPosturePath, Pointer: pointer}, componentsdk.CodeVendorError,
 				"The usage report lists 0 users.")
 		}
+		return
+	}
+	if !audit {
+		return
+	}
+	for _, v := range reportCounts {
+		if count := v.count(n); count != nil && *count > 0 && (posture.thirdPartySSO == nil || v.pointer != "/user_security/phishing_resistant_user_count") {
+			c.gaps.rec.NotCollectedCode(idpLocation(v.pointer), componentsdk.CodeUnsupported, allAccounts)
+		}
+	}
+	if _, fromReport := posture.mfaUserCount(); fromReport && posture.thirdPartySSO == nil {
+		c.gaps.rec.NotCollectedCode(idpLocation("/user_security/mfa_user_count"), componentsdk.CodeUnsupported, passkeyMFA)
 	}
 }

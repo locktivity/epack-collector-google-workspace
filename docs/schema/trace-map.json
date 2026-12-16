@@ -76,8 +76,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1276",
-            "end": 1282
+            "line": "internal/collector/collector.go:1282",
+            "end": 1288
           },
           {
             "role": "condition",
@@ -167,8 +167,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1276",
-            "end": 1282
+            "line": "internal/collector/collector.go:1282",
+            "end": 1288
           },
           {
             "role": "condition",
@@ -1259,7 +1259,7 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "input",
@@ -2296,8 +2296,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1286",
-            "end": 1293
+            "line": "internal/collector/collector.go:1292",
+            "end": 1299
           },
           {
             "role": "input",
@@ -2395,8 +2395,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1286",
-            "end": 1293
+            "line": "internal/collector/collector.go:1292",
+            "end": 1299
           },
           {
             "role": "input",
@@ -2478,7 +2478,7 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "input",
@@ -2536,7 +2536,7 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "input",
@@ -2566,15 +2566,15 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:1231"
+            "line": "internal/collector/collector.go:1232"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1232"
+            "line": "internal/collector/collector.go:1233"
           },
           {
             "role": "condition",
@@ -2680,8 +2680,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1276",
-            "end": 1282
+            "line": "internal/collector/collector.go:1282",
+            "end": 1288
           },
           {
             "role": "input",
@@ -2751,8 +2751,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1276",
-            "end": 1282
+            "line": "internal/collector/collector.go:1282",
+            "end": 1288
           },
           {
             "role": "input",
@@ -2774,11 +2774,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1212"
+            "line": "internal/collector/collector.go:1213"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1226"
+            "line": "internal/collector/collector.go:1227"
           }
         ],
         "gaps": [
@@ -2796,11 +2796,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1212"
+            "line": "internal/collector/collector.go:1213"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1227"
+            "line": "internal/collector/collector.go:1228"
           }
         ],
         "gaps": [
@@ -2818,11 +2818,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1228"
+            "line": "internal/collector/collector.go:1229"
           },
           {
             "role": "condition",
@@ -2873,7 +2873,7 @@
         "code": [
           {
             "role": "assign",
-            "line": "internal/collector/posture.go:601"
+            "line": "internal/collector/posture.go:607"
           }
         ]
       },
@@ -10887,7 +10887,7 @@
         "code": [
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "condition",
@@ -11038,11 +11038,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1212"
+            "line": "internal/collector/collector.go:1213"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1230"
+            "line": "internal/collector/collector.go:1231"
           }
         ],
         "gaps": [
@@ -11389,11 +11389,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1212"
+            "line": "internal/collector/collector.go:1213"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1229"
+            "line": "internal/collector/collector.go:1230"
           }
         ],
         "gaps": [
@@ -11404,7 +11404,7 @@
         "code": [
           {
             "role": "assign",
-            "line": "internal/collector/posture.go:602"
+            "line": "internal/collector/posture.go:608"
           }
         ]
       },
@@ -11412,7 +11412,7 @@
         "code": [
           {
             "role": "assign",
-            "line": "internal/collector/posture.go:600"
+            "line": "internal/collector/posture.go:606"
           }
         ]
       },
@@ -11423,7 +11423,7 @@
         "code": [
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:326"
+            "line": "internal/collector/normalized.go:379"
           },
           {
             "role": "input",
@@ -11464,7 +11464,7 @@
         "code": [
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "input",
@@ -11509,7 +11509,7 @@
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1203"
+            "line": "internal/collector/collector.go:1204"
           }
         ],
         "gaps": [
@@ -11555,7 +11555,7 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           }
         ],
         "gaps": [
@@ -11573,11 +11573,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1224"
+            "line": "internal/collector/collector.go:1225"
           },
           {
             "role": "condition",
@@ -11628,7 +11628,7 @@
         "code": [
           {
             "role": "assign",
-            "line": "internal/collector/posture.go:603"
+            "line": "internal/collector/posture.go:609"
           }
         ]
       },
@@ -11691,8 +11691,8 @@
           },
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1286",
-            "end": 1293
+            "line": "internal/collector/collector.go:1292",
+            "end": 1299
           },
           {
             "role": "condition",
@@ -12050,11 +12050,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1212"
+            "line": "internal/collector/collector.go:1213"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1225"
+            "line": "internal/collector/collector.go:1226"
           }
         ],
         "gaps": [
@@ -12072,11 +12072,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1223"
+            "line": "internal/collector/collector.go:1224"
           },
           {
             "role": "condition",
@@ -12134,11 +12134,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "assign",
-            "line": "internal/collector/collector.go:1222"
+            "line": "internal/collector/collector.go:1223"
           },
           {
             "role": "condition",
@@ -12883,7 +12883,7 @@
         "code": [
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "condition",
@@ -13076,7 +13076,7 @@
         "code": [
           {
             "role": "helper",
-            "line": "internal/collector/collector.go:1295"
+            "line": "internal/collector/collector.go:1301"
           },
           {
             "role": "condition",
@@ -13116,12 +13116,12 @@
       },
       "/app_security/app_count": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/apps_present": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/authorized_third_party_apps_count": {
@@ -13132,43 +13132,35 @@
         "code": [
           {
             "role": "condition",
-            "line": "internal/collector/collector.go:1196"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/collector.go:1197"
-          },
-          {
-            "role": "condition",
             "line": "internal/collector/collector.go:1199"
           },
           {
-            "role": "input",
-            "line": "internal/collector/collector.go:1205"
-          },
-          {
             "role": "condition",
-            "line": "internal/collector/collector.go:1231"
+            "line": "internal/collector/collector.go:1235"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1232"
+            "line": "internal/collector/collector.go:1238"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:187"
+            "line": "internal/collector/normalized.go:206"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:189"
+            "line": "internal/collector/normalized.go:207"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:15"
           },
           {
             "role": "condition",
@@ -13191,12 +13183,20 @@
             "line": "internal/googleworkspace/client_users.go:81"
           },
           {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:83"
+          },
+          {
             "role": "condition",
             "line": "internal/googleworkspace/client_users.go:84"
           },
           {
             "role": "condition",
             "line": "internal/googleworkspace/client_users.go:85"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:88"
           },
           {
             "role": "condition",
@@ -13209,6 +13209,18 @@
           {
             "role": "input",
             "line": "internal/googleworkspace/client_users.go:115"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:120"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:121"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:122"
           }
         ],
         "gaps": [
@@ -13224,32 +13236,32 @@
       },
       "/app_security/deprovisioning_app_count": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/deprovisioning_enabled_pct": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/provisioning_app_count": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/provisioning_enabled_pct": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/sso_app_count": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/app_security/sso_coverage_pct": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/collected_at": {
@@ -13259,15 +13271,15 @@
         "code": [
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:160"
+            "line": "internal/collector/normalized.go:171"
           },
           {
             "role": "input",
-            "line": "internal/collector/posture.go:601"
+            "line": "internal/collector/posture.go:607"
           }
         ],
         "gaps": [
@@ -13331,19 +13343,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:247"
+            "line": "internal/collector/normalized.go:264"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:248"
+            "line": "internal/collector/normalized.go:265"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:326"
+            "line": "internal/collector/normalized.go:379"
           }
         ],
         "gaps": [
@@ -13359,7 +13371,7 @@
       },
       "/device_access/managed_device_required_for_admins": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/lifecycle/account_count": {
@@ -13374,27 +13386,27 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1222"
+            "line": "internal/collector/collector.go:1223"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/normalized.go:149"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
             "role": "assign",
-            "line": "internal/collector/normalized.go:237"
+            "line": "internal/collector/normalized.go:254"
           },
           {
             "role": "condition",
@@ -13460,28 +13472,28 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1222"
+            "line": "internal/collector/collector.go:1223"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
             "role": "assign",
-            "line": "internal/collector/normalized.go:236"
+            "line": "internal/collector/normalized.go:253"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:311",
-            "end": 316
+            "line": "internal/collector/normalized.go:364",
+            "end": 369
           },
           {
             "role": "condition",
@@ -13547,23 +13559,23 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1224"
+            "line": "internal/collector/collector.go:1225"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:239"
+            "line": "internal/collector/normalized.go:256"
           },
           {
             "role": "condition",
@@ -13629,49 +13641,49 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1222"
+            "line": "internal/collector/collector.go:1223"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1224"
+            "line": "internal/collector/collector.go:1225"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
-            "role": "assign",
-            "line": "internal/collector/normalized.go:241"
-          },
-          {
-            "role": "helper",
-            "line": "internal/collector/normalized.go:255",
-            "end": 263
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:256"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:258"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:272",
+            "end": 280
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:273"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:276"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:279"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -13749,23 +13761,23 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1223"
+            "line": "internal/collector/collector.go:1224"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:238"
+            "line": "internal/collector/normalized.go:255"
           },
           {
             "role": "condition",
@@ -13831,49 +13843,49 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1205"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/collector.go:1222"
+            "line": "internal/collector/collector.go:1206"
           },
           {
             "role": "input",
             "line": "internal/collector/collector.go:1223"
           },
           {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "role": "input",
+            "line": "internal/collector/collector.go:1224"
           },
           {
-            "role": "input",
+            "role": "condition",
             "line": "internal/collector/normalized.go:156"
           },
           {
-            "role": "assign",
-            "line": "internal/collector/normalized.go:240"
-          },
-          {
-            "role": "helper",
-            "line": "internal/collector/normalized.go:255",
-            "end": 263
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:256"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:257"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:272",
+            "end": 280
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:273"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:276"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:279"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -13958,11 +13970,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:162"
+            "line": "internal/collector/normalized.go:173"
           },
           {
             "role": "condition",
@@ -13983,12 +13995,12 @@
       },
       "/policy/idle_timeout_max_min": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/policy/legacy_auth_blocked": {
         "gaps": [
-          "internal/collector/normalized.go:500"
+          "internal/collector/normalized.go:574"
         ]
       },
       "/policy/mfa_required": {
@@ -14134,28 +14146,28 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
             "role": "assign",
-            "line": "internal/collector/normalized.go:218"
+            "line": "internal/collector/normalized.go:235"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:222"
+            "line": "internal/collector/normalized.go:239"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:223"
+            "line": "internal/collector/normalized.go:240"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:302",
-            "end": 307
+            "line": "internal/collector/normalized.go:355",
+            "end": 360
           },
           {
             "role": "input",
@@ -14165,7 +14177,7 @@
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:479"
+          "internal/collector/normalized.go:553"
         ],
         "copies": [
           {
@@ -14305,45 +14317,45 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
             "role": "assign",
-            "line": "internal/collector/normalized.go:220"
+            "line": "internal/collector/normalized.go:237"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:222"
+            "line": "internal/collector/normalized.go:239"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:223"
+            "line": "internal/collector/normalized.go:240"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:255",
-            "end": 263
+            "line": "internal/collector/normalized.go:272",
+            "end": 280
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "line": "internal/collector/normalized.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "input",
@@ -14353,7 +14365,7 @@
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:479"
+          "internal/collector/normalized.go:553"
         ],
         "copies": [
           {
@@ -14495,23 +14507,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:219"
+            "line": "internal/collector/normalized.go:236"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:222"
+            "line": "internal/collector/normalized.go:239"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:223"
+            "line": "internal/collector/normalized.go:240"
           },
           {
             "role": "input",
@@ -14520,7 +14532,7 @@
         ],
         "gaps": [
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:479"
+          "internal/collector/normalized.go:553"
         ],
         "copies": [
           {
@@ -14657,15 +14669,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:228"
+            "line": "internal/collector/normalized.go:245"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:229"
+            "line": "internal/collector/normalized.go:246"
           },
           {
             "role": "input",
@@ -14707,8 +14719,8 @@
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:473",
-          "internal/collector/normalized.go:492"
+          "internal/collector/normalized.go:547",
+          "internal/collector/normalized.go:566"
         ],
         "copies": [
           {
@@ -14745,15 +14757,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:225"
+            "line": "internal/collector/normalized.go:242"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:226"
+            "line": "internal/collector/normalized.go:243"
           },
           {
             "role": "input",
@@ -14922,52 +14934,52 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:193"
-          },
-          {
-            "role": "assign",
-            "line": "internal/collector/normalized.go:203"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:209"
-          },
-          {
-            "role": "assign",
             "line": "internal/collector/normalized.go:210"
           },
           {
-            "role": "helper",
-            "line": "internal/collector/normalized.go:255",
-            "end": 263
+            "role": "assign",
+            "line": "internal/collector/normalized.go:220"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:226"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:227"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:272",
+            "end": 280
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:273"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:276"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:279"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           }
         ],
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:455",
-          "internal/collector/normalized.go:492"
+          "internal/collector/normalized.go:529",
+          "internal/collector/normalized.go:566"
         ],
         "copies": [
           {
@@ -15121,23 +15133,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:202"
+            "line": "internal/collector/normalized.go:219"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:209"
+            "line": "internal/collector/normalized.go:226"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:210"
+            "line": "internal/collector/normalized.go:227"
           },
           {
             "role": "input",
@@ -15150,7 +15162,7 @@
         ],
         "gaps": [
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:492"
+          "internal/collector/normalized.go:566"
         ],
         "copies": [
           {
@@ -15274,45 +15286,45 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:193"
+            "line": "internal/collector/normalized.go:210"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:205"
+            "line": "internal/collector/normalized.go:222"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:209"
+            "line": "internal/collector/normalized.go:226"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:211"
+            "line": "internal/collector/normalized.go:228"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:255",
-            "end": 263
+            "line": "internal/collector/normalized.go:272",
+            "end": 280
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "line": "internal/collector/normalized.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -15338,8 +15350,8 @@
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:473",
-          "internal/collector/normalized.go:492"
+          "internal/collector/normalized.go:547",
+          "internal/collector/normalized.go:566"
         ],
         "copies": [
           {
@@ -15441,23 +15453,23 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:204"
+            "line": "internal/collector/normalized.go:221"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:209"
+            "line": "internal/collector/normalized.go:226"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:211"
+            "line": "internal/collector/normalized.go:228"
           },
           {
             "role": "condition",
@@ -15482,7 +15494,7 @@
         ],
         "gaps": [
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:492"
+          "internal/collector/normalized.go:566"
         ],
         "copies": [
           {
@@ -15566,25 +15578,25 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:193"
+            "line": "internal/collector/normalized.go:210"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:200"
+            "line": "internal/collector/normalized.go:217"
           }
         ],
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:455"
+          "internal/collector/normalized.go:529"
         ],
         "copies": [
           {
@@ -15729,27 +15741,27 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:193"
+            "line": "internal/collector/normalized.go:210"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:194"
+            "line": "internal/collector/normalized.go:211"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:195"
+            "line": "internal/collector/normalized.go:212"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:196"
+            "line": "internal/collector/normalized.go:213"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:199"
+            "line": "internal/collector/normalized.go:216"
           }
         ],
         "gaps": [
@@ -15866,15 +15878,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:207"
+            "line": "internal/collector/normalized.go:224"
           },
           {
             "role": "input",
@@ -15900,7 +15912,7 @@
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:473"
+          "internal/collector/normalized.go:547"
         ],
         "copies": [
           {
@@ -16014,11 +16026,11 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:206"
+            "line": "internal/collector/normalized.go:223"
           },
           {
             "role": "input",
@@ -16044,7 +16056,7 @@
         "gaps": [
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
-          "internal/collector/normalized.go:473"
+          "internal/collector/normalized.go:547"
         ],
         "copies": [
           {
@@ -16097,15 +16109,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:201"
+            "line": "internal/collector/normalized.go:218"
           },
           {
             "role": "input",
@@ -16130,11 +16142,11 @@
         "code": [
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:161"
+            "line": "internal/collector/normalized.go:172"
           }
         ],
         "gaps": [
@@ -16148,11 +16160,11 @@
         "code": [
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:159"
+            "line": "internal/collector/normalized.go:170"
           }
         ],
         "gaps": [
@@ -16223,37 +16235,37 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
-            "role": "assign",
-            "line": "internal/collector/normalized.go:175"
-          },
-          {
-            "role": "helper",
-            "line": "internal/collector/normalized.go:255",
-            "end": 263
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:256"
-          },
-          {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:186"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:272",
+            "end": 280
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:273"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:276"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:279"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -16327,15 +16339,15 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:149"
+            "line": "internal/collector/normalized.go:160"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:172"
+            "line": "internal/collector/normalized.go:183"
           },
           {
             "role": "condition",
@@ -16370,40 +16382,133 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1237"
+            "line": "internal/collector/collector.go:1243"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1244"
+            "line": "internal/collector/collector.go:1250"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:166"
+            "line": "internal/collector/normalized.go:177"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:176"
+            "line": "internal/collector/normalized.go:187"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "line": "internal/collector/normalized.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:63"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:66"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:79"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:80"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:81"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:84"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:85"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:89"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:116"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:117"
+          }
+        ],
+        "gaps": [
+          "internal/collector/collector.go:323",
+          "internal/collector/collector.go:602",
+          "internal/collector/collector.go:1200"
+        ],
+        "copies": [
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/users/active"
+          },
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/users/locked_pct"
+          }
+        ]
+      },
+      "/user_security/locked_out_user_count": {
+        "operations": [
+          "directory.customers.get",
+          "directory.users.list",
+          "reports.customer_usage.get"
+        ],
+        "code": [
+          {
+            "role": "condition",
+            "line": "internal/collector/collector.go:1199"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1243"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1250"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:156"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:191"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:341",
+            "end": 351
           },
           {
             "role": "condition",
@@ -16506,15 +16611,15 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1222"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/collector.go:1237"
+            "line": "internal/collector/collector.go:1223"
           },
           {
             "role": "input",
             "line": "internal/collector/collector.go:1243"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1249"
           },
           {
             "role": "condition",
@@ -16562,49 +16667,49 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:165"
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:176"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:173"
+            "line": "internal/collector/normalized.go:184"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:180"
+            "line": "internal/collector/normalized.go:198"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:181"
+            "line": "internal/collector/normalized.go:199"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "line": "internal/collector/normalized.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:288",
-            "end": 298
+            "line": "internal/collector/normalized.go:305",
+            "end": 315
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -16639,7 +16744,7 @@
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
           "internal/collector/collector.go:1200",
-          "internal/collector/normalized.go:479"
+          "internal/collector/normalized.go:553"
         ],
         "copies": [
           {
@@ -16680,11 +16785,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1237"
+            "line": "internal/collector/collector.go:1243"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1243"
+            "line": "internal/collector/collector.go:1249"
           },
           {
             "role": "input",
@@ -16752,40 +16857,40 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:166"
+            "line": "internal/collector/normalized.go:177"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:174"
+            "line": "internal/collector/normalized.go:185"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:180"
+            "line": "internal/collector/normalized.go:198"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:181"
+            "line": "internal/collector/normalized.go:199"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "line": "internal/collector/normalized.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -16832,9 +16937,146 @@
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
           "internal/collector/collector.go:1200",
-          "internal/collector/normalized.go:479"
+          "internal/collector/normalized.go:553"
         ],
         "copies": [
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/authentication/passkey_users_pct"
+          },
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/users/active"
+          }
+        ]
+      },
+      "/user_security/mfa_user_count": {
+        "operations": [
+          "cloudidentity.saml_profiles.list",
+          "cloudidentity.sso_assignments.list",
+          "directory.users.list",
+          "reports.customer_usage.get"
+        ],
+        "code": [
+          {
+            "role": "condition",
+            "line": "internal/collector/collector.go:174"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:286"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:29"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:30"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:33"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:35"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:38"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:42"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:43"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:46"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:48"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:51"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:52"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:55"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:56"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:59"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:60"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:62"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:65"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:66"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:156"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:195"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:196"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:198"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:200"
+          }
+        ],
+        "gaps": [
+          "internal/collector/collector.go:602",
+          "internal/collector/collector.go:1200",
+          "internal/collector/normalized.go:553"
+        ],
+        "copies": [
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/authentication/2sv_enrolled_pct"
+          },
           {
             "path": "artifacts/google-workspace.details.json",
             "pointer": "/authentication/passkey_users_pct"
@@ -16858,40 +17100,40 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1237"
+            "line": "internal/collector/collector.go:1243"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1246"
+            "line": "internal/collector/collector.go:1252"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:166"
+            "line": "internal/collector/normalized.go:177"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:178"
+            "line": "internal/collector/normalized.go:189"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "line": "internal/collector/normalized.go:273"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -16950,6 +17192,282 @@
           }
         ]
       },
+      "/user_security/password_policy_noncompliant_user_count": {
+        "operations": [
+          "directory.users.list",
+          "reports.customer_usage.get"
+        ],
+        "code": [
+          {
+            "role": "condition",
+            "line": "internal/collector/collector.go:1199"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1243"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1252"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:156"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:193"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:341",
+            "end": 351
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:63"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:66"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:79"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:80"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:81"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:84"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:85"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:89"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:112"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:113"
+          }
+        ],
+        "gaps": [
+          "internal/collector/collector.go:602",
+          "internal/collector/collector.go:1200",
+          "internal/collector/normalized.go:604"
+        ],
+        "copies": [
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/passwords/password_length_non_compliant_pct"
+          },
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/users/active"
+          }
+        ]
+      },
+      "/user_security/phishing_resistant_user_count": {
+        "operations": [
+          "directory.users.list",
+          "reports.customer_usage.get"
+        ],
+        "code": [
+          {
+            "role": "condition",
+            "line": "internal/collector/collector.go:174"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:286"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/collector.go:1199"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1243"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1249"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:29"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:30"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:33"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:35"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:38"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:42"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:43"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:46"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:48"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:51"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:52"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:55"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:56"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:59"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:60"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:62"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/domain_sso.go:65"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/domain_sso.go:66"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:156"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:190"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:198"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:200"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:341",
+            "end": 351
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:63"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:66"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:79"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:80"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:81"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:84"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:85"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:89"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:106"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:107"
+          }
+        ],
+        "gaps": [
+          "internal/collector/collector.go:602",
+          "internal/collector/collector.go:1200",
+          "internal/collector/normalized.go:553"
+        ],
+        "copies": [
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/authentication/passkey_users_pct"
+          },
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/users/active"
+          }
+        ]
+      },
       "/user_security/user_count": {
         "operations": [
           "directory.customers.get",
@@ -16990,19 +17508,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/normalized.go:149"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
             "role": "assign",
-            "line": "internal/collector/normalized.go:171"
+            "line": "internal/collector/normalized.go:182"
           }
         ],
         "gaps": [
@@ -17040,19 +17558,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
-          },
-          {
-            "role": "input",
             "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:165"
+            "line": "internal/collector/normalized.go:167"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:176"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:170"
+            "line": "internal/collector/normalized.go:181"
           }
         ],
         "gaps": [
@@ -17079,40 +17597,40 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1237"
+            "line": "internal/collector/collector.go:1243"
           },
           {
             "role": "input",
-            "line": "internal/collector/collector.go:1245"
+            "line": "internal/collector/collector.go:1251"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:145"
+            "line": "internal/collector/normalized.go:156"
           },
           {
             "role": "input",
-            "line": "internal/collector/normalized.go:166"
-          },
-          {
-            "role": "assign",
             "line": "internal/collector/normalized.go:177"
           },
           {
-            "role": "condition",
-            "line": "internal/collector/normalized.go:256"
+            "role": "assign",
+            "line": "internal/collector/normalized.go:188"
           },
           {
             "role": "condition",
-            "line": "internal/collector/normalized.go:259"
+            "line": "internal/collector/normalized.go:273"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:276"
           },
           {
             "role": "assign",
-            "line": "internal/collector/normalized.go:262"
+            "line": "internal/collector/normalized.go:279"
           },
           {
             "role": "helper",
-            "line": "internal/collector/normalized.go:318",
-            "end": 324
+            "line": "internal/collector/normalized.go:371",
+            "end": 377
           },
           {
             "role": "condition",
@@ -17159,6 +17677,98 @@
           "internal/collector/collector.go:323",
           "internal/collector/collector.go:602",
           "internal/collector/collector.go:1200"
+        ],
+        "copies": [
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/passwords/weak_password_pct"
+          },
+          {
+            "path": "artifacts/google-workspace.details.json",
+            "pointer": "/users/active"
+          }
+        ]
+      },
+      "/user_security/weak_password_user_count": {
+        "operations": [
+          "directory.users.list",
+          "reports.customer_usage.get"
+        ],
+        "code": [
+          {
+            "role": "condition",
+            "line": "internal/collector/collector.go:1199"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1243"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/collector.go:1251"
+          },
+          {
+            "role": "condition",
+            "line": "internal/collector/normalized.go:156"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/normalized.go:160"
+          },
+          {
+            "role": "assign",
+            "line": "internal/collector/normalized.go:192"
+          },
+          {
+            "role": "helper",
+            "line": "internal/collector/normalized.go:341",
+            "end": 351
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:63"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:66"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:79"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:80"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:81"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:84"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:85"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:89"
+          },
+          {
+            "role": "condition",
+            "line": "internal/googleworkspace/client_users.go:110"
+          },
+          {
+            "role": "input",
+            "line": "internal/googleworkspace/client_users.go:111"
+          }
+        ],
+        "gaps": [
+          "internal/collector/collector.go:602",
+          "internal/collector/collector.go:1200",
+          "internal/collector/normalized.go:604"
         ],
         "copies": [
           {
@@ -17491,41 +18101,43 @@
     "internal/collector/collector.go:1197": "\t\tposture.Apps = \u0026AppMetrics{}",
     "internal/collector/collector.go:1199": "\tif reportErr != nil {",
     "internal/collector/collector.go:1200": "\t\tc.gaps.leaveOut(failed(reportErr), reportPointers(level)...)",
-    "internal/collector/collector.go:1203": "\tposture.UsageReportDate = \u0026date",
-    "internal/collector/collector.go:1205": "\tvalue := func(pointer, param string, v int64) *int {",
-    "internal/collector/collector.go:1212": "\tshare := func(pointer, param string) *float64 {",
-    "internal/collector/collector.go:1222": "\tposture.Users.Total = value(\"/users/total\", \"accounts:num_users\", report.NumUsers)",
-    "internal/collector/collector.go:1223": "\tposture.Users.Suspended = value(\"/users/suspended\", \"accounts:num_suspended_users\", report.NumSuspendedUsers)",
-    "internal/collector/collector.go:1224": "\tposture.Users.Archived = value(\"/users/archived\", \"accounts:num_archived_users\", report.NumArchivedUsers)",
-    "internal/collector/collector.go:1225": "\tposture.Users.LockedPct = share(\"/users/locked_pct\", \"accounts:num_locked_users\")",
-    "internal/collector/collector.go:1226": "\tposture.Authentication.TwoSVProtectedPct = share(\"/authentication/2sv_protected_pct\", \"accounts:num_users_2sv_protected\")",
-    "internal/collector/collector.go:1227": "\tposture.Authentication.PasskeyUsersPct = share(\"/authentication/passkey_users_pct\", \"accounts:num_users_with_passkeys_enrolled\")",
-    "internal/collector/collector.go:1228": "\tposture.Authentication.SecurityKeysTotal = value(\"/authentication/security_keys_total\", \"accounts:num_security_keys\", report.NumSecurityKeys)",
-    "internal/collector/collector.go:1229": "\tposture.Passwords.WeakPasswordPct = share(\"/passwords/weak_password_pct\", \"accounts:num_users_password_strength_weak\")",
-    "internal/collector/collector.go:1230": "\tposture.Passwords.PasswordLengthNonCompliantPct = share(\"/passwords/password_length_non_compliant_pct\", \"accounts:num_users_password_length_non_compliant\")",
-    "internal/collector/collector.go:1231": "\tif posture.Apps != nil {",
-    "internal/collector/collector.go:1232": "\t\tposture.Apps.AuthorizedAppsCount = value(\"/apps/authorized_apps_count\", \"accounts:num_authorized_apps\", report.NumAuthorizedApps)",
-    "internal/collector/collector.go:1237": "\tcount := func(param string, v int64) *int {",
-    "internal/collector/collector.go:1243": "\tposture.counts.passkeyUsers = count(\"accounts:num_users_with_passkeys_enrolled\", report.NumUsersWithPasskeysEnrolled)",
-    "internal/collector/collector.go:1244": "\tposture.counts.lockedUsers = count(\"accounts:num_locked_users\", report.NumLockedUsers)",
-    "internal/collector/collector.go:1245": "\tposture.counts.weakPasswordUsers = count(\"accounts:num_users_password_strength_weak\", report.NumUsersPasswordStrengthWeak)",
-    "internal/collector/collector.go:1246": "\tposture.counts.shortPasswordUsers = count(\"accounts:num_users_password_length_non_compliant\", report.NumUsersPasswordLengthNonCompliant)",
-    "internal/collector/collector.go:1276": "func (c *Collector) reconcileWithLive(metric string, reportPct *float64, liveCount, liveTotal int) *float64 {",
-    "internal/collector/collector.go:1277": "\tlivePct := percentFloat(liveCount, liveTotal)",
-    "internal/collector/collector.go:1278": "\tif reportPct != nil \u0026\u0026 livePct != nil \u0026\u0026 math.Abs(*reportPct-*livePct) \u003e= 1 {",
-    "internal/collector/collector.go:1279": "\t\tc.warn(\"%s differs between the lagged usage report (%.2f%%) and live Directory data (%.2f%%); using the live Directory value\", metric, *reportPct, *livePct)",
-    "internal/collector/collector.go:1280": "\t}",
-    "internal/collector/collector.go:1281": "\treturn livePct",
-    "internal/collector/collector.go:1282": "}",
-    "internal/collector/collector.go:1286": "func percentFloat(part, total int) *float64 {",
-    "internal/collector/collector.go:1287": "\tif total == 0 {",
-    "internal/collector/collector.go:1288": "\t\treturn nil",
-    "internal/collector/collector.go:1289": "\t}",
-    "internal/collector/collector.go:1290": "\tpct := float64(part) / float64(total) * 100",
-    "internal/collector/collector.go:1291": "\trounded := math.Round(pct*100) / 100",
-    "internal/collector/collector.go:1292": "\treturn \u0026rounded",
-    "internal/collector/collector.go:1293": "}",
-    "internal/collector/collector.go:1295": "func intPtr(v int) *int { return \u0026v }",
+    "internal/collector/collector.go:1204": "\tposture.UsageReportDate = \u0026date",
+    "internal/collector/collector.go:1206": "\tvalue := func(pointer, param string, v int64) *int {",
+    "internal/collector/collector.go:1213": "\tshare := func(pointer, param string) *float64 {",
+    "internal/collector/collector.go:1223": "\tposture.Users.Total = value(\"/users/total\", \"accounts:num_users\", report.NumUsers)",
+    "internal/collector/collector.go:1224": "\tposture.Users.Suspended = value(\"/users/suspended\", \"accounts:num_suspended_users\", report.NumSuspendedUsers)",
+    "internal/collector/collector.go:1225": "\tposture.Users.Archived = value(\"/users/archived\", \"accounts:num_archived_users\", report.NumArchivedUsers)",
+    "internal/collector/collector.go:1226": "\tposture.Users.LockedPct = share(\"/users/locked_pct\", \"accounts:num_locked_users\")",
+    "internal/collector/collector.go:1227": "\tposture.Authentication.TwoSVProtectedPct = share(\"/authentication/2sv_protected_pct\", \"accounts:num_users_2sv_protected\")",
+    "internal/collector/collector.go:1228": "\tposture.Authentication.PasskeyUsersPct = share(\"/authentication/passkey_users_pct\", \"accounts:num_users_with_passkeys_enrolled\")",
+    "internal/collector/collector.go:1229": "\tposture.Authentication.SecurityKeysTotal = value(\"/authentication/security_keys_total\", \"accounts:num_security_keys\", report.NumSecurityKeys)",
+    "internal/collector/collector.go:1230": "\tposture.Passwords.WeakPasswordPct = share(\"/passwords/weak_password_pct\", \"accounts:num_users_password_strength_weak\")",
+    "internal/collector/collector.go:1231": "\tposture.Passwords.PasswordLengthNonCompliantPct = share(\"/passwords/password_length_non_compliant_pct\", \"accounts:num_users_password_length_non_compliant\")",
+    "internal/collector/collector.go:1232": "\tif posture.Apps != nil {",
+    "internal/collector/collector.go:1233": "\t\tposture.Apps.AuthorizedAppsCount = value(\"/apps/authorized_apps_count\", \"accounts:num_authorized_apps\", report.NumAuthorizedApps)",
+    "internal/collector/collector.go:1235": "\tif slices.Contains(report.Missing, \"accounts:num_authorized_apps\") {",
+    "internal/collector/collector.go:1238": "\t\tposture.counts.authorizedApps = intPtr(int(report.NumAuthorizedApps))",
+    "internal/collector/collector.go:1243": "\tcount := func(param string, v int64) *int {",
+    "internal/collector/collector.go:1249": "\tposture.counts.passkeyUsers = count(\"accounts:num_users_with_passkeys_enrolled\", report.NumUsersWithPasskeysEnrolled)",
+    "internal/collector/collector.go:1250": "\tposture.counts.lockedUsers = count(\"accounts:num_locked_users\", report.NumLockedUsers)",
+    "internal/collector/collector.go:1251": "\tposture.counts.weakPasswordUsers = count(\"accounts:num_users_password_strength_weak\", report.NumUsersPasswordStrengthWeak)",
+    "internal/collector/collector.go:1252": "\tposture.counts.shortPasswordUsers = count(\"accounts:num_users_password_length_non_compliant\", report.NumUsersPasswordLengthNonCompliant)",
+    "internal/collector/collector.go:1282": "func (c *Collector) reconcileWithLive(metric string, reportPct *float64, liveCount, liveTotal int) *float64 {",
+    "internal/collector/collector.go:1283": "\tlivePct := percentFloat(liveCount, liveTotal)",
+    "internal/collector/collector.go:1284": "\tif reportPct != nil \u0026\u0026 livePct != nil \u0026\u0026 math.Abs(*reportPct-*livePct) \u003e= 1 {",
+    "internal/collector/collector.go:1285": "\t\tc.warn(\"%s differs between the lagged usage report (%.2f%%) and live Directory data (%.2f%%); using the live Directory value\", metric, *reportPct, *livePct)",
+    "internal/collector/collector.go:1286": "\t}",
+    "internal/collector/collector.go:1287": "\treturn livePct",
+    "internal/collector/collector.go:1288": "}",
+    "internal/collector/collector.go:1292": "func percentFloat(part, total int) *float64 {",
+    "internal/collector/collector.go:1293": "\tif total == 0 {",
+    "internal/collector/collector.go:1294": "\t\treturn nil",
+    "internal/collector/collector.go:1295": "\t}",
+    "internal/collector/collector.go:1296": "\tpct := float64(part) / float64(total) * 100",
+    "internal/collector/collector.go:1297": "\trounded := math.Round(pct*100) / 100",
+    "internal/collector/collector.go:1298": "\treturn \u0026rounded",
+    "internal/collector/collector.go:1299": "}",
+    "internal/collector/collector.go:1301": "func intPtr(v int) *int { return \u0026v }",
     "internal/collector/domain_sso.go:29": "\ts.profilesErr = c.client.ListSAMLProfiles(ctx, func(batch []googleworkspace.SAMLProfile) error {",
     "internal/collector/domain_sso.go:30": "\t\ts.profiles = append(s.profiles, batch...)",
     "internal/collector/domain_sso.go:33": "\tif s.profilesErr != nil {",
@@ -17916,106 +18528,125 @@
     "internal/collector/login_audit_log.go:69": "\t}",
     "internal/collector/login_audit_log.go:70": "\treturn result",
     "internal/collector/login_audit_log.go:71": "}",
-    "internal/collector/normalized.go:145": "\tif o.OrgDomain == nil {",
-    "internal/collector/normalized.go:149": "\tatAudit := func(count *int) *int {",
-    "internal/collector/normalized.go:156": "\tactive, reportUsers := o.Users.Active, o.Users.Total",
-    "internal/collector/normalized.go:159": "\t\tSchemaVersion: SchemaVersion,",
-    "internal/collector/normalized.go:160": "\t\tCollectedAt:   o.CollectedAt,",
-    "internal/collector/normalized.go:161": "\t\tProvider:      \"google_workspace\",",
-    "internal/collector/normalized.go:162": "\t\tOrgDomain:     *o.OrgDomain,",
-    "internal/collector/normalized.go:165": "\tusersPresent := present(active)",
-    "internal/collector/normalized.go:166": "\treported := func(count *int, rounding componentsdk.Rounding) Percentage {",
-    "internal/collector/normalized.go:170": "\t\tUsersPresent:                  usersPresent,",
-    "internal/collector/normalized.go:171": "\t\tUserCount:                     atAudit(active),",
-    "internal/collector/normalized.go:172": "\t\tInactiveUserCount:             atAudit(n.inactiveUsers),",
-    "internal/collector/normalized.go:173": "\t\tMFACoveragePct:                mfaCoverage(usersPresent, n.enrolled2SVUsers, active, n.passkeyUsers, reportUsers),",
-    "internal/collector/normalized.go:174": "\t\tMFAPhishingResistantPct:       reported(n.passkeyUsers, componentsdk.RoundDown),",
-    "internal/collector/normalized.go:175": "\t\tInactivePct:                   share(n.inactiveUsers, active, componentsdk.RoundUp),",
-    "internal/collector/normalized.go:176": "\t\tLockedOutPct:                  reported(n.lockedUsers, componentsdk.RoundUp),",
-    "internal/collector/normalized.go:177": "\t\tWeakPasswordPct:               reported(n.weakPasswordUsers, componentsdk.RoundUp),",
-    "internal/collector/normalized.go:178": "\t\tPasswordPolicyNoncompliantPct: reported(n.shortPasswordUsers, componentsdk.RoundUp),",
-    "internal/collector/normalized.go:180": "\tif o.thirdPartySSO != nil {",
-    "internal/collector/normalized.go:181": "\t\tuserSecurity.MFACoveragePct, userSecurity.MFAPhishingResistantPct = Percentage{}, Percentage{}",
-    "internal/collector/normalized.go:187": "\tif o.Apps != nil \u0026\u0026 o.Apps.AuthorizedAppsCount != nil {",
-    "internal/collector/normalized.go:189": "\t\t\tAuthorizedThirdPartyAppsCount: atAudit(o.Apps.AuthorizedAppsCount),",
-    "internal/collector/normalized.go:193": "\tprivileged := n.privileged",
-    "internal/collector/normalized.go:194": "\tprivilegedPresent := present(privileged)",
-    "internal/collector/normalized.go:195": "\tif n.privilegedErr != nil \u0026\u0026 o.Admins.SuperAdminCount != nil \u0026\u0026 *o.Admins.SuperAdminCount \u003e 0 {",
-    "internal/collector/normalized.go:196": "\t\tprivilegedPresent = boolPtr(true)",
-    "internal/collector/normalized.go:199": "\t\tPrivilegedUsersPresent:               privilegedPresent,",
-    "internal/collector/normalized.go:200": "\t\tPrivilegedUsersCount:                 atAudit(privileged),",
-    "internal/collector/normalized.go:201": "\t\tSuperAdminCount:                      atAudit(o.Admins.SuperAdminCount),",
-    "internal/collector/normalized.go:202": "\t\tPrivilegedMFAUserCount:               atAudit(n.privileged2SVEnrolled),",
-    "internal/collector/normalized.go:203": "\t\tPrivilegedMFACoveragePct:             share(n.privileged2SVEnrolled, privileged, componentsdk.RoundDown),",
-    "internal/collector/normalized.go:204": "\t\tPrivilegedPhishingResistantUserCount: atAudit(n.phishingResistant),",
-    "internal/collector/normalized.go:205": "\t\tPrivilegedPhishingResistantPct:       share(n.phishingResistant, privileged, componentsdk.RoundDown),",
-    "internal/collector/normalized.go:206": "\t\tStandingPrivilegedUsersPresent:       n.standingPresent,",
-    "internal/collector/normalized.go:207": "\t\tStandingPrivilegedUsersCount:         atAudit(n.standing),",
-    "internal/collector/normalized.go:209": "\tif o.thirdPartySSO != nil \u0026\u0026 delegatedPrivileged(o) {",
-    "internal/collector/normalized.go:210": "\t\tprivilegedAccess.PrivilegedMFAUserCount, privilegedAccess.PrivilegedMFACoveragePct = nil, Percentage{}",
-    "internal/collector/normalized.go:211": "\t\tprivilegedAccess.PrivilegedPhishingResistantUserCount, privilegedAccess.PrivilegedPhishingResistantPct = nil, Percentage{}",
-    "internal/collector/normalized.go:218": "\t\tMFARequired:            all(n.enforced2SVUsers, active),",
-    "internal/collector/normalized.go:219": "\t\tMFARequiredUserCount:   atAudit(n.enforced2SVUsers),",
-    "internal/collector/normalized.go:220": "\t\tMFARequiredCoveragePct: share(n.enforced2SVUsers, active, componentsdk.RoundDown),",
-    "internal/collector/normalized.go:222": "\tif o.thirdPartySSO != nil {",
-    "internal/collector/normalized.go:223": "\t\tpolicy.MFARequired, policy.MFARequiredUserCount, policy.MFARequiredCoveragePct = nil, nil, Percentage{}",
-    "internal/collector/normalized.go:225": "\tif o.SignIn != nil {",
-    "internal/collector/normalized.go:226": "\t\tpolicy.SessionLifetimeMaxMin = o.SignIn.WebSessionDurationMaxMinutes",
-    "internal/collector/normalized.go:228": "\tif o.thirdPartySSO == nil || !delegatedPrivileged(o) {",
-    "internal/collector/normalized.go:229": "\t\tpolicy.PhishingResistantRequiredForPrivileged = n.phishingRequired",
-    "internal/collector/normalized.go:236": "\t\tAccountsPresent:       present(reportUsers),",
-    "internal/collector/normalized.go:237": "\t\tAccountCount:          atAudit(reportUsers),",
-    "internal/collector/normalized.go:238": "\t\tSuspendedAccountCount: atAudit(o.Users.Suspended),",
-    "internal/collector/normalized.go:239": "\t\tArchivedAccountCount:  atAudit(o.Users.Archived),",
-    "internal/collector/normalized.go:240": "\t\tSuspendedPct:          share(o.Users.Suspended, reportUsers, componentsdk.RoundUp),",
-    "internal/collector/normalized.go:241": "\t\tArchivedPct:           share(o.Users.Archived, reportUsers, componentsdk.RoundUp),",
-    "internal/collector/normalized.go:247": "\tif o.DeviceAccess != nil \u0026\u0026 o.DeviceAccess.ManagedDeviceRequirementEvidenced {",
-    "internal/collector/normalized.go:248": "\t\tposture.DeviceAccess = \u0026IDPPostureDeviceAccess{ManagedDeviceRequired: boolPtr(true)}",
-    "internal/collector/normalized.go:255": "func share(count, total *int, rounding componentsdk.Rounding) Percentage {",
-    "internal/collector/normalized.go:256": "\tif total != nil \u0026\u0026 *total == 0 {",
-    "internal/collector/normalized.go:257": "\t\treturn Percentage{Read: true}",
-    "internal/collector/normalized.go:258": "\t}",
-    "internal/collector/normalized.go:259": "\tif count == nil || total == nil {",
-    "internal/collector/normalized.go:260": "\t\treturn Percentage{}",
-    "internal/collector/normalized.go:261": "\t}",
-    "internal/collector/normalized.go:262": "\treturn Percentage{Value: floatOf(componentsdk.Percent(*count, *total, rounding)), Read: true}",
-    "internal/collector/normalized.go:263": "}",
-    "internal/collector/normalized.go:288": "func mfaCoverage(usersPresent *bool, enrolled, active, passkeys, reportUsers *int) Percentage {",
-    "internal/collector/normalized.go:289": "\tpasskey := over(usersPresent, passkeys, reportUsers, componentsdk.RoundDown)",
-    "internal/collector/normalized.go:290": "\tif passkey.Value == nil {",
-    "internal/collector/normalized.go:291": "\t\treturn passkey",
-    "internal/collector/normalized.go:292": "\t}",
-    "internal/collector/normalized.go:293": "\ttwoSV := share(enrolled, active, componentsdk.RoundDown)",
-    "internal/collector/normalized.go:294": "\tif twoSV.Value != nil \u0026\u0026 *twoSV.Value \u003e *passkey.Value {",
-    "internal/collector/normalized.go:295": "\t\treturn twoSV",
-    "internal/collector/normalized.go:296": "\t}",
-    "internal/collector/normalized.go:297": "\treturn passkey",
-    "internal/collector/normalized.go:298": "}",
-    "internal/collector/normalized.go:302": "func all(count, total *int) *bool {",
-    "internal/collector/normalized.go:303": "\tif count == nil || total == nil || *total == 0 {",
-    "internal/collector/normalized.go:304": "\t\treturn nil",
-    "internal/collector/normalized.go:305": "\t}",
-    "internal/collector/normalized.go:306": "\treturn boolPtr(*count == *total)",
-    "internal/collector/normalized.go:307": "}",
-    "internal/collector/normalized.go:311": "func present(count *int) *bool {",
-    "internal/collector/normalized.go:312": "\tif count == nil {",
-    "internal/collector/normalized.go:313": "\t\treturn nil",
-    "internal/collector/normalized.go:314": "\t}",
-    "internal/collector/normalized.go:315": "\treturn boolPtr(*count \u003e 0)",
-    "internal/collector/normalized.go:316": "}",
-    "internal/collector/normalized.go:318": "func floatOf(v *int) *float64 {",
-    "internal/collector/normalized.go:319": "\tif v == nil {",
-    "internal/collector/normalized.go:320": "\t\treturn nil",
-    "internal/collector/normalized.go:321": "\t}",
-    "internal/collector/normalized.go:322": "\tf := float64(*v)",
-    "internal/collector/normalized.go:323": "\treturn \u0026f",
-    "internal/collector/normalized.go:324": "}",
-    "internal/collector/normalized.go:326": "func boolPtr(v bool) *bool { return \u0026v }",
-    "internal/collector/normalized.go:455": "\t\t\tc.gaps.rec.Partial(idpLocation(pointer), n.privilegedUnread, n.privilegedErr)",
-    "internal/collector/normalized.go:473": "\t\t\tc.gaps.record(idpLocation(v.pointer), v.why, v.unread)",
-    "internal/collector/normalized.go:479": "\t\t\t\tc.gaps.record(idpLocation(v.pointer), why, 0)",
-    "internal/collector/normalized.go:492": "\t\t\t\tc.gaps.record(idpLocation(pointer), why, 0)",
-    "internal/collector/normalized.go:500": "\t\tc.gaps.rec.NotCollectedCode(componentsdk.Location{Path: idpPosturePath, Pointer: u.pointer}, u.code, u.reason)",
+    "internal/collector/normalized.go:156": "\tif o.OrgDomain == nil {",
+    "internal/collector/normalized.go:160": "\tatAudit := func(count *int) *int {",
+    "internal/collector/normalized.go:167": "\tactive, reportUsers := o.Users.Active, o.Users.Total",
+    "internal/collector/normalized.go:170": "\t\tSchemaVersion: SchemaVersion,",
+    "internal/collector/normalized.go:171": "\t\tCollectedAt:   o.CollectedAt,",
+    "internal/collector/normalized.go:172": "\t\tProvider:      \"google_workspace\",",
+    "internal/collector/normalized.go:173": "\t\tOrgDomain:     *o.OrgDomain,",
+    "internal/collector/normalized.go:176": "\tusersPresent := present(active)",
+    "internal/collector/normalized.go:177": "\treported := func(count *int, rounding componentsdk.Rounding) Percentage {",
+    "internal/collector/normalized.go:181": "\t\tUsersPresent:                        usersPresent,",
+    "internal/collector/normalized.go:182": "\t\tUserCount:                           atAudit(active),",
+    "internal/collector/normalized.go:183": "\t\tInactiveUserCount:                   atAudit(n.inactiveUsers),",
+    "internal/collector/normalized.go:184": "\t\tMFACoveragePct:                      mfaCoverage(usersPresent, n.enrolled2SVUsers, active, n.passkeyUsers, reportUsers),",
+    "internal/collector/normalized.go:185": "\t\tMFAPhishingResistantPct:             reported(n.passkeyUsers, componentsdk.RoundDown),",
+    "internal/collector/normalized.go:186": "\t\tInactivePct:                         share(n.inactiveUsers, active, componentsdk.RoundUp),",
+    "internal/collector/normalized.go:187": "\t\tLockedOutPct:                        reported(n.lockedUsers, componentsdk.RoundUp),",
+    "internal/collector/normalized.go:188": "\t\tWeakPasswordPct:                     reported(n.weakPasswordUsers, componentsdk.RoundUp),",
+    "internal/collector/normalized.go:189": "\t\tPasswordPolicyNoncompliantPct:       reported(n.shortPasswordUsers, componentsdk.RoundUp),",
+    "internal/collector/normalized.go:190": "\t\tPhishingResistantUserCount:          atAudit(o.reportUserCount(n.passkeyUsers)),",
+    "internal/collector/normalized.go:191": "\t\tLockedOutUserCount:                  atAudit(o.reportUserCount(n.lockedUsers)),",
+    "internal/collector/normalized.go:192": "\t\tWeakPasswordUserCount:               atAudit(o.reportUserCount(n.weakPasswordUsers)),",
+    "internal/collector/normalized.go:193": "\t\tPasswordPolicyNoncompliantUserCount: atAudit(o.reportUserCount(n.shortPasswordUsers)),",
+    "internal/collector/normalized.go:195": "\tif mfaUsers, _ := o.mfaUserCount(); mfaUsers != nil {",
+    "internal/collector/normalized.go:196": "\t\tuserSecurity.MFAUserCount = atAudit(mfaUsers)",
+    "internal/collector/normalized.go:198": "\tif o.thirdPartySSO != nil {",
+    "internal/collector/normalized.go:199": "\t\tuserSecurity.MFACoveragePct, userSecurity.MFAPhishingResistantPct = Percentage{}, Percentage{}",
+    "internal/collector/normalized.go:200": "\t\tuserSecurity.MFAUserCount, userSecurity.PhishingResistantUserCount = nil, nil",
+    "internal/collector/normalized.go:206": "\tif apps := atAudit(n.authorizedApps); apps != nil {",
+    "internal/collector/normalized.go:207": "\t\tposture.AppSecurity = \u0026IDPPostureAppSecurity{AuthorizedThirdPartyAppsCount: apps}",
+    "internal/collector/normalized.go:210": "\tprivileged := n.privileged",
+    "internal/collector/normalized.go:211": "\tprivilegedPresent := present(privileged)",
+    "internal/collector/normalized.go:212": "\tif n.privilegedErr != nil \u0026\u0026 o.Admins.SuperAdminCount != nil \u0026\u0026 *o.Admins.SuperAdminCount \u003e 0 {",
+    "internal/collector/normalized.go:213": "\t\tprivilegedPresent = boolPtr(true)",
+    "internal/collector/normalized.go:216": "\t\tPrivilegedUsersPresent:               privilegedPresent,",
+    "internal/collector/normalized.go:217": "\t\tPrivilegedUsersCount:                 atAudit(privileged),",
+    "internal/collector/normalized.go:218": "\t\tSuperAdminCount:                      atAudit(o.Admins.SuperAdminCount),",
+    "internal/collector/normalized.go:219": "\t\tPrivilegedMFAUserCount:               atAudit(n.privileged2SVEnrolled),",
+    "internal/collector/normalized.go:220": "\t\tPrivilegedMFACoveragePct:             share(n.privileged2SVEnrolled, privileged, componentsdk.RoundDown),",
+    "internal/collector/normalized.go:221": "\t\tPrivilegedPhishingResistantUserCount: atAudit(n.phishingResistant),",
+    "internal/collector/normalized.go:222": "\t\tPrivilegedPhishingResistantPct:       share(n.phishingResistant, privileged, componentsdk.RoundDown),",
+    "internal/collector/normalized.go:223": "\t\tStandingPrivilegedUsersPresent:       n.standingPresent,",
+    "internal/collector/normalized.go:224": "\t\tStandingPrivilegedUsersCount:         atAudit(n.standing),",
+    "internal/collector/normalized.go:226": "\tif o.thirdPartySSO != nil \u0026\u0026 delegatedPrivileged(o) {",
+    "internal/collector/normalized.go:227": "\t\tprivilegedAccess.PrivilegedMFAUserCount, privilegedAccess.PrivilegedMFACoveragePct = nil, Percentage{}",
+    "internal/collector/normalized.go:228": "\t\tprivilegedAccess.PrivilegedPhishingResistantUserCount, privilegedAccess.PrivilegedPhishingResistantPct = nil, Percentage{}",
+    "internal/collector/normalized.go:235": "\t\tMFARequired:            all(n.enforced2SVUsers, active),",
+    "internal/collector/normalized.go:236": "\t\tMFARequiredUserCount:   atAudit(n.enforced2SVUsers),",
+    "internal/collector/normalized.go:237": "\t\tMFARequiredCoveragePct: share(n.enforced2SVUsers, active, componentsdk.RoundDown),",
+    "internal/collector/normalized.go:239": "\tif o.thirdPartySSO != nil {",
+    "internal/collector/normalized.go:240": "\t\tpolicy.MFARequired, policy.MFARequiredUserCount, policy.MFARequiredCoveragePct = nil, nil, Percentage{}",
+    "internal/collector/normalized.go:242": "\tif o.SignIn != nil {",
+    "internal/collector/normalized.go:243": "\t\tpolicy.SessionLifetimeMaxMin = o.SignIn.WebSessionDurationMaxMinutes",
+    "internal/collector/normalized.go:245": "\tif o.thirdPartySSO == nil || !delegatedPrivileged(o) {",
+    "internal/collector/normalized.go:246": "\t\tpolicy.PhishingResistantRequiredForPrivileged = n.phishingRequired",
+    "internal/collector/normalized.go:253": "\t\tAccountsPresent:       present(reportUsers),",
+    "internal/collector/normalized.go:254": "\t\tAccountCount:          atAudit(reportUsers),",
+    "internal/collector/normalized.go:255": "\t\tSuspendedAccountCount: atAudit(o.Users.Suspended),",
+    "internal/collector/normalized.go:256": "\t\tArchivedAccountCount:  atAudit(o.Users.Archived),",
+    "internal/collector/normalized.go:257": "\t\tSuspendedPct:          share(o.Users.Suspended, reportUsers, componentsdk.RoundUp),",
+    "internal/collector/normalized.go:258": "\t\tArchivedPct:           share(o.Users.Archived, reportUsers, componentsdk.RoundUp),",
+    "internal/collector/normalized.go:264": "\tif o.DeviceAccess != nil \u0026\u0026 o.DeviceAccess.ManagedDeviceRequirementEvidenced {",
+    "internal/collector/normalized.go:265": "\t\tposture.DeviceAccess = \u0026IDPPostureDeviceAccess{ManagedDeviceRequired: boolPtr(true)}",
+    "internal/collector/normalized.go:272": "func share(count, total *int, rounding componentsdk.Rounding) Percentage {",
+    "internal/collector/normalized.go:273": "\tif total != nil \u0026\u0026 *total == 0 {",
+    "internal/collector/normalized.go:274": "\t\treturn Percentage{Read: true}",
+    "internal/collector/normalized.go:275": "\t}",
+    "internal/collector/normalized.go:276": "\tif count == nil || total == nil {",
+    "internal/collector/normalized.go:277": "\t\treturn Percentage{}",
+    "internal/collector/normalized.go:278": "\t}",
+    "internal/collector/normalized.go:279": "\treturn Percentage{Value: floatOf(componentsdk.Percent(*count, *total, rounding)), Read: true}",
+    "internal/collector/normalized.go:280": "}",
+    "internal/collector/normalized.go:305": "func mfaCoverage(usersPresent *bool, enrolled, active, passkeys, reportUsers *int) Percentage {",
+    "internal/collector/normalized.go:306": "\tpasskey := over(usersPresent, passkeys, reportUsers, componentsdk.RoundDown)",
+    "internal/collector/normalized.go:307": "\tif passkey.Value == nil {",
+    "internal/collector/normalized.go:308": "\t\treturn passkey",
+    "internal/collector/normalized.go:309": "\t}",
+    "internal/collector/normalized.go:310": "\ttwoSV := share(enrolled, active, componentsdk.RoundDown)",
+    "internal/collector/normalized.go:311": "\tif twoSV.Value != nil \u0026\u0026 *twoSV.Value \u003e *passkey.Value {",
+    "internal/collector/normalized.go:312": "\t\treturn twoSV",
+    "internal/collector/normalized.go:313": "\t}",
+    "internal/collector/normalized.go:314": "\treturn passkey",
+    "internal/collector/normalized.go:315": "}",
+    "internal/collector/normalized.go:341": "func (o *OrgPosture) reportUserCount(count *int) *int {",
+    "internal/collector/normalized.go:342": "\tswitch active, total := o.Users.Active, o.Users.Total; {",
+    "internal/collector/normalized.go:343": "\tcase active == nil || count == nil:",
+    "internal/collector/normalized.go:344": "\t\treturn nil",
+    "internal/collector/normalized.go:345": "\tcase *active == 0:",
+    "internal/collector/normalized.go:346": "\t\treturn intPtr(0)",
+    "internal/collector/normalized.go:347": "\tcase total == nil || *total == 0 || *count != 0:",
+    "internal/collector/normalized.go:348": "\t\treturn nil",
+    "internal/collector/normalized.go:349": "\t}",
+    "internal/collector/normalized.go:350": "\treturn count",
+    "internal/collector/normalized.go:351": "}",
+    "internal/collector/normalized.go:355": "func all(count, total *int) *bool {",
+    "internal/collector/normalized.go:356": "\tif count == nil || total == nil || *total == 0 {",
+    "internal/collector/normalized.go:357": "\t\treturn nil",
+    "internal/collector/normalized.go:358": "\t}",
+    "internal/collector/normalized.go:359": "\treturn boolPtr(*count == *total)",
+    "internal/collector/normalized.go:360": "}",
+    "internal/collector/normalized.go:364": "func present(count *int) *bool {",
+    "internal/collector/normalized.go:365": "\tif count == nil {",
+    "internal/collector/normalized.go:366": "\t\treturn nil",
+    "internal/collector/normalized.go:367": "\t}",
+    "internal/collector/normalized.go:368": "\treturn boolPtr(*count \u003e 0)",
+    "internal/collector/normalized.go:369": "}",
+    "internal/collector/normalized.go:371": "func floatOf(v *int) *float64 {",
+    "internal/collector/normalized.go:372": "\tif v == nil {",
+    "internal/collector/normalized.go:373": "\t\treturn nil",
+    "internal/collector/normalized.go:374": "\t}",
+    "internal/collector/normalized.go:375": "\tf := float64(*v)",
+    "internal/collector/normalized.go:376": "\treturn \u0026f",
+    "internal/collector/normalized.go:377": "}",
+    "internal/collector/normalized.go:379": "func boolPtr(v bool) *bool { return \u0026v }",
+    "internal/collector/normalized.go:529": "\t\t\tc.gaps.rec.Partial(idpLocation(pointer), n.privilegedUnread, n.privilegedErr)",
+    "internal/collector/normalized.go:547": "\t\t\tc.gaps.record(idpLocation(v.pointer), v.why, v.unread)",
+    "internal/collector/normalized.go:553": "\t\t\t\tc.gaps.record(idpLocation(v.pointer), why, 0)",
+    "internal/collector/normalized.go:566": "\t\t\t\tc.gaps.record(idpLocation(pointer), why, 0)",
+    "internal/collector/normalized.go:574": "\t\tc.gaps.rec.NotCollectedCode(componentsdk.Location{Path: idpPosturePath, Pointer: u.pointer}, u.code, u.reason)",
+    "internal/collector/normalized.go:604": "\t\t\tc.gaps.rec.NotCollectedCode(idpLocation(v.pointer), componentsdk.CodeUnsupported, allAccounts)",
     "internal/collector/oauth_tokens.go:18": "func (c *Collector) scanOAuthTokens(ctx context.Context, scope scanScope) *OAuthTokens {",
     "internal/collector/oauth_tokens.go:19": "\tif !scope.level.AtLeast(componentsdk.LevelInternal) {",
     "internal/collector/oauth_tokens.go:20": "\t\treturn nil",
@@ -18184,10 +18815,10 @@
     "internal/collector/passwords.go:91": "\t\t\tlongestExpiry = policy.ExpirationDays",
     "internal/collector/passwords.go:95": "\tif !neverExpires {",
     "internal/collector/passwords.go:96": "\t\taggregate.ExpirationDays = longestExpiry",
-    "internal/collector/posture.go:600": "\t\tSchemaVersion: SchemaVersion,",
-    "internal/collector/posture.go:601": "\t\tCollectedAt:   collectedAt.UTC().Format(time.RFC3339),",
-    "internal/collector/posture.go:602": "\t\tProvider:      \"google-workspace\",",
-    "internal/collector/posture.go:603": "\t\tUsers:         UserMetrics{InactiveDays: DefaultInactiveDays},",
+    "internal/collector/posture.go:606": "\t\tSchemaVersion: SchemaVersion,",
+    "internal/collector/posture.go:607": "\t\tCollectedAt:   collectedAt.UTC().Format(time.RFC3339),",
+    "internal/collector/posture.go:608": "\t\tProvider:      \"google-workspace\",",
+    "internal/collector/posture.go:609": "\t\tUsers:         UserMetrics{InactiveDays: DefaultInactiveDays},",
     "internal/collector/privileged_sign_in.go:40": "\tunenforced := slices.ContainsFunc(privileged, func(a adminUser) bool { return !a.enforced })",
     "internal/collector/privileged_sign_in.go:41": "\tif n.privileged == nil {",
     "internal/collector/privileged_sign_in.go:44": "\t\tif unenforced {",
@@ -18458,6 +19089,7 @@
     "internal/googleworkspace/client_roles.go:92": "\t\t\t\tAssignedTo: a.AssignedTo,",
     "internal/googleworkspace/client_roles.go:93": "\t\t\t\tRoleID:     strconv.FormatInt(a.RoleId, 10),",
     "internal/googleworkspace/client_roles.go:94": "\t\t\t\tScopeType:  a.ScopeType,",
+    "internal/googleworkspace/client_users.go:15": "var reportParameterNames = []string{",
     "internal/googleworkspace/client_users.go:42": "\tif err != nil {",
     "internal/googleworkspace/client_users.go:45": "\tif resp.Kind == \"\" {",
     "internal/googleworkspace/client_users.go:50": "\t\tID:            resp.Id,",
@@ -18467,8 +19099,10 @@
     "internal/googleworkspace/client_users.go:79": "\tvar parameters []*reports.UsageReportParameters",
     "internal/googleworkspace/client_users.go:80": "\tif len(resp.UsageReports) \u003e 0 \u0026\u0026 resp.UsageReports[0] != nil {",
     "internal/googleworkspace/client_users.go:81": "\t\tparameters = resp.UsageReports[0].Parameters",
+    "internal/googleworkspace/client_users.go:83": "\tseen := map[string]bool{}",
     "internal/googleworkspace/client_users.go:84": "\tfor _, p := range parameters {",
     "internal/googleworkspace/client_users.go:85": "\t\tif p == nil {",
+    "internal/googleworkspace/client_users.go:88": "\t\tseen[p.Name] = true",
     "internal/googleworkspace/client_users.go:89": "\t\tswitch p.Name {",
     "internal/googleworkspace/client_users.go:90": "\t\tcase \"accounts:num_users\":",
     "internal/googleworkspace/client_users.go:91": "\t\t\treport.NumUsers = p.IntValue",
@@ -18488,6 +19122,9 @@
     "internal/googleworkspace/client_users.go:115": "\t\t\treport.NumAuthorizedApps = p.IntValue",
     "internal/googleworkspace/client_users.go:116": "\t\tcase \"accounts:num_locked_users\":",
     "internal/googleworkspace/client_users.go:117": "\t\t\treport.NumLockedUsers = p.IntValue",
+    "internal/googleworkspace/client_users.go:120": "\tfor _, name := range reportParameterNames {",
+    "internal/googleworkspace/client_users.go:121": "\t\tif !seen[name] {",
+    "internal/googleworkspace/client_users.go:122": "\t\t\treport.Missing = append(report.Missing, name)",
     "internal/googleworkspace/client_users.go:221": "\t\tID:                        user.Id,",
     "internal/googleworkspace/client_users.go:222": "\t\tPrimaryEmail:              user.PrimaryEmail,",
     "internal/googleworkspace/client_users.go:223": "\t\tSuspended:                 user.Suspended,",
