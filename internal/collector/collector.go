@@ -1198,6 +1198,7 @@ func (c *Collector) applyUsageReport(posture *OrgPosture, report googleworkspace
 	}
 	if reportErr != nil {
 		c.gaps.leaveOut(failed(reportErr), reportPointers(level)...)
+		posture.counts.authorizedAppsWhy = failed(reportErr)
 		return
 	}
 	posture.UsageReportDate = &date
@@ -1230,6 +1231,11 @@ func (c *Collector) applyUsageReport(posture *OrgPosture, report googleworkspace
 	posture.Passwords.PasswordLengthNonCompliantPct = share("/passwords/password_length_non_compliant_pct", "accounts:num_users_password_length_non_compliant")
 	if posture.Apps != nil {
 		posture.Apps.AuthorizedAppsCount = value("/apps/authorized_apps_count", "accounts:num_authorized_apps", report.NumAuthorizedApps)
+	}
+	if slices.Contains(report.Missing, "accounts:num_authorized_apps") {
+		posture.counts.authorizedAppsWhy = failed(invalidResponse("the usage report for %s has no %s", date, "accounts:num_authorized_apps"))
+	} else {
+		posture.counts.authorizedApps = intPtr(int(report.NumAuthorizedApps))
 	}
 
 	// count is the report's count of users with param, under the same

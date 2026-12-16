@@ -24,10 +24,15 @@
   "/user_security/inactive_pct": "Divides inactive_user_count by user_count, rounded up.",
   "/user_security/inactive_user_count": "Counts the active users whose Directory lastLoginTime is more than 90 days before the run, or who never signed in.",
   "/user_security/locked_out_pct": "Divides the usage report's accounts:num_locked_users by its accounts:num_users, rounded up.",
+  "/user_security/locked_out_user_count": "Reads the usage report's accounts:num_locked_users. The report counts all accounts, suspended and archived ones too, so the count is written only when the report counts none. With no active users it is 0.",
   "/user_security/mfa_coverage_pct": "Takes the larger of two shares, rounded down. One is the active users with isEnrolledIn2Sv true, out of all active users. The other is the usage report's accounts:num_users_with_passkeys_enrolled, out of its accounts:num_users. It is left out when an SSO assignment sends any active user to a third-party SAML profile, since that identity provider decides those users' MFA.",
   "/user_security/mfa_phishing_resistant_pct": "Divides the usage report's accounts:num_users_with_passkeys_enrolled by its accounts:num_users, rounded down. It is left out when an SSO assignment sends any active user to a third-party SAML profile, since that identity provider decides those users' MFA.",
+  "/user_security/mfa_user_count": "Counts the active users with isEnrolledIn2Sv true, when their share is the one mfa_coverage_pct holds. It is left out when the usage report's passkey share is larger, or when an SSO assignment sends any active user to a third-party SAML profile, since that identity provider decides those users' MFA.",
   "/user_security/password_policy_noncompliant_pct": "Divides the usage report's accounts:num_users_password_length_non_compliant by its accounts:num_users, rounded up.",
+  "/user_security/password_policy_noncompliant_user_count": "Reads the usage report's accounts:num_users_password_length_non_compliant. The report counts all accounts, suspended and archived ones too, so the count is written only when the report counts none. With no active users it is 0.",
+  "/user_security/phishing_resistant_user_count": "Reads the usage report's accounts:num_users_with_passkeys_enrolled. The report counts all accounts, suspended and archived ones too, so the count is written only when the report counts none. With no active users it is 0. It is left out when an SSO assignment sends any active user to a third-party SAML profile.",
   "/user_security/user_count": "Counts the Directory users that are neither suspended nor archived.",
   "/user_security/users_present": "Checks whether any user in the live Directory scan is neither suspended nor archived.",
-  "/user_security/weak_password_pct": "Divides the usage report's accounts:num_users_password_strength_weak by its accounts:num_users, rounded up."
+  "/user_security/weak_password_pct": "Divides the usage report's accounts:num_users_password_strength_weak by its accounts:num_users, rounded up.",
+  "/user_security/weak_password_user_count": "Reads the usage report's accounts:num_users_password_strength_weak. The report counts all accounts, suspended and archived ones too, so the count is written only when the report counts none. With no active users it is 0."
 }

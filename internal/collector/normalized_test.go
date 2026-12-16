@@ -67,6 +67,42 @@ func TestToIDPPostureWritesCountsFromTheAuditLevel(t *testing.T) {
 	wantInt(t, "PrivilegedMFAUserCount", audit.PrivilegedAccess.PrivilegedMFAUserCount, 3)
 	wantInt(t, "AccountCount", audit.Lifecycle.AccountCount, 3000)
 	wantInt(t, "SuspendedAccountCount", audit.Lifecycle.SuspendedAccountCount, 1)
+	wantInt(t, "MFAUserCount", audit.UserSecurity.MFAUserCount, 2998)
+	wantInt(t, "PhishingResistantUserCount", audit.UserSecurity.PhishingResistantUserCount, 0)
+	wantInt(t, "WeakPasswordUserCount", audit.UserSecurity.WeakPasswordUserCount, 0)
+	wantInt(t, "PasswordPolicyNoncompliantUserCount", audit.UserSecurity.PasswordPolicyNoncompliantUserCount, 0)
+	if audit.UserSecurity.LockedOutUserCount != nil {
+		t.Errorf("LockedOutUserCount = %d, want it left out: the report's locked user may be the suspended one", *audit.UserSecurity.LockedOutUserCount)
+	}
+	if trust.UserSecurity.MFAUserCount != nil || trust.UserSecurity.WeakPasswordUserCount != nil {
+		t.Errorf("trust user security has counts: %+v", trust.UserSecurity)
+	}
+}
+
+// With no active users, every count of them is 0, whatever the usage report
+// counts among suspended and archived accounts.
+func TestToIDPPostureCountsNoActiveUsersAsZero(t *testing.T) {
+	posture := postureWithCounts(componentsdk.LevelAudit)
+	posture.Users.Active = intPtr(0)
+	posture.counts.enrolled2SVUsers, posture.counts.lockedUsers = intPtr(0), intPtr(1)
+	us := posture.ToIDPPosture().UserSecurity
+	wantInt(t, "MFAUserCount", us.MFAUserCount, 0)
+	wantInt(t, "LockedOutUserCount", us.LockedOutUserCount, 0)
+}
+
+// When the report's passkey users give the larger MFA share, they are
+// counted among all accounts, so the MFA count is left out with a gap.
+func TestToIDPPostureLeavesOutTheMFACountOfPasskeyUsers(t *testing.T) {
+	posture := postureWithCounts(componentsdk.LevelAudit)
+	posture.counts.enrolled2SVUsers, posture.counts.passkeyUsers = intPtr(10), intPtr(1500)
+	us := posture.ToIDPPosture().UserSecurity
+	wantPercentage(t, "MFACoveragePct", us.MFACoveragePct, 50)
+	if us.MFAUserCount != nil {
+		t.Fatalf("MFAUserCount = %d, want it left out", *us.MFAUserCount)
+	}
+	if count, fromReport := posture.mfaUserCount(); count != nil || !fromReport {
+		t.Fatalf("mfaUserCount() = %v, %v, want nil, true", count, fromReport)
+	}
 }
 
 // For a tenant with no privileged users, the privileged percentage is null.

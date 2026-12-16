@@ -152,6 +152,12 @@ type postureCounts struct {
 	lockedUsers        *int
 	weakPasswordUsers  *int
 	shortPasswordUsers *int
+
+	// authorizedApps is the usage report's authorized apps, read at every
+	// level for the normalized artifact. The detailed artifact shows it only
+	// from the internal level. authorizedAppsWhy says why it is nil.
+	authorizedApps    *int
+	authorizedAppsWhy *missing
 }
 
 // Vault is the eDiscovery surface. Trust emits the licensed flag plus matter /

@@ -1325,9 +1325,30 @@ func TestCollect_IDPPostureOutput(t *testing.T) {
 	wantPercentage(t, "UserSecurity.WeakPasswordPct", idp.UserSecurity.WeakPasswordPct, 8)
 	wantPercentage(t, "UserSecurity.PasswordPolicyNoncompliantPct", idp.UserSecurity.PasswordPolicyNoncompliantPct, 4)
 
-	if idp.AppSecurity != nil {
-		t.Fatalf("AppSecurity must be nil below internal, got %+v", idp.AppSecurity)
+	// mfa_coverage_pct is the live 2SV share, so its count is the 1 enrolled
+	// active user. The report's counts are over all 100 accounts, so none of
+	// them is a count of the 5 active users.
+	wantInt(t, "UserSecurity.MFAUserCount", idp.UserSecurity.MFAUserCount, 1)
+	for name, count := range map[string]*int{
+		"PhishingResistantUserCount":          idp.UserSecurity.PhishingResistantUserCount,
+		"LockedOutUserCount":                  idp.UserSecurity.LockedOutUserCount,
+		"WeakPasswordUserCount":               idp.UserSecurity.WeakPasswordUserCount,
+		"PasswordPolicyNoncompliantUserCount": idp.UserSecurity.PasswordPolicyNoncompliantUserCount,
+	} {
+		if count != nil {
+			t.Errorf("UserSecurity.%s = %d, want it left out", name, *count)
+		}
 	}
+
+	// The detailed artifact shows the authorized apps only from the internal
+	// level, and the normalized one from the audit level.
+	if posture.Apps != nil {
+		t.Fatalf("Apps = %+v, want nil below internal", posture.Apps)
+	}
+	if idp.AppSecurity == nil {
+		t.Fatal("AppSecurity = nil, want the authorized apps at audit")
+	}
+	wantInt(t, "AppSecurity.AuthorizedThirdPartyAppsCount", idp.AppSecurity.AuthorizedThirdPartyAppsCount, 42)
 	if idp.PrivilegedAccess == nil {
 		t.Fatal("PrivilegedAccess = nil, want admin posture")
 	}
@@ -1362,8 +1383,8 @@ func TestCollect_IDPPostureOutput(t *testing.T) {
 		t.Fatalf("Unmarshal() error = %v", err)
 	}
 
-	if _, ok := decoded["app_security"]; ok {
-		t.Fatal("app_security must not appear below the internal level")
+	if _, ok := decoded["app_security"]; !ok {
+		t.Fatal("app_security is missing at the audit level")
 	}
 
 	if idp.Policy == nil {
