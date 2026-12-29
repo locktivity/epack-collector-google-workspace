@@ -9,9 +9,9 @@ superset of `trust`. No level removes a field that a lower level produced.
 
 | Level | Question it answers | What's in the artifact |
 |---|---|---|
-| `trust` (default) | Do they pass? | Org-wide aggregates and on/off flags: user / admin counts, 2-step-verification and passkey coverage, password-hygiene percentages and the configured password policy, and Context-Aware Access device-state deny evidence. No user emails, group names, device details, or audit-log events. Needs only the base scopes, plus the org unit and group member scopes when an SSO assignment or a 2-Step Verification methods policy names an org unit or group. |
-| `audit` | Where is the gap? | Per-resource inventories (users, admins + role assignments, custom roles, groups, org units, devices, SAML profiles, domains) and counts of admin, login, OAuth-token, and external-Drive-sharing events over a recent window. Email / login is the only user identifier. |
-| `internal` | Who or what specifically? | Per-user last-login, per-group member rosters, per-device records, security-relevant admin / login event slices, per-OAuth-token grants with scopes, SSO service hosts, and Vault hold metadata. |
+| `trust` (default) | Are controls operating effectively? | Org-wide aggregates and on/off flags: user / admin counts, 2-step-verification and passkey coverage, password-hygiene percentages and the configured password policy, and Context-Aware Access device-state deny evidence. No user emails, group names, device details, or audit-log events. Needs only the base scopes, plus the org unit and group member scopes when an SSO assignment or a 2-Step Verification methods policy names an org unit or group. |
+| `audit` | Can a reviewer independently verify the controls? | Per-resource inventories (users, admins + role assignments, custom roles, groups + members, org units, devices + owners, SAML profiles, domains), the conditions of each Context-Aware Access level, and counts of admin, login, and external-Drive-sharing events over a recent window. Email / login is the only user identifier. |
+| `internal` | Can someone investigate and remediate issues? | Per-user last-login, security-relevant admin / login event slices, per-OAuth-token grants with scopes, SSO service hosts, and Vault hold metadata. |
 
 ## Configuration
 
@@ -84,9 +84,8 @@ rest of the artifact still ships.
   in only with a passkey, from the 2-Step Verification methods policies. The
   counts behind them are written from `audit`.
 - **audit**: `inventory[]` per-privileged-user rows (email, super / delegated
-  flags, 2SV flags, assigned role names) and `custom_roles[]` (non-system admin
-  roles with privilege counts).
-- **internal**: each admin row gains the org-unit-scoped flag.
+  flags, 2SV flags, assigned role names, org-unit-scoped flag) and
+  `custom_roles[]` (non-system admin roles with privilege counts).
 
 ### Passwords (`passwords`) and Apps (`apps`)
 
@@ -114,9 +113,8 @@ when configured, Access Context Manager access-level config.
   resource name.
 - **audit**: the access policy's resource name and parent organization
   (`access_policy_name`, `access_policy_parent`), and `levels[]` per-access-level
-  rows.
-- **internal**: each level row gains its rule details (IP subnetworks, regions,
-  required access levels, allowed device-management and encryption statuses).
+  rows with their rule details (IP subnetworks, regions, required access levels,
+  allowed device-management and encryption statuses).
 
 The surfaces below first appear at `audit`; they return nothing at `trust`.
 
@@ -124,9 +122,9 @@ The surfaces below first appear at `audit`; they return nothing at `trust`.
 
 - **audit**: total, admin-created / user-created counts, external-members-allowed
   count, and `inventory[]` per-group rows (email, name, description, member count,
-  admin-created, allow-external-members, who-can-join, who-can-post).
-- **internal**: each group gains `members[]` (email, role, type, status, delivery
-  settings; capped, see Truncation).
+  admin-created, allow-external-members, who-can-join, who-can-post). Each group
+  has `members[]` (email, role, type, status, delivery settings; capped, see
+  Truncation). A group inside the group is one row, with the type `GROUP`.
 
 ### Org units (`org_units`)
 
@@ -135,9 +133,8 @@ The surfaces below first appear at `audit`; they return nothing at `trust`.
 
 ### Endpoint (`endpoint`)
 
-- **audit**: total managed devices, counts by OS, not-synced-30d, and compliant /
-  non-compliant by OS.
-- **internal**: `inventory[]` per-device rows (platform, OS, model, owner email,
+- **audit**: total managed devices, counts by OS, not-synced-30d, compliant /
+  non-compliant by OS, and `inventory[]` per-device rows (platform, OS, model, owner email,
   compliant, encrypted, screen-lock-enforced, last sync).
 
 ### Domain settings (`domain_settings`)
@@ -181,7 +178,7 @@ false, the counts are null, and a diagnostic is recorded.
 
 ## Truncation
 
-Internal-level inventories are capped for very large tenants to keep artifacts
+Inventories are capped for very large tenants to keep artifacts
 within the per-collector size limit:
 
 | Surface | Cap | Sort (most-significant kept) |

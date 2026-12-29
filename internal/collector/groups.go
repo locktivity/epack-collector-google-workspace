@@ -15,8 +15,8 @@ var errMembershipCapReached = errors.New("group membership cap reached")
 // scanGroups collects the Groups surface (audit and above). Audit emits counts
 // (total, admin- vs user-created), the count of groups allowing external
 // members, and the per-group inventory with settings (external-members flag,
-// who-can-join/post). Internal adds each group's member list, bounded by the
-// global membership cap. Returns nil at trust or when the group list cannot be
+// who-can-join/post) and each group's member list, bounded by the global
+// membership cap. Returns nil at trust or when the group list cannot be
 // read. A group whose settings or members cannot be read keeps its row with
 // those values left out.
 func (c *Collector) scanGroups(ctx context.Context, scope scanScope) *Groups {
@@ -26,7 +26,6 @@ func (c *Collector) scanGroups(ctx context.Context, scope scanScope) *Groups {
 
 	result := &Groups{}
 	collectInventory := scope.level.AtLeast(componentsdk.LevelAudit)
-	includeMembers := scope.level.AtLeast(componentsdk.LevelInternal)
 
 	var inventory []Group
 	settingsWarned := false
@@ -100,9 +99,7 @@ func (c *Collector) scanGroups(ctx context.Context, scope scanScope) *Groups {
 		return a.MemberCount > b.MemberCount
 	})
 
-	if includeMembers {
-		c.collectGroupMembers(ctx, result, inventory)
-	}
+	c.collectGroupMembers(ctx, result, inventory)
 
 	for i, row := range inventory {
 		if row.settingsErr != nil {

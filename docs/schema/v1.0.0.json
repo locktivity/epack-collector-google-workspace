@@ -516,7 +516,7 @@
         "inventory": {
           "type": "array",
           "x-epack-level": "audit",
-          "description": "Per-privileged-user inventory (audit and above): primary_email, super/delegated flags, 2sv flags, role names; internal adds the org_unit_scoped flag.",
+          "description": "Per-privileged-user inventory (audit and above): primary_email, super/delegated flags, 2sv flags, role names, and the org_unit_scoped flag.",
           "x-epack-label": "Admin inventory",
           "x-epack-summary": "Per-privileged-user rows with role type, 2-step verification flags, role names, and whether any grant is limited to an org unit.",
           "items": {
@@ -589,7 +589,6 @@
                 "description": "Whether any of the admin role grants is limited to an org unit.",
                 "x-epack-label": "Org-unit scoped",
                 "x-epack-summary": "Whether any of the admin's role grants is limited to an org unit.",
-                "x-epack-level": "internal",
                 "x-epack-kind": "status",
                 "x-epack-topic": "identity_access",
                 "x-epack-on": "Scoped",
@@ -967,7 +966,7 @@
             "levels": {
               "type": "array",
               "x-epack-level": "audit",
-              "description": "Per-access-level rows (audit and above): title, custom flag, device-policy summary. Internal adds rule details (IP subnetworks, regions, required access levels, allowed device-management and encryption statuses). The device-policy fields other than has_device_policy come from required device policies only. A device policy is required when its condition is not negated and the level joins its conditions with AND or has only one condition.",
+              "description": "Per-access-level rows (audit and above): title, custom flag, device-policy summary, and rule details (IP subnetworks, regions, required access levels, allowed device-management and encryption statuses). The device-policy fields other than has_device_policy come from required device policies only. A device policy is required when its condition is not negated and the level joins its conditions with AND or has only one condition.",
               "x-epack-label": "Access levels",
               "x-epack-summary": "Per-access-level rows with the device policy each level requires.",
               "items": {
@@ -1056,7 +1055,6 @@
                     "description": "Device management levels the required device policies allow.",
                     "x-epack-label": "Allowed management levels",
                     "x-epack-summary": "Device-management levels the access level accepts on every request, for example BASIC or COMPLETE.",
-                    "x-epack-level": "internal",
                     "x-epack-topic": "identity_access",
                     "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
                   },
@@ -1069,7 +1067,6 @@
                     "description": "Encryption statuses the required device policies allow.",
                     "x-epack-label": "Allowed encryption",
                     "x-epack-summary": "Encryption statuses the access level accepts on every request, for example ENCRYPTED.",
-                    "x-epack-level": "internal",
                     "x-epack-topic": "identity_access",
                     "x-epack-source": "https://cloud.google.com/access-context-manager/docs/use-mobile-devices"
                   },
@@ -1082,7 +1079,6 @@
                     "description": "IP ranges the access level allows.",
                     "x-epack-label": "IP subnetworks",
                     "x-epack-summary": "IP ranges the access level allows.",
-                    "x-epack-level": "internal",
                     "x-epack-topic": "context",
                     "x-epack-source": "https://support.google.com/a/answer/9262032"
                   },
@@ -1095,7 +1091,6 @@
                     "description": "Regions the access level allows.",
                     "x-epack-label": "Regions",
                     "x-epack-summary": "Geographic regions the rule allows.",
-                    "x-epack-level": "internal",
                     "x-epack-topic": "identity_access",
                     "x-epack-source": "https://support.google.com/a/answer/9262032"
                   },
@@ -1108,7 +1103,6 @@
                     "description": "Other access levels this level requires.",
                     "x-epack-label": "Required access levels",
                     "x-epack-summary": "Other access levels a request must also meet.",
-                    "x-epack-level": "internal",
                     "x-epack-topic": "identity_access",
                     "x-epack-source": "https://support.google.com/a/answer/9262032"
                   }
@@ -1134,7 +1128,7 @@
     },
     "groups": {
       "type": "object",
-      "description": "Groups surface (audit and above; omitted at trust). Audit: total / admin_created / user_created counts, external_members_allowed count, plus the per-group inventory (email, name, member_count, settings); truncated_inventory / truncated_inventory_dropped report the 10,000-group cap. Internal: per-group member lists (bounded by a 200k total-row cap; truncated_group_memberships flags that cap).",
+      "description": "Groups surface (audit and above; omitted at trust). Audit: total / admin_created / user_created counts, external_members_allowed count, plus the per-group inventory (email, name, member_count, settings, members); truncated_inventory / truncated_inventory_dropped report the 10,000-group cap, and truncated_group_memberships flags the 200k total-row cap on member lists.",
       "x-epack-label": "Groups",
       "x-epack-summary": "Google Groups counts and settings.",
       "x-epack-level": "audit",
@@ -1319,7 +1313,6 @@
                 "description": "Direct members of the group.",
                 "x-epack-label": "Group members",
                 "x-epack-summary": "Member rows for the group.",
-                "x-epack-level": "internal",
                 "x-epack-topic": "context",
                 "x-epack-source": "https://knowledge.workspace.google.com/admin/groups/get-started-managing-groups-for-an-organization"
               }
@@ -1353,7 +1346,6 @@
         },
         "truncated_group_memberships": {
           "type": "boolean",
-          "x-epack-level": "internal",
           "description": "Whether the member lists were capped at 200,000 rows across all groups.",
           "x-epack-label": "Memberships truncated",
           "x-epack-summary": "Whether the member lists were capped at 200,000 rows across all groups.",
@@ -1470,7 +1462,7 @@
     },
     "endpoint": {
       "type": "object",
-      "description": "Managed-device surface (mobile + Chrome OS; audit and above, omitted at trust). Audit: counts by OS, not_synced_30d, and per-OS compliant / non-compliant breakdowns. Internal: per-device rows (no serial numbers or IMEIs).",
+      "description": "Managed-device surface (mobile + Chrome OS; audit and above, omitted at trust). Audit: counts by OS, not_synced_30d, per-OS compliant / non-compliant breakdowns, and per-device rows (no serial numbers or IMEIs).",
       "x-epack-label": "Managed devices",
       "x-epack-summary": "Managed mobile and Chrome OS devices. Serial numbers and IMEIs are never collected.",
       "x-epack-level": "audit",
@@ -1541,7 +1533,6 @@
         },
         "inventory": {
           "type": "array",
-          "x-epack-level": "internal",
           "description": "Per-device rows, sorted by last sync when the list is capped. Serial numbers and IMEIs are never collected.",
           "x-epack-label": "Device inventory",
           "x-epack-summary": "Per-device rows with platform, operating system, owner, and device state. Serial numbers and IMEIs are never collected.",
@@ -1646,7 +1637,6 @@
         },
         "truncated_devices": {
           "type": "boolean",
-          "x-epack-level": "internal",
           "description": "Whether the device list was capped at 5,000 rows.",
           "x-epack-label": "Device inventory truncated",
           "x-epack-summary": "Whether the device list was capped at 5,000 rows. The most recently synced devices are kept first.",
@@ -1658,7 +1648,6 @@
         "truncated_devices_dropped": {
           "type": "integer",
           "minimum": 0,
-          "x-epack-level": "internal",
           "description": "Devices left out of the list by the cap.",
           "x-epack-label": "Device rows dropped",
           "x-epack-summary": "Devices left out of the list by the cap.",

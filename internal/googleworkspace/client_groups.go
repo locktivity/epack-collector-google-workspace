@@ -57,7 +57,7 @@ func (c *APIClient) GetGroupSettings(ctx context.Context, groupEmail string) (Gr
 	}, nil
 }
 
-// ListGroupMembers lists the members of a group (internal level).
+// ListGroupMembers lists the members of a group.
 func (c *APIClient) ListGroupMembers(ctx context.Context, groupEmail string, callback func([]GroupMember) error) error {
 	call := c.dirGroupMembers.Members.List(groupEmail).
 		MaxResults(maxMembersPerPage).

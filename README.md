@@ -43,9 +43,9 @@ as `collected_at_level`.
 
 | Level | Question it answers | What is in the artifact |
 |---|---|---|
-| `trust` (default) | Do they pass? | Org-wide aggregates and on/off flags. No user emails, group names, device details, or audit-log events. |
-| `audit` | Where is the gap? | Per-resource inventories (users, admins + roles, groups, org units, devices, SAML profiles, domains) and recent audit-log counts. No per-user activity timestamps, event bodies, file names, or file contents. |
-| `internal` | Who or what specifically? | Per-user activity, group rosters, per-device records, security-relevant admin / login event slices, per-OAuth-token grants, SSO service hosts, and Vault hold metadata. |
+| `trust` (default) | Are controls operating effectively? | Org-wide aggregates and on/off flags. No user emails, group names, device details, or audit-log events. |
+| `audit` | Can a reviewer independently verify the controls? | Per-resource inventories (users, admins + roles, groups + members, org units, devices + owners, SAML profiles, domains), the conditions of each Context-Aware Access level, and recent audit-log counts. No per-user activity timestamps, event bodies, file names, or file contents. |
+| `internal` | Can someone investigate and remediate issues? | Per-user activity, security-relevant admin / login event slices, per-OAuth-token grants, SSO service hosts, and Vault hold metadata. |
 
 See [docs/levels.md](docs/levels.md) for the full per-surface breakdown.
 

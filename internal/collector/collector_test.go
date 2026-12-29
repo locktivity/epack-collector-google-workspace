@@ -677,24 +677,11 @@ func TestCollect_AdminInventoryByLevel(t *testing.T) {
 		if got := byEmail["super@example.com"].Roles; len(got) != 1 || got[0] != "_SEED_ADMIN_ROLE" {
 			t.Fatalf("super roles = %v", got)
 		}
-		if byEmail["super@example.com"].OrgUnitScoped {
-			t.Fatalf("OrgUnitScoped must be omitted at audit")
+		if byEmail["super@example.com"].OrgUnitScoped || !byEmail["helpdesk@example.com"].OrgUnitScoped {
+			t.Fatalf("OrgUnitScoped = super %t, helpdesk %t; want only helpdesk", byEmail["super@example.com"].OrgUnitScoped, byEmail["helpdesk@example.com"].OrgUnitScoped)
 		}
 		if len(admins.CustomRoles) != 1 || admins.CustomRoles[0].Name != "Helpdesk Lite" || admins.CustomRoles[0].PrivilegeCount != 3 {
 			t.Fatalf("custom roles = %+v, want only Helpdesk Lite (system roles excluded)", admins.CustomRoles)
-		}
-	})
-
-	t.Run("internal flags org-unit-scoped grants", func(t *testing.T) {
-		admins := collectWith(newClient(), componentsdk.LevelInternal).Admins
-		var helpdesk Admin
-		for _, a := range admins.Inventory {
-			if a.PrimaryEmail == "helpdesk@example.com" {
-				helpdesk = a
-			}
-		}
-		if !helpdesk.OrgUnitScoped {
-			t.Fatalf("helpdesk OrgUnitScoped = false, want true at internal")
 		}
 	})
 
@@ -757,7 +744,7 @@ func TestCollect_AccessLevelsByLevel(t *testing.T) {
 		}
 	})
 
-	t.Run("audit emits summary without rule details", func(t *testing.T) {
+	t.Run("audit emits each level with its rule details", func(t *testing.T) {
 		levels := collectAt(componentsdk.LevelAudit).Levels
 		if len(levels) != 1 {
 			t.Fatalf("len(Levels) = %d, want 1", len(levels))
@@ -766,13 +753,6 @@ func TestCollect_AccessLevelsByLevel(t *testing.T) {
 		if row.Title != "Corp Net" || !row.HasDevicePolicy || !row.RequiresScreenlock {
 			t.Fatalf("audit summary wrong: %+v", row)
 		}
-		if row.IPSubnetworks != nil || row.Regions != nil || row.AllowedDeviceManagementLevels != nil {
-			t.Fatalf("rule details must be omitted at audit: %+v", row)
-		}
-	})
-
-	t.Run("internal adds rule details", func(t *testing.T) {
-		row := collectAt(componentsdk.LevelInternal).Levels[0]
 		if len(row.IPSubnetworks) != 1 || row.IPSubnetworks[0] != "203.0.113.0/24" {
 			t.Fatalf("IPSubnetworks = %v", row.IPSubnetworks)
 		}
@@ -831,7 +811,7 @@ func TestCollect_GroupsByLevel(t *testing.T) {
 		}
 	})
 
-	t.Run("audit adds counts + inventory + settings + external count, no members", func(t *testing.T) {
+	t.Run("audit adds counts + inventory + settings + external count + members", func(t *testing.T) {
 		g := collectAt(componentsdk.LevelAudit)
 		if g.Total != 2 || g.AdminCreated != 1 || g.UserCreated != 1 {
 			t.Fatalf("counts wrong: %+v", g)
@@ -847,21 +827,7 @@ func TestCollect_GroupsByLevel(t *testing.T) {
 		if g.Inventory[1].WhoCanJoin != "ALL_IN_DOMAIN_CAN_JOIN" || g.Inventory[1].AllowExternalMembers == nil || !*g.Inventory[1].AllowExternalMembers {
 			t.Fatalf("social settings wrong: %+v", g.Inventory[1])
 		}
-		for _, row := range g.Inventory {
-			if row.Members != nil {
-				t.Fatalf("members must be omitted at audit: %+v", row)
-			}
-		}
-	})
-
-	t.Run("internal adds member lists", func(t *testing.T) {
-		g := collectAt(componentsdk.LevelInternal)
-		var eng Group
-		for _, row := range g.Inventory {
-			if row.Email == "eng@example.com" {
-				eng = row
-			}
-		}
+		eng := g.Inventory[0]
 		if len(eng.Members) != 1 || eng.Members[0].Role != "OWNER" {
 			t.Fatalf("eng members wrong: %+v", eng.Members)
 		}
@@ -971,7 +937,7 @@ func TestCollect_EndpointByLevel(t *testing.T) {
 		}
 	})
 
-	t.Run("audit adds counts by OS, not-synced, and compliance breakdown, no rows", func(t *testing.T) {
+	t.Run("audit adds counts by OS, not-synced, compliance breakdown, and per-device rows", func(t *testing.T) {
 		e := collectAt(componentsdk.LevelAudit)
 		if e.Total != 3 {
 			t.Fatalf("Total = %d, want 3", e.Total)
@@ -985,13 +951,6 @@ func TestCollect_EndpointByLevel(t *testing.T) {
 		if e.CompliantByOS["ANDROID"] != 1 || e.NonCompliantByOS["IOS"] != 1 {
 			t.Fatalf("compliance breakdown wrong: compliant=%v noncompliant=%v", e.CompliantByOS, e.NonCompliantByOS)
 		}
-		if e.Inventory != nil {
-			t.Fatalf("per-device rows must be omitted at audit")
-		}
-	})
-
-	t.Run("internal adds per-device rows", func(t *testing.T) {
-		e := collectAt(componentsdk.LevelInternal)
 		if len(e.Inventory) != 3 {
 			t.Fatalf("len(Inventory) = %d, want 3", len(e.Inventory))
 		}
@@ -1005,7 +964,7 @@ func TestCollect_EndpointByLevel(t *testing.T) {
 			}
 		}
 		if !sawChrome {
-			t.Fatalf("internal inventory missing the Chrome OS device")
+			t.Fatalf("inventory missing the Chrome OS device")
 		}
 	})
 }

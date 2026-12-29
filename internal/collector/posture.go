@@ -23,8 +23,8 @@ const (
 	// GroupsCap bounds the per-group inventory; on cap-hit rows sort by member
 	// count descending.
 	GroupsCap = 10000
-	// GroupMembershipsCap bounds the total membership rows across all groups at
-	// internal (not per group).
+	// GroupMembershipsCap bounds the total membership rows across all groups
+	// (not per group).
 	GroupMembershipsCap = 200000
 	// EndpointDevicesCap bounds the per-device inventory (mobile + Chrome OS
 	// combined); on cap-hit rows sort by last sync descending.
@@ -319,7 +319,7 @@ type Endpoint struct {
 	TruncatedDropped int              `json:"truncated_devices_dropped,omitempty"`
 }
 
-// EndpointDevice is a per-device row (internal level). No serial / IMEI.
+// EndpointDevice is a per-device row (audit and above). No serial / IMEI.
 type EndpointDevice struct {
 	Platform           string `json:"platform"`
 	OS                 string `json:"os"`
@@ -353,7 +353,7 @@ type OrgUnit struct {
 }
 
 // Groups is the Groups surface. Trust emits counts; audit adds the per-group
-// inventory plus the external-members-allowed count; internal adds member lists.
+// inventory with member lists plus the external-members-allowed count.
 type Groups struct {
 	Total                     int     `json:"total"`
 	AdminCreated              int     `json:"admin_created"`
@@ -381,7 +381,7 @@ type Group struct {
 	membersErr  error
 }
 
-// GroupMember is a single group membership row (internal level).
+// GroupMember is a single group membership row (audit and above).
 type GroupMember struct {
 	Email            string `json:"email"`
 	Role             string `json:"role,omitempty"`
@@ -467,8 +467,8 @@ type Admin struct {
 	TwoSVEnforced  bool     `json:"2sv_enforced"`
 	Roles          []string `json:"roles,omitempty"`
 
-	// Internal-level field: whether any of the admin's role grants are scoped to
-	// an org unit rather than the whole org.
+	// Whether any of the admin's role grants are scoped to an org unit rather
+	// than the whole org.
 	OrgUnitScoped bool `json:"org_unit_scoped,omitempty"`
 }
 
@@ -550,9 +550,9 @@ type AccessContextManagerMetrics struct {
 	Levels []AccessLevelSummary `json:"levels,omitempty"`
 }
 
-// AccessLevelSummary is a per-access-level row emitted at audit and above. Audit
-// emits the title + device-policy summary; internal adds the rule details
-// (IP subnetworks, regions, required access levels, encryption statuses).
+// AccessLevelSummary is a per-access-level row emitted at audit and above: the
+// title, the device-policy summary, and the rule details (IP subnetworks,
+// regions, required access levels, encryption statuses).
 type AccessLevelSummary struct {
 	Title                 string `json:"title"`
 	Custom                bool   `json:"custom"`
@@ -562,7 +562,7 @@ type AccessLevelSummary struct {
 	RequiresCorpOwned     bool   `json:"requires_corp_owned"`
 	OSConstraintCount     int    `json:"os_constraint_count"`
 
-	// Internal-level rule details.
+	// Rule details.
 	AllowedDeviceManagementLevels []string `json:"allowed_device_management_levels,omitempty"`
 	AllowedEncryptionStatuses     []string `json:"allowed_encryption_statuses,omitempty"`
 	IPSubnetworks                 []string `json:"ip_subnetworks,omitempty"`

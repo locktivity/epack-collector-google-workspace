@@ -825,15 +825,14 @@ func writePrivilege(name string) bool {
 }
 
 // enrichAdminInventory writes the custom-role inventory and attaches
-// per-admin role names (and, at internal, the org-unit-scoped flag) to the
-// admin rows collected during scanUsers. It degrades gracefully: if the
-// role-management scope is missing or the impersonation user lacks the
-// role, the role names are left out with a gap and the admin emails / 2SV
-// flags still ship.
+// per-admin role names and the org-unit-scoped flag to the admin rows
+// collected during scanUsers. It degrades gracefully: if the role-management
+// scope is missing or the impersonation user lacks the role, both are left
+// out with a gap and the admin emails / 2SV flags still ship.
 func (c *Collector) enrichAdminInventory(posture *OrgPosture, scope scanScope, scan userScanResult, scanErr error, roles adminRoles) {
 	if roles.rolesErr != nil {
 		c.gaps.leaveOut(failed(roles.rolesErr), "/admins/custom_roles")
-		c.leaveOutAdminRoles(posture, scope, failed(roles.rolesErr))
+		c.leaveOutAdminRoles(posture, failed(roles.rolesErr))
 		return
 	}
 	posture.Admins.CustomRoles = roles.custom
@@ -841,19 +840,15 @@ func (c *Collector) enrichAdminInventory(posture *OrgPosture, scope scanScope, s
 		return
 	}
 	if roles.assignmentsErr != nil {
-		c.leaveOutAdminRoles(posture, scope, failed(roles.assignmentsErr))
+		c.leaveOutAdminRoles(posture, failed(roles.assignmentsErr))
 		return
 	}
 
 	rows := posture.Admins.Inventory
-	includeInternal := scope.level.AtLeast(componentsdk.LevelInternal)
 	for i := range rows {
 		userID := scan.adminIDs[i]
 		if err := roles.unread[userID]; err != nil {
-			c.gaps.leaveOut(failed(err), itemPointer("/admins/inventory", i, "roles"))
-			if includeInternal {
-				c.gaps.leaveOut(failed(err), itemPointer("/admins/inventory", i, "org_unit_scoped"))
-			}
+			c.gaps.leaveOut(failed(err), itemPointer("/admins/inventory", i, "roles"), itemPointer("/admins/inventory", i, "org_unit_scoped"))
 			continue
 		}
 		seen := make(map[string]struct{})
@@ -864,7 +859,7 @@ func (c *Collector) enrichAdminInventory(posture *OrgPosture, scope scanScope, s
 					seen[role.Name] = struct{}{}
 				}
 			}
-			if includeInternal && a.ScopeType == "ORG_UNIT" {
+			if a.ScopeType == "ORG_UNIT" {
 				rows[i].OrgUnitScoped = true
 			}
 		}
@@ -872,13 +867,11 @@ func (c *Collector) enrichAdminInventory(posture *OrgPosture, scope scanScope, s
 	}
 }
 
-// leaveOutAdminRoles records why each admin row has no role names.
-func (c *Collector) leaveOutAdminRoles(posture *OrgPosture, scope scanScope, why *missing) {
+// leaveOutAdminRoles records why each admin row has no role names and no
+// org-unit-scoped flag.
+func (c *Collector) leaveOutAdminRoles(posture *OrgPosture, why *missing) {
 	for i := range posture.Admins.Inventory {
-		c.gaps.leaveOut(why, itemPointer("/admins/inventory", i, "roles"))
-		if scope.level.AtLeast(componentsdk.LevelInternal) {
-			c.gaps.leaveOut(why, itemPointer("/admins/inventory", i, "org_unit_scoped"))
-		}
+		c.gaps.leaveOut(why, itemPointer("/admins/inventory", i, "roles"), itemPointer("/admins/inventory", i, "org_unit_scoped"))
 	}
 }
 
@@ -917,7 +910,6 @@ func (c *Collector) scanAccessContextManager(ctx context.Context, scope scanScop
 	}
 
 	collectLevels := scope.level.AtLeast(componentsdk.LevelAudit)
-	includeRuleDetails := scope.level.AtLeast(componentsdk.LevelInternal)
 
 	summary := &AccessContextManagerMetrics{}
 	if collectLevels {
@@ -928,7 +920,7 @@ func (c *Collector) scanAccessContextManager(ctx context.Context, scope scanScop
 	err = c.client.ListAccessLevels(ctx, policy.Name, func(levels []googleworkspace.AccessLevel) error {
 		for _, lvl := range levels {
 			if collectLevels {
-				summary.Levels = append(summary.Levels, buildAccessLevelSummary(lvl, includeRuleDetails))
+				summary.Levels = append(summary.Levels, buildAccessLevelSummary(lvl))
 			}
 
 			if lvl.Custom {
@@ -960,27 +952,22 @@ func (c *Collector) scanAccessContextManager(ctx context.Context, scope scanScop
 	return summary, nil
 }
 
-// buildAccessLevelSummary maps an access level to a per-level row. At internal,
-// includeRuleDetails adds the IP subnetworks, regions, required access levels,
-// and device management / encryption status lists.
-func buildAccessLevelSummary(lvl googleworkspace.AccessLevel, includeRuleDetails bool) AccessLevelSummary {
-	row := AccessLevelSummary{
-		Title:                 accessLevelDisplayName(lvl, true),
-		Custom:                lvl.Custom,
-		HasDevicePolicy:       lvl.HasDevicePolicy,
-		RequiresScreenlock:    lvl.RequiresScreenlock,
-		RequiresAdminApproval: lvl.RequiresAdminApproval,
-		RequiresCorpOwned:     lvl.RequiresCorpOwned,
-		OSConstraintCount:     lvl.OSConstraintCount,
+// buildAccessLevelSummary maps an access level to a per-level row.
+func buildAccessLevelSummary(lvl googleworkspace.AccessLevel) AccessLevelSummary {
+	return AccessLevelSummary{
+		Title:                         accessLevelDisplayName(lvl, true),
+		Custom:                        lvl.Custom,
+		HasDevicePolicy:               lvl.HasDevicePolicy,
+		RequiresScreenlock:            lvl.RequiresScreenlock,
+		RequiresAdminApproval:         lvl.RequiresAdminApproval,
+		RequiresCorpOwned:             lvl.RequiresCorpOwned,
+		OSConstraintCount:             lvl.OSConstraintCount,
+		AllowedDeviceManagementLevels: lvl.AllowedDeviceManagementLevels,
+		AllowedEncryptionStatuses:     lvl.AllowedEncryptionStatuses,
+		IPSubnetworks:                 lvl.IPSubnetworks,
+		Regions:                       lvl.Regions,
+		RequiredAccessLevels:          lvl.RequiredAccessLevels,
 	}
-	if includeRuleDetails {
-		row.AllowedDeviceManagementLevels = lvl.AllowedDeviceManagementLevels
-		row.AllowedEncryptionStatuses = lvl.AllowedEncryptionStatuses
-		row.IPSubnetworks = lvl.IPSubnetworks
-		row.Regions = lvl.Regions
-		row.RequiredAccessLevels = lvl.RequiredAccessLevels
-	}
-	return row
 }
 
 func (c *Collector) resolveAccessPolicy(ctx context.Context) (googleworkspace.AccessPolicy, bool, error) {

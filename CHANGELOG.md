@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.5.14
+
+- An audit run lists who is in each group (`groups.inventory[].members`, with each member's role and type) and each managed device with its owner (`endpoint.inventory[]`). The members take one more call per 200 members of a group, with `admin.directory.group.member.readonly`, which audit already asks for. Through v0.5.13 only an internal run listed them.
+- An audit run writes the conditions of each Context-Aware Access level (`ip_subnetworks`, `regions`, `required_access_levels`, `allowed_device_management_levels` and `allowed_encryption_statuses`) and whether an admin's role is limited to an org unit (`org_unit_scoped`). Through v0.5.13 only an internal run did.
 
 ## v0.5.13
 

@@ -184,7 +184,7 @@ type AccessLevel struct {
 	AllowedEncryptionStatuses     []string
 	OSConstraintCount             int
 
-	// Rule details surfaced at internal. IP subnetworks and regions are access
+	// Rule details. IP subnetworks and regions are access
 	// gating configuration, not user PII.
 	IPSubnetworks        []string
 	Regions              []string
@@ -266,7 +266,7 @@ type Device struct {
 	LastSyncMissing    bool
 }
 
-// GroupMember captures a single group membership row (internal level).
+// GroupMember captures a single group membership row.
 type GroupMember struct {
 	Email            string
 	Role             string
